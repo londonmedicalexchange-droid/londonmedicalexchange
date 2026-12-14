@@ -1,3 +1,12 @@
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 Options -Indexes
+
+# Send londonobserverships.co.uk and plain http to https://www.londonobserverships.co.uk
+# (only for this domain, so the Cloudways test address still works).
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^(www\.)?londonobserverships\.co\.uk$ [NC]
+RewriteCond %{HTTP_HOST} !^www\. [NC,OR]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://www.londonobserverships.co.uk%{REQUEST_URI} [L,R=301]

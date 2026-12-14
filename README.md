@@ -79,3 +79,13 @@ The site now presents London Medical Exchange as a **premium healthcare consulta
 5. Have the final wording checked by a native-English editor.
 6. Set up redirects from the old Wix page addresses (such as `/englishfordoctors` → `/courses/english-for-doctors.html`) so existing Google results and links keep working.
 7. Decide whether to rebuild the Chinese, Arabic and Japanese versions. They are not included yet.
+
+## Web address
+
+The site's main address is **https://www.londonobserverships.co.uk** (`site_url` in `build.py`).
+It is used in the sitemap, robots.txt and each page's canonical and sharing tags.
+`.htaccess` sends `londonobserverships.co.uk` and plain `http://` visitors to that address.
+This only happens on that domain, so the Cloudways test address keeps working. Let's Encrypt checks are left alone.
+Install the SSL certificate in Cloudways (SSL Certificate → Let's Encrypt, for both
+`londonobserverships.co.uk` and `www.londonobserverships.co.uk`) as soon as the DNS points at the server.
+The contact email is still `hello@londonmedicalexchange.co.uk`; change `email` in `build.py` if that moves too.

@@ -20,7 +20,7 @@ OUT = ROOT / "site"
 # Company details: fill these in once and they update every page.
 # ---------------------------------------------------------------------------
 CONFIG = {
-    "site_url": "https://www.londonmedicalexchange.co.uk",
+    "site_url": "https://www.londonobserverships.co.uk",
     "legal_name": "[[Registered company name, e.g. London Medical Exchange Ltd]]",
     "company_number": "[[Company number]]",
     "registered_office": "[[Registered office address]]",
@@ -1215,6 +1215,15 @@ def build_sitemap():
         "ErrorDocument 404 /404.html\n"
         "DirectoryIndex index.html\n"
         "Options -Indexes\n"
+        "\n"
+        "# Send londonobserverships.co.uk and plain http to https://www.londonobserverships.co.uk\n"
+        "# (only for this domain, so the Cloudways test address still works).\n"
+        "RewriteEngine On\n"
+        "RewriteCond %{REQUEST_URI} !^/\\.well-known/\n"
+        "RewriteCond %{HTTP_HOST} ^(www\\.)?londonobserverships\\.co\\.uk$ [NC]\n"
+        "RewriteCond %{HTTP_HOST} !^www\\. [NC,OR]\n"
+        "RewriteCond %{HTTP:X-Forwarded-Proto} !https\n"
+        "RewriteRule ^ https://www.londonobserverships.co.uk%{REQUEST_URI} [L,R=301]\n"
     )
 
 
