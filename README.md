@@ -24,6 +24,8 @@ The site now presents London Medical Exchange as a **premium healthcare consulta
 - **Consultancy page (`consultancy.html`):** six service lines, who we work with, the engagement process and a consultation form. The service descriptions are in `CONSULTANCY` in `build.py`. They expand on the services described on your current site, so **please check they match what you offer**.
 - **Education and training (`education.html`):** all 19 programme pages, plus the observerships page.
 - **Brand:** your logos are in `assets/`: `logo-colour.png` for the header, `logo-white.png` for the footer, `lme-colour.png` for the mobile header, `lme-white.png` as a background mark, and a favicon made from the bar mark. Colours come from the logo: navy `#002a8c`, blue `#4f82f7` and peach `#f0b878`.
+- **Design pattern:** warm ivory background, see-through header over a dark banner, a "How can we help?" finder bar with popular links, two-tone headings, rounded cards with icons, a numbered step line, and a dark footer.
+- **Banner photo:** save a landscape photo (at least 2000px wide, one you have the rights to) as `assets/hero.jpg` and rebuild. It's used automatically behind the home page banner with a navy overlay.
 - **Typeface:** Plus Jakarta Sans, stored with the site (`assets/fonts/`), so no visitor data goes to Google.
 - **Address changes:** `courses.html` is now `education.html`, and `organisations.html` is now `consultancy.html`.
 

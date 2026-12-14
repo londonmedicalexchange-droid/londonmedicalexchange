@@ -71,3 +71,21 @@ document.querySelectorAll('form.enquiry').forEach(function (form) {
     status.textContent = 'Your email app should now open with your enquiry ready to send.';
   });
 });
+
+// Header: solid background once the page is scrolled
+(function () {
+  var h = document.querySelector('.site-header');
+  if (!h) return;
+  function update() { h.classList.toggle('scrolled', window.scrollY > 30); }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+
+// "How can we help?" finder on the home page: go to the chosen page
+document.querySelectorAll('form.finder').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = f.querySelector('select').value;
+    if (v) location.href = v;
+  });
+});
