@@ -900,6 +900,12 @@ def build_sitemap():
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n")
+    # Apache settings (used by Cloudways and most shared hosting).
+    (OUT / ".htaccess").write_text(
+        "ErrorDocument 404 /404.html\n"
+        "DirectoryIndex index.html\n"
+        "Options -Indexes\n"
+    )
 
 
 def main():
