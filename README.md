@@ -89,3 +89,18 @@ This only happens on that domain, so the Cloudways test address keeps working. L
 Install the SSL certificate in Cloudways (SSL Certificate → Let's Encrypt, for both
 `londonobserverships.co.uk` and `www.londonobserverships.co.uk`) as soon as the DNS points at the server.
 The contact email is still `hello@londonmedicalexchange.co.uk`; change `email` in `build.py` if that moves too.
+
+## Automatic deploy
+
+`.github/workflows/deploy.yml` deploys the site whenever the `main` branch changes.
+It rebuilds the site and copies `site/` to `public_html/site` on the Cloudways app over SFTP.
+It needs three repository secrets (GitHub → Settings → Secrets and variables → Actions):
+
+| Secret | Where to find it |
+|---|---|
+| `CLOUDWAYS_HOST` | Cloudways → Servers → Public IP |
+| `CLOUDWAYS_USER` | Cloudways → your app → Access Details → Application Credentials → username |
+| `CLOUDWAYS_PASSWORD` | the same place → password |
+
+Until the secrets are added, the workflow runs but skips the upload, with a warning.
+To redeploy by hand, open Actions → Deploy to Cloudways → Run workflow.

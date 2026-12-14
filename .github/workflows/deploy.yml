@@ -1,0 +1,65 @@
+# Automatic deploy to Cloudways.
+# Every change on the main branch rebuilds the site and copies the site/ folder
+# to public_html/site on the Cloudways application over SFTP.
+#
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDWAYS_HOST      the server's Public IP (Cloudways → Servers)
+#   CLOUDWAYS_USER      the application's SFTP username (app → Access Details)
+#   CLOUDWAYS_PASSWORD  the application's SFTP password (app → Access Details)
+#
+# You can also run it by hand: Actions → Deploy to Cloudways → Run workflow.
+
+name: Deploy to Cloudways
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the site
+        run: python3 build.py
+
+      - name: Check the Cloudways details are set
+        id: check
+        env:
+          HOST: ${{ secrets.CLOUDWAYS_HOST }}
+          USER: ${{ secrets.CLOUDWAYS_USER }}
+          PASS: ${{ secrets.CLOUDWAYS_PASSWORD }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ]; then
+            echo "::warning::Cloudways secrets are not set yet, so nothing was deployed."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install the upload tool
+        if: steps.check.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload to Cloudways
+        if: steps.check.outputs.ready == 'true'
+        env:
+          HOST: ${{ secrets.CLOUDWAYS_HOST }}
+          USER: ${{ secrets.CLOUDWAYS_USER }}
+          LFTP_PASSWORD: ${{ secrets.CLOUDWAYS_PASSWORD }}
+        run: |
+          lftp --env-password -u "$USER" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mkdir -p -f public_html/site;
+            mirror --reverse --delete --verbose --exclude-glob .well-known/ site/ public_html/site/;
+            quit
+          "
