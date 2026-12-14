@@ -16,6 +16,16 @@ The finished website is written to the **`site/`** folder. Upload the contents o
 - **Courses**: each course is one entry in `COURSES`. Every course page uses the same layout: who it's for, format, length, price, start dates, what you'll gain, FAQs, and an apply form with the course already selected.
 - **Placeholders**: anything written `[[like this]]` is a detail I didn't know. It shows **highlighted in yellow** on the page, so nothing goes live by accident. Search `build.py` for `[[` to find them all.
 
+## Layout (latest)
+
+The site now follows the **layout of the current londonmedicalexchange.co.uk**, with a more premium finish:
+
+- **Header:** logo, a language bar (English, 中文, 日本語, العربية) and the original menu: Postgraduate Courses · Healthcare Training · OET · Medical English · Services · Who We Are · Contact Us. Healthcare Training, Medical English and Services open drop-down panels like the current site's.
+- **Home page, in the original order:** London skyline banner → Managed Healthcare Services → partnership and event photos → the four programme blocks in a chequerboard → Hospital Partnerships → Medical Conferences → footer.
+- **Footer:** offices, education links, Services links with photos, WeChat and WhatsApp QR codes, and social links.
+- **Photos:** taken from the current site and saved in `assets/img/`, resized for fast loading. Please confirm you hold the rights to reuse them, especially the London skyline and any stock images.
+- **Languages:** only English exists so far. The other languages show in the bar but are greyed out until translated pages are added.
+
 ## Positioning and brand (update)
 
 The site now presents London Medical Exchange as a **premium healthcare consultancy**, with education and training as one service line.

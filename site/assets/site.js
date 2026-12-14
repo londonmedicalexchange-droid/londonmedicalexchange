@@ -89,3 +89,51 @@ document.querySelectorAll('form.finder').forEach(function (f) {
     if (v) location.href = v;
   });
 });
+
+// Drop-down menus: click to open; hover also opens on desktop
+(function () {
+  var menus = document.querySelectorAll('.menu');
+  var hoverable = window.matchMedia('(hover: hover) and (min-width: 1021px)');
+  function close(except) {
+    menus.forEach(function (m) {
+      if (m === except) return;
+      m.classList.remove('open');
+      m.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+  menus.forEach(function (m) {
+    var b = m.querySelector('button');
+    var timer;
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !m.classList.contains('open');
+      close(m);
+      m.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    m.addEventListener('mouseenter', function () {
+      if (!hoverable.matches) return;
+      clearTimeout(timer); close(m); m.classList.add('open'); b.setAttribute('aria-expanded', 'true');
+    });
+    m.addEventListener('mouseleave', function () {
+      if (!hoverable.matches) return;
+      timer = setTimeout(function () { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }, 150);
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.menu')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+
+// Photo strip: previous / next buttons and arrow keys
+(function () {
+  var g = document.querySelector('.gallery');
+  if (!g) return;
+  function move(dir) { g.scrollBy({ left: dir * g.clientWidth * 0.8, behavior: 'smooth' }); }
+  document.querySelectorAll('.gallery-nav button').forEach(function (b) {
+    b.addEventListener('click', function () { move(+b.getAttribute('data-dir')); });
+  });
+  g.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  });
+})();

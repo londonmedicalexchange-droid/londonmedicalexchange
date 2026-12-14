@@ -507,23 +507,70 @@ def section_head(eyebrow, line1, line2, text="", button=""):
 </div>"""
 
 
+CHEVRON = ('<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+           '<path d="M1 1.5l5 5 5-5"/></svg>')
+
+TRAINING_SLUGS = ["medical-observership", "online-medical-observership", "leadership-in-healthcare",
+                  "elderly-care-training", "medical-student-camp", "it-in-healthcare", "ai-in-healthcare"]
+ENGLISH_SLUGS = ["english-for-doctors", "english-for-nurses", "english-for-gps", "english-for-radiography",
+                 "english-for-pandemics", "medical-terminology", "medical-academic-writing",
+                 "writing-for-publication", "ielts-preparation", "english-level-check"]
+
+
+def _course(slug):
+    return next(c for c in COURSES if c["slug"] == slug)
+
+
+def mega(p, key, label, intro, links, current=False):
+    items = "".join(f'<a href="{p}{href}"><strong>{e(t)}</strong><span>{e(d)}</span></a>' for t, href, d in links)
+    cur = ' class="current"' if current else ""
+    return f"""<div class="menu" data-menu="{key}">
+  <button type="button" aria-expanded="false" aria-controls="mega-{key}"{cur}>{label} {CHEVRON}</button>
+  <div class="mega" id="mega-{key}"><div class="inner">
+    <div class="brand">
+      <img src="{p}assets/logo-colour.png" width="475" height="319" alt="">
+      <p class="tagline">Innovation · MedTech · Education · Conferences</p>
+      <p>{intro}</p>
+      <a class="btn btn-primary" href="{p}contact.html">Contact us {ARROW}</a>
+    </div>
+    <div class="links">{items}</div>
+  </div></div>
+</div>"""
+
+
 def header(p, active):
-    links = []
-    for label, href in NAV:
-        cur = ' aria-current="page"' if href == active else ""
-        links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
-    links.append(f'<a class="btn btn-primary" href="{p}contact.html">Book a consultation</a>')
+    cur = lambda href: ' aria-current="page"' if href == active else ""
+    training = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in TRAINING_SLUGS]
+    training.append(("All observerships", "observerships.html", "Compare in-person and online clinical observerships."))
+    english = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in ENGLISH_SLUGS]
+    services = [(s["title"], f'consultancy.html#{s["slug"]}', s["short"]) for s in CONSULTANCY]
+    edu_active = active in ("education.html",)
+    nav = f"""
+      <a href="{p}{course_url(_course('postgraduate-courses'))}"{cur(course_url(_course('postgraduate-courses')))}>Postgraduate Courses</a>
+      {mega(p, 'training', 'Healthcare Training', 'Clinical observerships and professional development for doctors, nurses and healthcare teams.', training, edu_active)}
+      <a href="{p}{course_url(_course('oet-preparation'))}">OET</a>
+      {mega(p, 'english', 'Medical English', 'The English used in real clinical settings, and preparation for the exams you need to work abroad.', english)}
+      {mega(p, 'services', 'Services', 'Consultancy for hospitals, universities and healthcare organisations, from strategy to delivery.', services, active == 'consultancy.html')}
+      <a href="{p}about.html"{cur('about.html')}>Who We Are</a>
+      <a class="btn" href="{p}contact.html">Contact Us</a>"""
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="{p}index.html" aria-label="London Medical Exchange home">
-      <img class="full on-dark" src="{p}assets/logo-white.png" width="653" height="439" alt="London Medical Exchange">
-      <img class="full on-light" src="{p}assets/logo-colour.png" width="475" height="319" alt="">
-      <img class="short on-dark" src="{p}assets/lme-white.png" width="533" height="314" alt="">
+      <img class="full on-light" src="{p}assets/logo-colour.png" width="475" height="319" alt="London Medical Exchange">
       <img class="short on-light" src="{p}assets/lme-colour.png" width="332" height="196" alt="">
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">{''.join(links)}</nav>
+    <div class="head-right">
+      <div class="langbar" aria-label="Language">
+        <span class="on" lang="en">English</span>
+        <span lang="zh" aria-disabled="true" title="Coming soon">中文</span>
+        <span lang="ja" aria-disabled="true" title="Coming soon">日本語</span>
+        <span lang="ar" aria-disabled="true" title="Coming soon">العربية</span>
+      </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">{nav}
+      </nav>
+    </div>
   </div>
 </header>"""
 
@@ -534,26 +581,45 @@ YOUTUBE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 
 
 def footer(p):
     c = CONFIG
-    svc = "".join(f'<li><a href="{p}consultancy.html#{s["slug"]}">{e(s["title"])}</a></li>' for s in CONSULTANCY)
-    edu = "".join(f'<li><a href="{p}education.html#{k}">{e(label)}</a></li>' for k, label, _ in CATEGORIES)
-    return f"""<footer class="site-footer">
+    edu = [("MSc, PGDip and PGCert", course_url(_course("postgraduate-courses"))),
+           ("Medical Observership", course_url(_course("medical-observership"))),
+           ("AI in Healthcare", course_url(_course("ai-in-healthcare"))),
+           ("Leadership in Healthcare", course_url(_course("leadership-in-healthcare"))),
+           ("Elderly Care Training", course_url(_course("elderly-care-training"))),
+           ("Medical Student Camp", course_url(_course("medical-student-camp"))),
+           ("Medical English", "education.html#english"),
+           ("OET Preparation", course_url(_course("oet-preparation"))),
+           ("IELTS Preparation", course_url(_course("ielts-preparation")))]
+    edu_html = "".join(f'<li><a href="{p}{h}">{e(t)}</a></li>' for t, h in edu)
+    return f"""<footer class="site-footer v2">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <a class="footer-logo" href="{p}index.html"><img src="{p}assets/logo-white.png" width="653" height="439" alt="London Medical Exchange"></a>
-        <p>Healthcare consultancy and medical education, connecting UK expertise with organisations and professionals worldwide.</p>
-        <div class="social"><a href="{c['linkedin']}" rel="noopener" aria-label="LinkedIn">{LINKEDIN_SVG}</a><a href="{c['youtube']}" rel="noopener" aria-label="YouTube">{YOUTUBE_SVG}</a></div>
+        <p class="tag">Innovation · MedTech · Education · Conferences</p>
+        <p class="office-name">London, UK</p>
+        <address>One Ariel Way, White City<br>London W12 7SL, United Kingdom<br><a href="tel:{c['phone_link']}">{c['phone']}</a><br><a href="mailto:{c['email']}">{c['email']}</a></address>
+        <p class="office-name">Shanghai, China</p>
+        <address>3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District, Shanghai<br><a href="mailto:{c['china_email']}">{c['china_email']}</a></address>
       </div>
-      <div><h2>Consultancy</h2><ul>{svc}</ul></div>
-      <div><h2>Education</h2><ul>{edu}<li><a href="{p}observerships.html">Observerships</a></li></ul></div>
-      <div><h2>London office</h2><address>One Ariel Way<br>White City<br>London W12 7SL<br>United Kingdom</address></div>
-      <div><h2>Shanghai office</h2><address>3288, Building 5<br>No. 59 Xi North Road<br>Luxiang, Jinshan District<br>Shanghai</address>
-        <h2 style="margin-top:26px">Contact</h2>
-        <ul><li><a href="tel:{c['phone_link']}">{c['phone']}</a></li><li><a href="mailto:{c['email']}">{c['email']}</a></li></ul>
+      <div><h2>Education and training</h2><ul>{edu_html}</ul>
+        <div class="social"><a href="{c['youtube']}" rel="noopener" aria-label="YouTube">{YOUTUBE_SVG}</a><a href="{c['linkedin']}" rel="noopener" aria-label="LinkedIn">{LINKEDIN_SVG}</a></div>
+      </div>
+      <div><h2>Services</h2>
+        <a class="mini" href="{p}consultancy.html#hospital-partnerships"><img src="{p}assets/img/hospital-partnerships.jpg" alt="" loading="lazy"><div><strong>Hospital Partnerships</strong><span>Read more →</span></div></a>
+        <a class="mini" href="{p}consultancy.html#medical-conferences"><img src="{p}assets/img/medical-conferences.jpg" alt="" loading="lazy"><div><strong>Medical Conferences</strong><span>Read more →</span></div></a>
+        <a class="mini" href="{p}consultancy.html"><img src="{p}assets/img/gallery-01.jpg" alt="" loading="lazy"><div><strong>Consultancy</strong><span>Read more →</span></div></a>
+      </div>
+      <div><h2>Connect with us · WeChat and WhatsApp</h2>
+        <div class="qrs">
+          <figure><img src="{p}assets/img/qr-wechat.png" width="360" height="352" alt="WeChat QR code for London Medical Exchange" loading="lazy"><figcaption>WeChat</figcaption></figure>
+          <figure><img src="{p}assets/img/qr-whatsapp.png" width="360" height="360" alt="WhatsApp QR code for London Medical Exchange" loading="lazy"><figcaption>WhatsApp</figcaption></figure>
+        </div>
+        <p style="margin-top:22px">London Medical Exchange brings together health professionals to deliver outstanding service, from education to medical consultancy.</p>
       </div>
     </div>
     <div class="footer-links">
-      <a href="{p}consultancy.html">Consultancy</a><a href="{p}education.html">Education and training</a><a href="{p}about.html">About</a><a href="{p}contact.html">Contact</a>
+      <a href="{p}consultancy.html">Services</a><a href="{p}education.html">Education and training</a><a href="{p}about.html">Who we are</a><a href="{p}contact.html">Contact us</a>
       <a href="{p}privacy.html">Privacy policy</a><a href="{p}cookies.html">Cookie policy</a><a href="{p}terms.html">Terms and conditions</a>
     </div>
     <div class="footer-legal">
@@ -715,55 +781,112 @@ def finder():
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
+GALLERY = [
+    ("gallery-01.jpg", "UK–Shanghai Healthcare Innovation Symposium", "wide"),
+    ("gallery-02.jpg", "Panel discussion on stage at an international healthcare conference", "tall"),
+    ("gallery-03.jpg", "Signing ceremony between Queen Mary University of London and London Medical Exchange", ""),
+    ("gallery-04.jpg", "Medical students receiving certificates at a study camp", ""),
+    ("gallery-05.jpg", "Delegates at a UK–China healthcare workforce conference", "wide"),
+    ("gallery-06.jpg", "Speaking at a healthcare cooperation event", "tall"),
+    ("gallery-07.jpg", "Hospital visit with clinical partners", ""),
+    ("gallery-08.jpg", "Signing an agreement at a workforce development conference", ""),
+    ("gallery-09.jpg", "Unveiling ceremony of a China–UK medical exchange cooperation base", "wide"),
+    ("gallery-10.jpg", "Delegation visit to a partner hospital", "tall"),
+    ("gallery-11.jpg", "Group photo with international delegates", ""),
+    ("gallery-12.jpg", "UK–China healthcare workforce development conference", ""),
+]
+
+
 def build_home():
-    featured = [c for c in COURSES if c["slug"] in (
-        "medical-observership", "postgraduate-courses", "oet-preparation", "leadership-in-healthcare")]
-    edu_cards = "".join(course_card(c, number=i) for i, c in enumerate(featured, 1))
+    def tile(slug, title, text, ic):
+        c = _course(slug)
+        return f"""<div class="tile">{icon(ic)}<h3>{e(title)}</h3><p>{e(text)}</p>
+  <a class="btn btn-ghost" href="{course_url(c)}">Read more {ARROW}</a></div>"""
+    # Alternate one large photo with a column of two smaller ones.
+    cols, i = [], 0
+    while i < len(GALLERY):
+        if len(cols) % 2 == 0:
+            group, i = GALLERY[i:i + 1], i + 1
+            cls = "gcol big"
+        else:
+            group, i = GALLERY[i:i + 2], i + 2
+            cls = "gcol"
+        figs = "".join(f'<figure><img src="assets/img/{f}" alt="{e(alt)}" loading="lazy"></figure>' for f, alt, _ in group)
+        cols.append(f'<div class="{cls}">{figs}</div>')
+    gal = "".join(cols)
     body = f"""
-<section class="hero"><div class="hero-art">{HERO_ART}</div><div class="wrap">
-  <p class="eyebrow">Healthcare consultancy · London and Shanghai</p>
-  <h1>Expert healthcare consultancy, <span class="accent">from London to the world</span></h1>
-  <p class="lead">We advise hospitals, universities and healthcare organisations on strategy, workforce development, partnerships and medical technology, and deliver education that connects professionals with UK healthcare.</p>
-  {finder()}
+<section class="photo-hero">
+  <div class="wrap">
+    <p class="strap">Innovation<b>|</b>MedTech<b>|</b>Education<b>|</b>Conferences</p>
+    <h1>Innovation for <span class="accent">improved healthcare</span></h1>
+    <p class="lead">By sharing knowledge, resources and best practice, we can work together to create a healthier world for all.</p>
+    <div class="actions">
+      {btn('contact.html?type=organisation', 'Grow your organisation with LME', 'btn-accent')}
+      <a class="btn btn-glass" href="education.html">Explore our programmes</a>
+    </div>
+  </div>
+  <div class="hero-stats" aria-hidden="true"><span>London</span><span>Shanghai</span></div>
+</section>
+
+<section class="block tint"><div class="wrap intro">
+  <div class="mark"><img src="assets/lme-colour.png" width="332" height="196" alt=""></div>
+  <div>
+    <p class="eyebrow rule">Consultancy</p>
+    <h2>Managed healthcare <span class="accent">services</span></h2>
+    <p>Our managed services help hospitals, institutions and organisations achieve lasting value through flexibility, expertise and strategic support. We provide comprehensive consultancy and tailored solutions, giving you access to the knowledge and resources needed to improve healthcare outcomes.</p>
+    <div class="pills">{''.join(f'<span>{e(s["title"])}</span>' for s in CONSULTANCY)}</div>
+    {btn('consultancy.html', 'Start today')}
+  </div>
 </div></section>
+
+<section class="block white" style="padding-bottom:88px"><div class="wrap">
+  {section_head('Partnerships and events', 'Working together ', 'across the UK and China.', 'Symposiums, signing ceremonies, hospital visits and study camps with our partners.', '<div class="gallery-nav"><button type="button" data-dir="-1" aria-label="Previous photos">&#8592;</button><button type="button" data-dir="1" aria-label="Next photos">&#8594;</button></div>')}
+</div>
+<div class="gallery-wrap"><div class="gallery" tabindex="0" aria-label="Photos of partnerships and events">{gal}</div></div>
+</section>
 
 <section class="block tint"><div class="wrap">
-  {section_head('What we do', 'Consultancy across ', 'the healthcare system.',
-                'From strategy to delivery, we bring UK healthcare expertise to organisations that want to improve care, develop their people and work internationally.',
-                btn('consultancy.html', 'Explore our services'))}
-  <div class="grid grid-3">{service_cards()}</div>
+  {section_head('Education and training', 'Programmes for ', 'healthcare professionals.', 'Medical English, elderly care, clinical observerships and leadership, taught by experienced clinicians and academics.', btn('education.html', f'All {len(COURSES)} programmes'))}
+  <div class="checker">
+    <div class="img" style="background-image:url('assets/img/medical-english.jpg')" role="img" aria-label="Nurse writing clinical notes"></div>
+    <div class="pair">
+      {tile('english-for-doctors', 'Medical English training courses', 'Communicating accurately and effectively is critical to patients’ safety, care and wellbeing. Our online courses teach the English used in healthcare.', 'book')}
+      {tile('elderly-care-training', 'Elderly care training for healthcare professionals', 'Equips doctors, nurses and care workers with the skills and knowledge to care for older people safely and effectively.', 'workforce')}
+    </div>
+    <div class="pair row-b">
+      {tile('medical-observership', 'Medical Observership Programme', 'A clinical placement where doctors and nurses observe and learn alongside UK clinicians in their own specialty.', 'stethoscope')}
+      {tile('leadership-in-healthcare', 'Leadership for healthcare professionals', 'A practical, real-world course for healthcare leaders, with online lectures from UCL academics.', 'chart')}
+    </div>
+    <div class="img row-b" style="background-image:url('assets/img/clinical-training.jpg')" role="img" aria-label="Clinicians training with virtual reality headsets"></div>
+  </div>
 </div></section>
 
-<section class="block dark"><div class="wrap">
-  {section_head('Who we work with', 'Partners to organisations ', 'across healthcare.',
-                "We tailor every engagement to the organisation we're working with and the outcomes it needs.")}
-  <div class="grid grid-4">{sector_cards()}</div>
+<section class="band"><div class="wrap">
+  <div class="media"><img src="assets/img/hospital-partnerships.jpg" alt="Aerial view of a modern hospital campus" loading="lazy"></div>
+  <div>
+    <p class="eyebrow rule">Services</p>
+    <h2>Hospital <span class="accent">partnerships</span></h2>
+    <p>Our partnership programme gives hospitals exclusive access to medical conferences, medical devices and consultancy, so your teams stay up to date with the latest advances and can draw on expert guidance from industry professionals.</p>
+    <ul class="ticks">{''.join(f'<li>{e(x)}</li>' for x in CONSULTANCY[2]['points'])}</ul>
+    {btn('consultancy.html#hospital-partnerships', 'Read more')}
+  </div>
 </div></section>
 
-<section class="block"><div class="wrap">
-  {section_head('One conversation. A clear plan.', 'Tell us what you need. ', "We'll shape the right approach.",
-                'Every engagement starts with listening. We agree the scope and outcomes with you before any work begins.',
-                btn('contact.html?type=organisation', 'Book a consultation'))}
-  {stepper(PROCESS, PROCESS_ICONS)}
-</div></section>
-
-<section class="block white"><div class="wrap">
-  {section_head('Education and training', 'Developing healthcare ', 'professionals worldwide.',
-                'From clinical observerships in London to medical English and online postgraduate study, for individual clinicians and for groups from partner organisations.',
-                btn('education.html', f'Explore all {len(COURSES)} programmes'))}
-  <div class="grid grid-4">{edu_cards}</div>
-</div></section>
-
-<section class="block tint"><div class="wrap">
-  {section_head('Our offices', 'London ', 'and Shanghai.',
-                "Teams in two of the world's major healthcare markets, working together on every project.")}
-  {offices()}
+<section class="band flip"><div class="wrap">
+  <div class="media"><img src="assets/img/medical-conferences.jpg" alt="Audience at a medical conference" loading="lazy"></div>
+  <div>
+    <p class="eyebrow rule">Services</p>
+    <h2>Medical <span class="accent">conferences</span></h2>
+    <p>We specialise in helping you plan and run successful medical conferences. Our experienced team provides full support and expert guidance, from logistics and speaker management to attendee engagement, so your event runs smoothly and makes an impact.</p>
+    <ul class="ticks">{''.join(f'<li>{e(x)}</li>' for x in CONSULTANCY[3]['points'])}</ul>
+    {btn('consultancy.html#medical-conferences', 'Read more')}
+  </div>
 </div></section>
 
 {cta_band('')}
 """
-    page("index.html", "London Medical Exchange | Healthcare consultancy and medical education",
-         "Healthcare consultancy from London and Shanghai: strategy, workforce development, hospital partnerships, medical conferences, procurement and medical technology, plus education programmes for healthcare professionals.",
+    page("index.html", "London Medical Exchange | Healthcare consultancy, education and conferences",
+         "London Medical Exchange brings together health professionals to deliver outstanding service, from medical education and clinical observerships to healthcare consultancy, hospital partnerships and medical conferences.",
          body)
 
 
