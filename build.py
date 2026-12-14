@@ -41,9 +41,8 @@ CONFIG = {
 }
 
 NAV = [
-    ("Courses", "courses.html"),
-    ("Observerships", "observerships.html"),
-    ("For organisations", "organisations.html"),
+    ("Consultancy", "consultancy.html"),
+    ("Education and training", "education.html"),
     ("About", "about.html"),
     ("Contact", "contact.html"),
 ]
@@ -306,19 +305,62 @@ COURSES = [
     ),
 ]
 
-ORG_SERVICES = [
-    ("hospital-partnerships", "Hospital partnerships",
-     "Our partnership programme gives hospitals access to medical conferences, medical devices and consultancy, so your teams stay up to date with advances in medicine and can draw on expert guidance."),
-    ("managed-services", "Managed healthcare services",
-     "Flexible, managed support that helps hospitals, institutions and organisations improve healthcare outcomes and achieve lasting value, backed by our consultancy expertise."),
-    ("medical-conferences", "Medical conferences",
-     "We help you plan and run successful medical conferences, from logistics and speaker management to attendee engagement."),
-    ("consultancy", "Consultancy",
-     "Practical guidance on the challenges healthcare organisations face, from strategic planning to improving day-to-day operations."),
-    ("staff-training", "Staff training and exchanges",
-     "Tailored training, observerships and exchange programmes for groups of clinicians from your organisation."),
-    ("procurement", "Procurement and medical technology",
-     "Access to quality medical supplies, equipment and technology at competitive prices, with support through the procurement process."),
+# ---------------------------------------------------------------------------
+# Consultancy services. Each has its own section on consultancy.html.
+# ---------------------------------------------------------------------------
+CONSULTANCY = [
+    dict(slug="strategy", title="Strategy and advisory",
+         short="Clear, practical advice on the strategic and operational challenges facing healthcare organisations.",
+         points=["Strategic planning and service development",
+                 "Operational reviews and improvement",
+                 "International healthcare partnerships between the UK and overseas organisations",
+                 "Independent expert guidance for leadership teams"]),
+    dict(slug="workforce", title="Workforce development and clinical education",
+         short="Tailored education programmes that build the skills, confidence and leadership of your clinical teams.",
+         points=["Bespoke training programmes for groups of clinicians",
+                 "Clinical observerships with UK clinical partners",
+                 "Medical English and communication training",
+                 "Leadership development and postgraduate pathways"]),
+    dict(slug="hospital-partnerships", title="Hospital partnerships",
+         short="A partnership programme that gives hospitals access to UK expertise, medical conferences, devices and consultancy.",
+         points=["Access to medical conferences and specialist events",
+                 "Guidance on medical devices and new technology",
+                 "Clinical exchanges and research collaboration",
+                 "Ongoing expert advice from industry professionals"]),
+    dict(slug="medical-conferences", title="Medical conferences and events",
+         short="End-to-end planning and delivery of medical conferences, so your event runs smoothly and makes an impact.",
+         points=["Event strategy, planning and logistics",
+                 "Speaker identification and management",
+                 "Delegate registration and engagement",
+                 "International delegations to UK events"]),
+    dict(slug="procurement", title="Medical technology and procurement",
+         short="Access to quality medical supplies, equipment and technology at competitive prices, with expert support throughout.",
+         points=["Sourcing medical supplies and equipment",
+                 "Evaluating medical technology options",
+                 "Supplier selection and negotiation",
+                 "Support from specification to delivery"]),
+    dict(slug="managed-services", title="Managed healthcare services",
+         short="Flexible, ongoing support that gives your organisation the expertise and capacity it needs, when it needs it.",
+         points=["Long-term programme management",
+                 "Flexible access to specialist expertise",
+                 "Coordinated delivery across London and Shanghai",
+                 "Regular reporting and review"]),
+]
+ORG_SERVICES = [(s["slug"], s["title"], s["short"]) for s in CONSULTANCY]
+
+SECTORS = [
+    ("Hospitals and health systems", "Improving services, developing clinical teams and building international partnerships."),
+    ("Universities and medical schools", "Widening access to education and connecting learners with UK clinical expertise."),
+    ("Healthcare organisations", "Strategic and operational support for providers, institutions and professional bodies."),
+    ("Medical technology companies", "Connecting innovation with the clinicians and organisations who use it."),
+]
+
+PROCESS = [
+    ("Initial consultation", "A confidential conversation about your organisation, goals and timescales."),
+    ("Discovery", "We take time to understand your context, challenges and the outcomes you need."),
+    ("Proposal", "A tailored plan with clear scope, deliverables, costs and schedule."),
+    ("Delivery", "A dedicated team in London and Shanghai manages delivery from start to finish."),
+    ("Review", "We measure results with you and agree the next steps."),
 ]
 
 TEAM = [
@@ -361,20 +403,19 @@ def chat_buttons(p=""):
             f'<span class="chat chat-wc">WeChat ID: {CONFIG["wechat_id"]}</span></div>')
 
 
-def enquiry_form(p="", preselect="", enquirer="individual", heading="Send us an enquiry", compact=False):
-    opts = ['<option value="">Please choose…</option>']
+def enquiry_form(p="", preselect="", enquirer="organisation", heading="Book a consultation"):
+    opts = ['<option value="">Please choose…</option>', '<optgroup label="Consultancy">']
+    for slug, label, _ in ORG_SERVICES:
+        sel = " selected" if slug == preselect else ""
+        opts.append(f'<option value="{slug}"{sel}>{e(label)}</option>')
+    opts.append("</optgroup>")
     for key, label, _ in CATEGORIES:
-        opts.append(f'<optgroup label="{e(label)}">')
+        opts.append(f'<optgroup label="Education: {e(label)}">')
         for c in COURSES:
             if c["cat"] == key:
                 sel = " selected" if c["slug"] == preselect else ""
                 opts.append(f'<option value="{c["slug"]}"{sel}>{e(plain(c["title"]))}</option>')
         opts.append("</optgroup>")
-    opts.append('<optgroup label="For organisations">')
-    for slug, label, _ in ORG_SERVICES:
-        sel = " selected" if slug == preselect else ""
-        opts.append(f'<option value="{slug}"{sel}>{e(label)}</option>')
-    opts.append("</optgroup>")
     opts.append('<option value="other">Something else</option>')
     fid = "f-" + (preselect or "main")
     ind = " checked" if enquirer == "individual" else ""
@@ -382,26 +423,26 @@ def enquiry_form(p="", preselect="", enquirer="individual", heading="Send us an 
     return f"""
 <div class="form-box" id="enquire">
   <h2>{heading}</h2>
-  <p class="meta">We reply within [[two working days]]. Fields marked <span class="req">*</span> are required.</p>
+  <p class="meta">A member of our team will reply within [[two working days]]. Fields marked <span class="req">*</span> are required.</p>
   <form class="form enquiry" data-email="{CONFIG['email']}" data-endpoint="{CONFIG['form_endpoint']}" novalidate>
     <fieldset style="border:0;padding:0;margin:0">
-      <legend class="sr" style="font-weight:600;color:var(--navy);font-size:.92rem;margin-bottom:6px">I am</legend>
-      <label class="check"><input type="radio" name="enquirer" value="individual"{ind}> A healthcare professional or student</label>
+      <legend style="font-weight:600;color:var(--navy-ink);font-size:.9rem;margin-bottom:8px;padding:0">I am</legend>
       <label class="check"><input type="radio" name="enquirer" value="organisation"{org}> Contacting on behalf of an organisation</label>
+      <label class="check"><input type="radio" name="enquirer" value="individual"{ind}> A healthcare professional or student</label>
     </fieldset>
     <div class="row">
       <div><label for="{fid}-name">Full name <span class="req">*</span></label><input id="{fid}-name" name="name" autocomplete="name" required></div>
       <div><label for="{fid}-email">Email <span class="req">*</span></label><input id="{fid}-email" name="email" type="email" autocomplete="email" required></div>
     </div>
     <div class="row">
-      <div><label for="{fid}-phone">Phone or WhatsApp</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="{fid}-role">Organisation or profession</label><input id="{fid}-role" name="role" autocomplete="organization" placeholder="e.g. hospital name, or Cardiologist"></div>
       <div><label for="{fid}-country">Country</label><input id="{fid}-country" name="country" autocomplete="country-name"></div>
     </div>
     <div class="row">
-      <div><label for="{fid}-role">Profession or organisation</label><input id="{fid}-role" name="role" placeholder="e.g. Cardiologist, or hospital name"></div>
+      <div><label for="{fid}-phone">Phone or WhatsApp</label><input id="{fid}-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div><label for="{fid}-interest">I'm interested in <span class="req">*</span></label><select id="{fid}-interest" name="interest" required>{''.join(opts)}</select></div>
     </div>
-    <div><label for="{fid}-msg">Your message</label><textarea id="{fid}-msg" name="message" placeholder="Tell us about your plans, preferred dates and any questions."></textarea></div>
+    <div><label for="{fid}-msg">How can we help?</label><textarea id="{fid}-msg" name="message" placeholder="Tell us about your organisation or plans, your goals and any timescales."></textarea></div>
     <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <label class="check"><input type="checkbox" name="consent" required> <span>I agree that London Medical Exchange may use these details to reply to my enquiry, as described in the <a href="{p}privacy.html">privacy policy</a>. <span class="req">*</span></span></label>
     <div><button class="btn btn-primary" type="submit">Send enquiry</button></div>
@@ -415,11 +456,14 @@ def header(p, active):
     for label, href in NAV:
         cur = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{p}{href}"{cur}>{label}</a>')
-    links.append(f'<a class="btn btn-primary" href="{p}contact.html">Enquire</a>')
+    links.append(f'<a class="btn btn-primary" href="{p}contact.html">Book a consultation</a>')
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="{p}index.html" aria-label="London Medical Exchange home">London Medical Exchange<span>Education · Healthcare</span></a>
+    <a class="logo" href="{p}index.html">
+      <img class="logo-full" src="{p}assets/logo-colour.png" width="475" height="319" alt="London Medical Exchange">
+      <img class="logo-short" src="{p}assets/lme-colour.png" width="332" height="196" alt="London Medical Exchange">
+    </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">{''.join(links)}</nav>
   </div>
@@ -427,21 +471,19 @@ def header(p, active):
 
 
 def footer(p):
-    cats = "".join(
-        f'<li><a href="{p}courses.html#{k}">{e(label)}</a></li>' for k, label, _ in CATEGORIES)
-    orgs = "".join(
-        f'<li><a href="{p}organisations.html#{s}">{e(l)}</a></li>' for s, l, _ in ORG_SERVICES[:4])
+    svc = "".join(f'<li><a href="{p}consultancy.html#{s["slug"]}">{e(s["title"])}</a></li>' for s in CONSULTANCY)
+    edu = "".join(f'<li><a href="{p}education.html#{k}">{e(label)}</a></li>' for k, label, _ in CATEGORIES)
     c = CONFIG
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h2>London Medical Exchange</h2>
-        <p>Training, clinical experience and partnerships that connect healthcare professionals around the world with UK healthcare.</p>
+        <a class="footer-logo" href="{p}index.html"><img src="{p}assets/logo-white.png" width="653" height="439" alt="London Medical Exchange"></a>
+        <p>Healthcare consultancy and medical education, connecting UK expertise with organisations and professionals worldwide.</p>
         {chat_buttons(p)}
       </div>
-      <div><h2>Courses</h2><ul>{cats}<li><a href="{p}observerships.html">Observerships</a></li></ul></div>
-      <div><h2>For organisations</h2><ul>{orgs}</ul></div>
+      <div><h2>Consultancy</h2><ul>{svc}</ul></div>
+      <div><h2>Education</h2><ul>{edu}<li><a href="{p}observerships.html">Observerships</a></li></ul></div>
       <div>
         <h2>Contact</h2>
         <address>
@@ -449,7 +491,7 @@ def footer(p):
           <a href="tel:{c['phone_link']}">{c['phone']}</a><br>
           <a href="mailto:{c['email']}">{c['email']}</a>
         </address>
-        <ul style="margin-top:14px"><li><a href="{c['linkedin']}" rel="noopener">LinkedIn</a></li><li><a href="{c['youtube']}" rel="noopener">YouTube</a></li></ul>
+        <ul style="margin-top:16px"><li><a href="{c['linkedin']}" rel="noopener">LinkedIn</a></li><li><a href="{c['youtube']}" rel="noopener">YouTube</a></li></ul>
       </div>
     </div>
     <div class="footer-legal">
@@ -478,7 +520,12 @@ def page(path, title, description, body, active="", canonical=None):
 <meta property="og:title" content="{e(plain(full_title))}">
 <meta property="og:description" content="{e(plain(description))}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{CONFIG['site_url']}/assets/logo-colour.png">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#001a5c">
+<link rel="icon" type="image/png" href="{p}assets/favicon.png">
+<link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
+<link rel="preload" href="{p}assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/site.css">
 </head>
 <body>
@@ -496,14 +543,19 @@ def page(path, title, description, body, active="", canonical=None):
     dest.write_text(tbc(doc), encoding="utf-8")
 
 
-def cta_band(p, title="Not sure which programme is right for you?",
-             text="Tell us about your experience and goals, and we'll recommend the best route.",
-             enquirer="individual"):
+def cta_band(p, title="Let's talk about your next project",
+             text="Tell us about your organisation and goals. A senior member of our team will be in touch within [[two working days]].",
+             enquirer="organisation", button="Book a consultation"):
     return f"""<section class="cta-band"><div class="wrap">
   <div><h2>{title}</h2><p>{text}</p></div>
-  <div class="actions"><a class="btn btn-light" href="{p}contact.html?type={enquirer}">Send an enquiry</a>
+  <div class="actions"><a class="btn btn-accent" href="{p}contact.html?type={enquirer}">{button}</a>
   <a class="btn btn-outline-light" href="tel:{CONFIG['phone_link']}">Call {CONFIG['phone']}</a></div>
 </div></section>"""
+
+
+EDU_CTA = dict(title="Not sure which programme is right for you?",
+               text="Tell us about your experience and goals, and we'll recommend the best route.",
+               enquirer="individual", button="Send an enquiry")
 
 
 def course_card(c, p=""):
@@ -511,103 +563,180 @@ def course_card(c, p=""):
   <h3>{e(plain(c['title']))}</h3>
   <p class="meta">{tbc(e(c['fmt']))} · {tbc(e(c['length']))}</p>
   <p>{e(c['short'])}</p>
-  <span class="more">Course details</span>
+  <span class="more">Programme details</span>
 </a>"""
+
+
+# The brand's bar motif, drawn large for the home page.
+HERO_ART = """<svg viewBox="0 0 440 470" role="img" aria-label="London Medical Exchange brand mark">
+  <rect x="0"   y="190" width="56" height="140" rx="28" fill="#2f5fe0"/>
+  <rect x="88"  y="10"  width="56" height="380" rx="28" fill="#f0b878"/>
+  <rect x="176" y="170" width="56" height="290" rx="28" fill="#4f82f7"/>
+  <rect x="264" y="110" width="56" height="230" rx="28" fill="#ffffff" fill-opacity=".92"/>
+  <rect x="352" y="60"  width="56" height="130" rx="28" fill="#f0b878"/>
+</svg>"""
+
+
+def service_tiles(p=""):
+    return "".join(
+        f'<a class="service card-link" href="{p}consultancy.html#{s["slug"]}"><h3>{e(s["title"])}</h3>'
+        f'<p>{e(s["short"])}</p><span class="link-arrow">Find out more</span></a>' for s in CONSULTANCY)
+
+
+def sectors_list():
+    return "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in SECTORS)
+
+
+def process_steps():
+    return "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in PROCESS)
+
+
+def offices(dark=False):
+    c = CONFIG
+    return f"""<div class="offices">
+  <div class="office"><h3>London</h3><address>One Ariel Way, White City<br>London W12 7SL, United Kingdom<br><a href="tel:{c['phone_link']}">{c['phone']}</a><br><a href="mailto:{c['email']}">{c['email']}</a></address></div>
+  <div class="office"><h3>Shanghai</h3><address>3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District, Shanghai, China<br><a href="mailto:{c['china_email']}">{c['china_email']}</a></address></div>
+</div>"""
 
 
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
 def build_home():
-    featured = [c for c in COURSES if c["slug"] in (
-        "medical-observership", "postgraduate-courses", "oet-preparation",
-        "english-for-doctors", "leadership-in-healthcare", "elderly-care-training")]
-    cards = "".join(f'<div class="card"><span class="tag">{e(next(l for k,l,_ in CATEGORIES if k==c["cat"]))}</span>'
-                    f'<h3>{e(c["title"])}</h3><p>{e(c["short"])}</p>'
-                    f'<a class="more" href="{course_url(c)}">Course details</a></div>' for c in featured)
+    edu_areas = "".join(f"<li>{e(label)}</li>" for _, label, _ in CATEGORIES)
     body = f"""
 <section class="hero"><div class="wrap">
-  <p class="eyebrow">London Medical Exchange</p>
-  <h1>Train, observe and grow your career with UK healthcare</h1>
-  <p class="lead">We help doctors, nurses and healthcare professionals from around the world gain UK clinical experience, medical English and postgraduate qualifications. We also partner with hospitals and organisations to train their teams.</p>
-  <div class="actions">
-    <a class="btn btn-light" href="courses.html">Explore courses</a>
-    <a class="btn btn-outline-light" href="organisations.html">For hospitals and organisations</a>
+  <div>
+    <p class="eyebrow">Healthcare consultancy · London and Shanghai</p>
+    <h1>Expert healthcare consultancy, from London to the world</h1>
+    <p class="lead">London Medical Exchange advises hospitals, universities and healthcare organisations on strategy, workforce development, partnerships and medical technology, and delivers education programmes that connect professionals with UK healthcare.</p>
+    <div class="actions">
+      <a class="btn btn-accent" href="contact.html?type=organisation">Book a consultation</a>
+      <a class="btn btn-outline-light" href="consultancy.html">Our services</a>
+    </div>
   </div>
+  <div class="hero-art">{HERO_ART}</div>
 </div></section>
 
-<section class="block paths"><div class="wrap">
-  <div class="grid grid-2">
-    <div class="card">
-      <p class="eyebrow">For individuals</p>
-      <h2>I'm a healthcare professional</h2>
-      <p>Build the experience, language and qualifications you need for an international career.</p>
-      <ul>
-        <li>Clinical observerships in London</li>
-        <li>Medical English, OET and IELTS preparation</li>
-        <li>Online postgraduate courses (MSc, PGDip, PGCert)</li>
-        <li>Leadership, elderly care and digital health courses</li>
-      </ul>
-      <p style="margin-top:auto"><a class="btn btn-primary" href="courses.html">Find a course</a></p>
-    </div>
-    <div class="card card-navy">
-      <p class="eyebrow">For organisations</p>
-      <h2>I represent a hospital or organisation</h2>
-      <p>Work with us to develop your people, run events and access UK expertise.</p>
-      <ul>
-        <li>Hospital partnerships</li>
-        <li>Group training and clinical exchanges</li>
-        <li>Medical conference planning</li>
-        <li>Consultancy, procurement and medical technology</li>
-      </ul>
-      <p style="margin-top:auto"><a class="btn btn-light" href="organisations.html">See our services</a></p>
-    </div>
+<section class="block"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">What we do</p><h2>Consultancy across the healthcare system</h2></div>
+    <p>From strategy to delivery, we bring UK healthcare expertise to organisations that want to improve care, develop their people and work internationally.</p>
+  </div>
+  <div class="grid grid-3">{service_tiles()}</div>
+</div></section>
+
+<section class="block dark"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">Who we work with</p><h2>Partners to organisations across healthcare</h2></div>
+    <p>We tailor every engagement to the organisation we're working with and the outcomes it needs.</p>
+  </div>
+  <ul class="sectors">{sectors_list()}</ul>
+</div></section>
+
+<section class="block"><div class="wrap split">
+  <div>
+    <p class="eyebrow">Education and training</p>
+    <h2>Developing healthcare professionals worldwide</h2>
+    <p>Alongside our consultancy work, we run education programmes for individual clinicians and for groups from partner organisations, from clinical observerships in London to medical English and online postgraduate study.</p>
+    <p style="margin-top:28px"><a class="btn btn-ghost" href="education.html">Explore education and training</a></p>
+  </div>
+  <div class="panel">
+    <h3>Programme areas</h3>
+    <ul class="ticks">{edu_areas}<li>Clinical observerships in London</li></ul>
   </div>
 </div></section>
 
 <section class="block alt"><div class="wrap">
-  <h2>Popular programmes</h2>
-  <p class="section-intro">Every course page sets out who it's for, how long it takes, how it's delivered, what it costs and when it starts.</p>
-  <div class="grid grid-3">{cards}</div>
-  <p style="margin-top:32px"><a class="btn btn-ghost" href="courses.html">See all courses</a></p>
+  <div class="section-head">
+    <div><p class="eyebrow">How we work</p><h2>A clear, collaborative process</h2></div>
+    <p>Every engagement starts with listening. We agree the scope and outcomes with you before any work begins.</p>
+  </div>
+  <ol class="steps">{process_steps()}</ol>
 </div></section>
 
 <section class="block"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="section-intro">From first enquiry to your certificate, one team supports you in London and Shanghai.</p>
-  <ol class="steps grid grid-4">
-    <li><h3>Tell us your goals</h3><p>Send an enquiry or message us on WhatsApp or WeChat.</p></li>
-    <li><h3>Get a recommendation</h3><p>We suggest the right course or placement and explain costs and dates.</p></li>
-    <li><h3>Apply and prepare</h3><p>We help with your application, documents and, for London programmes, visa letters and accommodation.</p></li>
-    <li><h3>Learn and complete</h3><p>Study online or in London, with support throughout, and receive your certificate.</p></li>
-  </ol>
+  <div class="section-head">
+    <div><p class="eyebrow">Our offices</p><h2>London and Shanghai</h2></div>
+    <p>Teams in two of the world's major healthcare markets, working together on every project.</p>
+  </div>
+  {offices()}
 </div></section>
 
 {cta_band('')}
 """
-    page("index.html", "London Medical Exchange | UK healthcare training and clinical experience",
-         "Clinical observerships in London, medical English, OET and IELTS preparation, and online postgraduate courses for international healthcare professionals. Partnerships for hospitals and organisations.",
+    page("index.html", "London Medical Exchange | Healthcare consultancy and medical education",
+         "Healthcare consultancy from London and Shanghai: strategy, workforce development, hospital partnerships, medical conferences, procurement and medical technology, plus education programmes for healthcare professionals.",
          body)
 
 
-def build_courses():
+def build_consultancy():
+    rows = []
+    for s in CONSULTANCY:
+        pts = "".join(f"<li>{e(x)}</li>" for x in s["points"])
+        rows.append(f"""<div class="split" id="{s['slug']}" style="padding:56px 0;border-top:1px solid var(--line);align-items:start;scroll-margin-top:100px">
+  <div><h2 style="font-size:1.8rem">{e(s['title'])}</h2><p style="color:var(--muted);font-size:1.08rem">{e(s['short'])}</p>
+  <a class="link-arrow" href="contact.html?type=organisation&amp;course={s['slug']}">Discuss your requirements</a></div>
+  <ul class="ticks">{pts}</ul>
+</div>""")
+    body = f"""
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Consultancy</p>
+  <h1>Healthcare consultancy services</h1>
+  <p class="lead">We work with hospitals, universities and healthcare organisations to plan, improve and deliver, bringing UK healthcare expertise to every engagement.</p>
+</div></section>
+<section class="block" style="padding-top:48px"><div class="wrap">{''.join(rows)}</div></section>
+<section class="block dark"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">Who we work with</p><h2>Partners to organisations across healthcare</h2></div>
+    <p>We tailor every engagement to the organisation we're working with and the outcomes it needs.</p>
+  </div>
+  <ul class="sectors">{sectors_list()}</ul>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">How we work</p><h2>A clear, collaborative process</h2></div>
+    <p>Every engagement starts with listening. We agree the scope and outcomes with you before any work begins.</p>
+  </div>
+  <ol class="steps">{process_steps()}</ol>
+</div></section>
+<section class="block"><div class="wrap" style="max-width:860px">
+  {enquiry_form('', heading='Book a consultation')}
+</div></section>
+"""
+    page("consultancy.html", "Healthcare consultancy services",
+         "Strategy and advisory, workforce development, hospital partnerships, medical conferences, medical technology and procurement, and managed healthcare services from London Medical Exchange.",
+         body, active="consultancy.html")
+
+
+def build_education():
     groups = []
     for key, label, intro in CATEGORIES:
         cards = "".join(course_card(c) for c in COURSES if c["cat"] == key)
-        groups.append(f"""<div class="course-group" id="{key}">
-  <h2>{e(label)}</h2><p>{e(intro)}</p>
+        extra = ('<p><a class="link-arrow" href="observerships.html">About our observership programmes</a></p>'
+                 if key == "clinical" else "")
+        groups.append(f"""<div class="course-group" id="{key}" style="scroll-margin-top:100px">
+  <h2>{e(label)}</h2><p>{e(intro)}</p>{extra}
   <div class="grid grid-3">{cards}</div></div>""")
     body = f"""
 <section class="page-head"><div class="wrap">
-  <h1>Courses</h1>
-  <p class="lead">Postgraduate study, clinical experience, medical English and professional development for healthcare professionals worldwide.</p>
+  <p class="eyebrow">Education and training</p>
+  <h1>Education for healthcare professionals</h1>
+  <p class="lead">Postgraduate study, clinical experience, medical English and professional development, for individual clinicians and for groups from partner organisations.</p>
 </div></section>
-<section class="block"><div class="wrap">{''.join(groups)}</div></section>
-{cta_band('')}
+<section class="block"><div class="wrap">
+  <div class="panel" style="margin-bottom:72px">
+    <h3>Training a team?</h3>
+    <p style="margin:0 0 20px;max-width:62ch">We design tailored programmes for hospitals and organisations, combining courses, observerships and leadership development.</p>
+    <a class="btn btn-accent" href="consultancy.html#workforce">Workforce development</a>
+  </div>
+  {''.join(groups)}
+</div></section>
+{cta_band('', **EDU_CTA)}
 """
-    page("courses.html", "Courses",
-         "All London Medical Exchange courses: online postgraduate study, medical observerships, medical English, OET, IELTS and professional development for healthcare professionals.",
-         body, active="courses.html")
+    page("education.html", "Education and training",
+         "Education and training for healthcare professionals: online postgraduate study, clinical observerships in London, medical English, OET and IELTS preparation, and professional development.",
+         body, active="education.html")
 
 
 def build_course(c):
@@ -622,23 +751,23 @@ def build_course(c):
     faqs = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c["faqs"])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
     rel = "".join(course_card(x, p) for x in related)
-    rel_html = f'<section class="block alt"><div class="wrap"><h2>Related courses</h2><div class="grid grid-3">{rel}</div></div></section>' if related else ""
+    rel_html = f'<section class="block alt"><div class="wrap"><h2>Related programmes</h2><div class="grid grid-3">{rel}</div></div></section>' if related else ""
     body = f"""
 <section class="page-head"><div class="wrap">
-  <p class="crumbs"><a href="{p}courses.html">Courses</a> › <a href="{p}courses.html#{c['cat']}">{e(cat_label)}</a></p>
+  <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#{c['cat']}">{e(cat_label)}</a></p>
   <h1>{e(c['title'])}</h1>
   <p class="lead">{e(c['short'])}</p>
 </div></section>
 <section class="block"><div class="wrap course-layout">
   <div>
     <div class="course-section"><h2>Who it's for</h2><p>{e(c['who'])}</p></div>
-    <div class="course-section"><h2>About the course</h2>{overview}</div>
+    <div class="course-section"><h2>About the programme</h2>{overview}</div>
     <div class="course-section"><h2>What you'll gain</h2><ul class="ticks">{outcomes}</ul></div>
     {included}
     <div class="course-section"><h2>Frequently asked questions</h2>{faqs}</div>
-    {enquiry_form(p, preselect=c['slug'], heading='Apply or ask a question')}
+    {enquiry_form(p, preselect=c['slug'], enquirer='individual', heading='Apply or ask a question')}
   </div>
-  <aside class="facts" aria-label="Course summary">
+  <aside class="facts" aria-label="Programme summary">
     <dl>
       <dt>Format</dt><dd>{e(c['fmt'])}</dd>
       <dt>Length</dt><dd>{e(c['length'])}</dd>
@@ -652,15 +781,21 @@ def build_course(c):
 {rel_html}
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
-         active="observerships.html" if c["cat"] == "clinical" else "courses.html")
+         active="education.html")
 
 
 def build_observerships():
     obs = next(c for c in COURSES if c["slug"] == "medical-observership")
     cards = "".join(course_card(c) for c in COURSES if c["cat"] == "clinical")
     inc = "".join(f"<li>{e(t)}</li>" for t in obs["included"])
+    steps = [("Enquire", "Tell us your specialty, experience and preferred dates."),
+             ("Match and apply", "We match you with a UK clinical partner and help with your documents and visa letter."),
+             ("Arrive in London", "We meet you at the airport and take you to your accommodation."),
+             ("Observe and present", "Finish with a 15-minute presentation and a certificate from the host hospital.")]
+    st = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in steps)
     body = f"""
 <section class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="education.html">Education and training</a></p>
   <h1>Clinical observerships</h1>
   <p class="lead">Experience UK healthcare from the inside. Observe UK doctors and nurses in your specialty, learn how the NHS manages patients, and build international connections.</p>
 </div></section>
@@ -668,105 +803,68 @@ def build_observerships():
   <h2>Choose your programme</h2>
   <div class="grid grid-3">{cards}</div>
 </div></section>
-<section class="block alt"><div class="wrap">
-  <div class="grid grid-2">
-    <div>
-      <h2>We take care of the details</h2>
-      <p>For London placements, our team arranges everything around your clinical time, so you can focus on learning.</p>
-      <ul class="ticks">{inc}</ul>
-    </div>
-    <div>
-      <h2>How it works</h2>
-      <ol class="steps" style="display:grid;gap:28px">
-        <li><h3>Enquire</h3><p>Tell us your specialty, experience and preferred dates.</p></li>
-        <li><h3>Match and apply</h3><p>We match you with a UK clinical partner and help with your documents and visa letter.</p></li>
-        <li><h3>Arrive in London</h3><p>We meet you at the airport and take you to your accommodation.</p></li>
-        <li><h3>Observe, present and graduate</h3><p>Finish with a 15-minute presentation and a certificate from the host hospital.</p></li>
-      </ol>
-    </div>
+<section class="block alt"><div class="wrap split" style="align-items:start">
+  <div class="panel">
+    <h3>We take care of the details</h3>
+    <p>For London placements, our team arranges everything around your clinical time, so you can focus on learning.</p>
+    <ul class="ticks">{inc}</ul>
+  </div>
+  <div>
+    <h2>How it works</h2>
+    <ol class="steps vertical">{st}</ol>
   </div>
 </div></section>
-{cta_band('', 'Ready to plan your observership?', 'Tell us your specialty and preferred dates and we will confirm availability.')}
+{cta_band('', 'Ready to plan your observership?', 'Tell us your specialty and preferred dates and we will confirm availability.', 'individual', 'Send an enquiry')}
 """
     page("observerships.html", "Clinical observerships in London",
          "Medical observerships in London for international doctors and nurses, with accommodation, visa letter, airport transfer and 24/7 support included. Online observerships also available.",
-         body, active="observerships.html")
-
-
-def build_orgs():
-    cards = "".join(f'<div class="card" id="{s}"><h3>{e(l)}</h3><p>{e(t)}</p>'
-                    f'<a class="more" href="contact.html?type=organisation&amp;course={s}">Discuss your needs</a></div>'
-                    for s, l, t in ORG_SERVICES)
-    body = f"""
-<section class="page-head"><div class="wrap">
-  <h1>For hospitals and organisations</h1>
-  <p class="lead">We help hospitals, universities and healthcare organisations develop their people, share knowledge with UK healthcare and run successful events.</p>
-</div></section>
-<section class="block"><div class="wrap">
-  <div class="grid grid-3">{cards}</div>
-</div></section>
-<section class="block alt"><div class="wrap">
-  <h2>How we work with you</h2>
-  <ol class="steps grid grid-4">
-    <li><h3>Discovery call</h3><p>We learn about your organisation, goals and timescales.</p></li>
-    <li><h3>Proposal</h3><p>We put together a tailored plan, costs and schedule.</p></li>
-    <li><h3>Delivery</h3><p>Our teams in London and Shanghai manage delivery from start to finish.</p></li>
-    <li><h3>Review</h3><p>We review the results with you and plan next steps.</p></li>
-  </ol>
-</div></section>
-<section class="block"><div class="wrap" style="max-width:820px">
-  {enquiry_form('', enquirer='organisation', heading='Talk to our partnerships team')}
-</div></section>
-"""
-    page("organisations.html", "For hospitals and organisations",
-         "Hospital partnerships, managed healthcare services, group training, medical conference planning, consultancy and procurement from London Medical Exchange.",
-         body, active="organisations.html")
+         body, active="education.html")
 
 
 def build_about():
     team = "".join(f"<li><strong>{e(n)}</strong><span>{e(r)}</span></li>" for n, r in TEAM)
     body = f"""
 <section class="page-head"><div class="wrap">
-  <h1>About London Medical Exchange</h1>
-  <p class="lead">We connect healthcare professionals and organisations around the world with UK healthcare expertise, through education, clinical experience and partnerships.</p>
+  <p class="eyebrow">About us</p>
+  <h1>Connecting UK healthcare expertise with the world</h1>
+  <p class="lead">London Medical Exchange is a healthcare consultancy and education provider, working with organisations and professionals across the UK, China and beyond.</p>
 </div></section>
-<section class="block"><div class="wrap">
-  <div class="grid grid-2">
-    <div>
-      <h2>What we do</h2>
-      <p>We believe that by sharing knowledge, resources and best practice, we can work together to create a healthier world for all.</p>
-      <p>For individual professionals, we offer clinical observerships in London, medical English and exam preparation, online postgraduate courses and professional development.</p>
-      <p>For hospitals and organisations, we provide partnerships, group training, conference planning, consultancy and procurement support.</p>
-    </div>
-    <div>
-      <h2>Our offices</h2>
-      <div class="office" style="margin-bottom:24px">
-        <h3>London, United Kingdom</h3>
-        <address>One Ariel Way, White City<br>London W12 7SL<br><a href="tel:{CONFIG['phone_link']}">{CONFIG['phone']}</a><br><a href="mailto:{CONFIG['email']}">{CONFIG['email']}</a></address>
-      </div>
-      <div class="office">
-        <h3>Shanghai, China</h3>
-        <address>3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District, Shanghai<br><a href="mailto:{CONFIG['china_email']}">{CONFIG['china_email']}</a></address>
-      </div>
-    </div>
+<section class="block"><div class="wrap split" style="align-items:start">
+  <div>
+    <p class="eyebrow">Our purpose</p>
+    <h2>Innovation for improved healthcare</h2>
+    <p>We believe that by sharing knowledge, resources and best practice, we can work together to create a healthier world for all.</p>
+  </div>
+  <div>
+    <p>For organisations, we provide consultancy across strategy, workforce development, hospital partnerships, medical conferences, procurement and medical technology, and managed healthcare services.</p>
+    <p>For healthcare professionals, we offer clinical observerships in London, medical English and exam preparation, online postgraduate study and professional development.</p>
+    <p>We are committed to excellence, integrity and innovation in everything we do.</p>
   </div>
 </div></section>
 <section class="block alt"><div class="wrap">
-  <h2>Our team</h2>
+  <div class="section-head">
+    <div><p class="eyebrow">Leadership</p><h2>Our team</h2></div>
+    <p>A team in London and Shanghai with experience across clinical practice, education and international healthcare.</p>
+  </div>
   <ul class="team">{team}</ul>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Our offices</p><h2>London and Shanghai</h2></div><p></p></div>
+  {offices()}
 </div></section>
 {cta_band('')}
 """
     page("about.html", "About us",
-         "London Medical Exchange connects healthcare professionals and organisations worldwide with UK healthcare, through education, clinical experience and partnerships. Offices in London and Shanghai.",
+         "London Medical Exchange is a healthcare consultancy and education provider with offices in London and Shanghai, connecting UK healthcare expertise with organisations and professionals worldwide.",
          body, active="about.html")
 
 
 def build_contact():
     body = f"""
 <section class="page-head"><div class="wrap">
-  <h1>Contact us</h1>
-  <p class="lead">Send us an enquiry, call, or message us on WhatsApp or WeChat. We reply within [[two working days]].</p>
+  <p class="eyebrow">Contact</p>
+  <h1>Book a consultation</h1>
+  <p class="lead">Tell us about your organisation and what you'd like to achieve. A member of our team will reply within [[two working days]].</p>
 </div></section>
 <section class="block"><div class="wrap course-layout">
   <div>{enquiry_form('', heading='Send an enquiry')}</div>
@@ -776,14 +874,14 @@ def build_contact():
     <p><strong>Email</strong><br><a href="mailto:{CONFIG['email']}">{CONFIG['email']}</a></p>
     <p><strong>Messaging</strong></p>
     {chat_buttons('')}
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
-    <div class="office" style="margin-bottom:20px"><h3>London</h3><address>One Ariel Way, White City<br>London W12 7SL<br>United Kingdom</address></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+    <div class="office" style="margin-bottom:22px"><h3>London</h3><address>One Ariel Way, White City<br>London W12 7SL<br>United Kingdom</address></div>
     <div class="office"><h3>Shanghai</h3><address>3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District<br>Shanghai, China<br><a href="mailto:{CONFIG['china_email']}">{CONFIG['china_email']}</a></address></div>
   </aside>
 </div></section>
 """
-    page("contact.html", "Contact us",
-         "Contact London Medical Exchange in London or Shanghai by enquiry form, phone, email, WhatsApp or WeChat.",
+    page("contact.html", "Book a consultation",
+         "Contact London Medical Exchange in London or Shanghai to book a consultation, or enquire about our education programmes, by form, phone, email, WhatsApp or WeChat.",
          body, active="contact.html")
 
 
@@ -888,12 +986,12 @@ def build_404():
     body = """
 <section class="page-head"><div class="wrap"><h1>Page not found</h1>
 <p class="lead">Sorry, we couldn't find that page. It may have moved as part of our new website.</p></div></section>
-<section class="block"><div class="wrap"><p><a class="btn btn-primary" href="/index.html">Go to the home page</a> <a class="btn btn-ghost" href="/courses.html">See all courses</a></p></div></section>"""
+<section class="block"><div class="wrap"><p><a class="btn btn-primary" href="/index.html">Go to the home page</a> <a class="btn btn-ghost" href="/education.html">Education and training</a></p></div></section>"""
     page("404.html", "Page not found", "This page could not be found.", body)
 
 
 def build_sitemap():
-    pages = ["", "courses.html", "observerships.html", "organisations.html", "about.html",
+    pages = ["", "consultancy.html", "education.html", "observerships.html", "about.html",
              "contact.html", "privacy.html", "cookies.html", "terms.html"]
     pages += [course_url(c) for c in COURSES]
     urls = "".join(f"<url><loc>{CONFIG['site_url']}/{p}</loc></url>" for p in pages)
@@ -914,9 +1012,9 @@ def main():
     OUT.mkdir()
     shutil.copytree(ROOT / "assets", OUT / "assets")
     build_home()
-    build_courses()
+    build_consultancy()
+    build_education()
     build_observerships()
-    build_orgs()
     build_about()
     build_contact()
     build_privacy()

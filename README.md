@@ -16,6 +16,17 @@ The finished website is written to the **`site/`** folder. Upload the contents o
 - **Courses**: each course is one entry in `COURSES`. Every course page uses the same layout: who it's for, format, length, price, start dates, what you'll gain, FAQs, and an apply form with the course already selected.
 - **Placeholders**: anything written `[[like this]]` is a detail I didn't know. It shows **highlighted in yellow** on the page, so nothing goes live by accident. Search `build.py` for `[[` to find them all.
 
+## Positioning and brand (update)
+
+The site now presents London Medical Exchange as a **premium healthcare consultancy**, with education and training as one service line.
+
+- **Menu:** Consultancy · Education and training · About · Contact, plus a "Book a consultation" button.
+- **Consultancy page (`consultancy.html`):** six service lines, who we work with, the engagement process and a consultation form. The service descriptions are in `CONSULTANCY` in `build.py`. They expand on the services described on your current site, so **please check they match what you offer**.
+- **Education and training (`education.html`):** all 19 programme pages, plus the observerships page.
+- **Brand:** your logos are in `assets/`: `logo-colour.png` for the header, `logo-white.png` for the footer, `lme-colour.png` for the mobile header, `lme-white.png` as a background mark, and a favicon made from the bar mark. Colours come from the logo: navy `#002a8c`, blue `#4f82f7` and peach `#f0b878`.
+- **Typeface:** Plus Jakarta Sans, stored with the site (`assets/fonts/`), so no visitor data goes to Google.
+- **Address changes:** `courses.html` is now `education.html`, and `organisations.html` is now `consultancy.html`.
+
 ## What changed, by review point
 
 **1. One clear audience and message.** The homepage now leads with *"Train, observe and grow your career with UK healthcare"*, then splits visitors into two paths: "I'm a healthcare professional" and "I represent a hospital or organisation". The old "Grow Your Business with LME" button is gone.
