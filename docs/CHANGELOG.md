@@ -6,6 +6,7 @@ The newest changes come first. See [`NOTES.md`](NOTES.md) for how everything wor
 
 | Commit | Change |
 |---|---|
+| `ba3dd68` | Home: hero video, merged consultancy and services, focus-carousel gallery, education cards. New Who We Are purpose layout and Contact page. English for doctors and OET pages in a new layout (Key details bar, course overview, unit and week explorers); OET brochures in `assets/docs/`. |
 | `1f73cc4` | Automatic deploy to Cloudways on every change to `main` (`.github/workflows/deploy.yml`). |
 | `22d9616` | Main address set to `https://www.londonobserverships.co.uk`. Added `.htaccess` redirects for that domain. |
 | `509c425` | **Current design:** the layout of the current londonmedicalexchange.co.uk with a premium finish. It has the original menu with drop-down panels, a language bar, the Tower Bridge banner, Managed Healthcare Services, the photo strip, the programme chequerboard, Hospital Partnerships, Medical Conferences, and a footer with QR codes. Photos come from the current site. |
