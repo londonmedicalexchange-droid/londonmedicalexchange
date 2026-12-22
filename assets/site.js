@@ -124,16 +124,224 @@ document.querySelectorAll('form.finder').forEach(function (f) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 
-// Photo strip: previous / next buttons and arrow keys
+// Home page photo carousel: the photo in the middle is largest, its neighbours smaller and paler.
+// Moved by dragging, the buttons underneath or the arrow keys; it loops round.
 (function () {
-  var g = document.querySelector('.gallery');
-  if (!g) return;
-  function move(dir) { g.scrollBy({ left: dir * g.clientWidth * 0.8, behavior: 'smooth' }); }
-  document.querySelectorAll('.gallery-nav button').forEach(function (b) {
-    b.addEventListener('click', function () { move(+b.getAttribute('data-dir')); });
+  var stage = document.querySelector('.fc-stage');
+  if (!stage) return;
+  var items = [].slice.call(stage.querySelectorAll('.fc-item'));
+  var n = items.length, pos = 0, target = 0, gap = 0, raf = 0;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function size() { gap = items[0].offsetWidth * 0.98; draw(); }
+  function draw() {
+    items.forEach(function (it, i) {
+      var d = ((i - pos) % n + n) % n;            // distance from the middle, wrapped to -n/2 .. n/2
+      if (d > n / 2) d -= n;
+      var a = Math.abs(d);
+      var scale = Math.max(0.6, 1 - 0.2 * a);
+      it.style.transform = 'translateX(' + (d * gap) + 'px) scale(' + scale.toFixed(3) + ')';
+      it.style.opacity = a > 2.4 ? 0 : (a <= 1 ? 1 - 0.45 * a : 0.55 - 0.3 * (a - 1)).toFixed(3);
+      it.style.zIndex = 100 - Math.round(a * 10);
+      it.style.visibility = a > 2.5 ? 'hidden' : 'visible';
+      it.classList.toggle('near', a < 1.5);       // the middle photo and its two neighbours
+    });
+  }
+  function tick() {
+    var d = target - pos;
+    if (still || Math.abs(d) < 0.002) { pos = target; draw(); raf = 0; return; }
+    pos += d * 0.09; draw(); raf = requestAnimationFrame(tick);
+  }
+  function go(t) { target = t; if (!raf) raf = requestAnimationFrame(tick); }
+
+  stage.classList.add('ready');
+  size();
+  window.addEventListener('resize', size);
+
+  // Drag: moving the pointer right moves the photos to the right
+  var down = false, startX = 0, startT = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    down = true; startX = e.clientX; startT = target;
+    stage.setPointerCapture(e.pointerId); stage.classList.add('dragging');
   });
-  g.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  stage.addEventListener('pointermove', function (e) {
+    if (down) go(startT - (e.clientX - startX) / gap);
   });
+  function up(e) {
+    if (!down) return;
+    down = false; stage.classList.remove('dragging');
+    // A click without dragging on a side photo brings that photo to the middle
+    if (e && e.type === 'pointerup' && Math.abs(e.clientX - startX) < 6) {
+      var hit = document.elementFromPoint(e.clientX, e.clientY);
+      var it = hit && hit.closest ? hit.closest('.fc-item') : null;
+      if (it) {
+        var d = ((items.indexOf(it) - Math.round(target)) % n + n) % n;
+        if (d > n / 2) d -= n;
+        go(Math.round(target) + d);
+        return;
+      }
+    }
+    go(Math.round(target));
+  }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+
+  // Buttons: > moves the photos to the right, < to the left
+  document.querySelectorAll('.fc-nav button').forEach(function (b) {
+    b.addEventListener('click', function () { go(Math.round(target) - +b.getAttribute('data-dir')); });
+  });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) - 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(target) + 1); }
+  });
+})();
+
+// Services cards: give the text above "What we do" the same height across each row,
+// so the bars line up and opening one card never moves its neighbours.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.svc-card'));
+  if (!cards.length) return;
+  function level() {
+    var tops = cards.map(function (c) { var t = c.querySelector('.svc-top'); t.style.minHeight = ''; return t; });
+    var rows = {};
+    cards.forEach(function (c, i) { var y = c.offsetTop; (rows[y] = rows[y] || []).push(tops[i]); });
+    Object.keys(rows).forEach(function (y) {
+      var r = rows[y]; if (r.length < 2) return;
+      var h = Math.max.apply(null, r.map(function (t) { return t.offsetHeight; }));
+      r.forEach(function (t) { t.style.minHeight = h + 'px'; });
+    });
+  }
+  level();
+  window.addEventListener('load', level);
+  var timer; window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(level, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
+})();
+
+// Services side menu: mark the section currently on screen.
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.svc-nav a[data-target]'));
+  if (!links.length) return;
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('data-target')); });
+  var nav = document.querySelector('.svc-nav');
+  var darks = [].slice.call(document.querySelectorAll('.svc-layout .dark'));
+  function mark() {
+    var n = nav.getBoundingClientRect(), mid = n.top + n.height / 2;
+    nav.classList.toggle('on-dark', darks.some(function (d) { var r = d.getBoundingClientRect(); return mid > r.top && mid < r.bottom; }));
+    var line = window.innerHeight * 0.35, cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+})();
+
+// Services page, "How we work": clicking a step shows its description, clicking it again
+// hides it. Other steps stay as they are; the halo marks the step opened last.
+(function () {
+  var steps = [].slice.call(document.querySelectorAll('.proc-step'));
+  steps.forEach(function (s) {
+    s.querySelector('button').addEventListener('click', function () {
+      var open = !s.classList.contains('open');
+      if (open) steps.forEach(function (x) { x.classList.remove('on'); });
+      s.classList.toggle('on', open);
+      s.classList.toggle('open', open);
+      s.querySelector('button').setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+
+// Who We Are, "Meet our team": each row of photos slides up only once the visitor has scrolled it
+// into the lower part of the screen, so the second row waits for more scrolling.
+(function () {
+  var list = document.querySelector('.people');
+  if (!list) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = [].slice.call(list.children);
+  list.classList.add('slide');
+  function check() {
+    var line = window.innerHeight * 0.78;
+    items = items.filter(function (li) {
+      if (li.getBoundingClientRect().top < line) { li.classList.add('in'); return false; }
+      return true;
+    });
+    if (!items.length) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }
+  }
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
+
+// Home hero video: do not play it for people who prefer reduced motion
+(function () {
+  var v = document.querySelector('.hero-video');
+  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+
+// Services page: opened from a home page "Read more" link (?open=<card>), that card's "What we do" starts open
+(function () {
+  var m = /[?&]open=([\w-]+)/.exec(location.search);
+  if (!m) return;
+  var card = document.getElementById(m[1]);
+  var d = card && card.querySelector('details.svc-more');
+  if (d) d.open = true;
+})();
+
+// Course units (English for doctors, OET weeks): choosing a title shows its topics in the middle.
+// Each .units-x explorer works on its own.
+(function () {
+  [].forEach.call(document.querySelectorAll('.units-x'), function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('.unit-tab'));
+    if (!tabs.length) return;
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) t.removeAttribute('tabindex'); else t.setAttribute('tabindex', '-1');
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); show((i + k + tabs.length) % tabs.length, true); }
+      });
+    });
+    show(0);
+  });
+})();
+
+// OET: Level 1 / 2 / 3 switcher above the week-by-week content
+(function () {
+  var btns = [].slice.call(document.querySelectorAll('.oet-lv'));
+  if (!btns.length) return;
+  var panes = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+  function show(i, focus) {
+    btns.forEach(function (b, k) {
+      var on = k === i;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) b.removeAttribute('tabindex'); else b.setAttribute('tabindex', '-1');
+      panes[k].hidden = !on;
+    });
+    if (focus) btns[i].focus();
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(i); });
+    b.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); show((i + k + btns.length) % btns.length, true); }
+    });
+  });
+})();
+
+// Home page only: no right-click menu or dragging on photos and the video, to discourage saving them.
+// (This cannot stop screenshots or browser developer tools.)
+(function () {
+  if (!document.querySelector('.photo-hero')) return;   // the home page header
+  var sel = 'img, video, picture, figure, .fc-item, .prog-media, .feat-media';
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest(sel)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest(sel)) e.preventDefault(); });
 })();
