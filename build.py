@@ -8,6 +8,7 @@ appears everywhere. Text written as [[like this]] is a placeholder still to be
 confirmed: it is shown highlighted in yellow on the page so nothing is missed.
 Search this file for "[[" to find every one.
 """
+import hashlib
 import html
 import re
 import shutil
@@ -15,6 +16,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
+
+
+def asset_version(name):
+    """Short fingerprint of an asset's contents, added to its URL (site.css?v=…) so browsers
+    fetch the new file after every change instead of a cached copy (the host caches CSS/JS for a year)."""
+    data = (ROOT / "assets" / name).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha1(data).hexdigest()[:10]
+
+
+CSS_V = asset_version("site.css")
+JS_V = asset_version("site.js")
 
 # ---------------------------------------------------------------------------
 # Company details: fill these in once and they update every page.
@@ -677,7 +689,7 @@ def page(path, title, description, body, active="", canonical=None):
 <link rel="icon" type="image/png" href="{p}assets/favicon.png">
 <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v={CSS_V}">
 {hero_style}
 </head>
 <body>
@@ -686,7 +698,7 @@ def page(path, title, description, body, active="", canonical=None):
 {body}
 </main>
 {footer(p)}
-<script src="{p}assets/site.js" defer></script>
+<script src="{p}assets/site.js?v={JS_V}" defer></script>
 </body>
 </html>
 """
