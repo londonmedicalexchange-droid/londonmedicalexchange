@@ -35,8 +35,8 @@ CONFIG = {
     "site_url": "https://www.londonobserverships.co.uk",
     "legal_name": " London Medical Exchange Ltd",
     "company_number": "11950922",
-    "registered_office": "[[Registered office address]]",
-    "ico_number": "[[ICO registration number]]",
+    "registered_office": "Mayes House, Vansittart Estate, Arthur Road, Windsor, England, SL4 1SE",
+    "ico_number": "ZB022550",
     "phone": "020 3488 1890",
     "phone_link": "+442034881890",
     "email": "hello@londonmedicalexchange.co.uk",
@@ -84,8 +84,8 @@ COURSES = [
         title="Online postgraduate courses (MSc, PGDip, PGCert)",
         short="Online MSc, PGDip and PGCert programmes delivered with Queen Mary University of London.",
         who="Doctors, nurses and allied health professionals with a first degree who want a UK postgraduate qualification without relocating.",
-        fmt="Online, part-time", length="[[PGCert: x months · PGDip: x months · MSc: x months]]",
-        price="[[Fees by programme]]", start=TBC_DATES,
+        fmt="Online, part-time", length="9 months to 3 years, depending on the programme",
+        price="Contact us for enrolment", start="Contact us to discuss",
         overview=[
             "We work with Queen Mary University of London (QMUL) to widen access to its online postgraduate programmes. You study online and part-time, so you can keep working while you gain a UK qualification.",
             "Our team helps you choose the right programme, prepare your application and enrol, and supports you while you study.",
@@ -97,9 +97,9 @@ COURSES = [
             "Flexible study that fits around clinical work",
         ],
         faqs=[
-            ("Which programmes can I apply for?", "[[List the QMUL programmes you currently offer.]]"),
-            ("What are the entry requirements?", "[[Degree level, English language level (e.g. IELTS score), and any work experience required.]]"),
-            ("Who awards the qualification?", "Queen Mary University of London awards the qualification."),
+            ("What are the entry requirements?", "Requirements vary by programme. For example, QMUL's Global Public Health (online) MSc asks for a 2:1 or above in a relevant subject, or the international equivalent, and IELTS Academic 6.5 overall with at least 6.0 in each part. We will check the requirements for your chosen programme with you."),
+            ("How is online teaching delivered?", "Through QMUL's virtual learning platform, QM+, with pre-recorded lectures, interactive forums, practice exercises and peer discussions. Each module has a tutor, and live webinars are optional and recorded."),
+            ("How do I apply?", "Contact us. Our team helps you choose a programme, prepare your application and enrol."),
         ],
     ),
     # --- Clinical experience ---------------------------------------------
@@ -141,16 +141,6 @@ COURSES = [
         ],
     ),
     dict(
-        slug="online-medical-observership", cat="clinical",
-        title="Online Medical Observership",
-        short="Learn from UK clinicians remotely, with live sessions on UK clinical practice and patient management.",
-        who="Doctors and nurses who want insight into UK clinical practice without travelling to London.",
-        fmt="Online, live sessions", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the online observership: how sessions run, who teaches, and what participants see.]]"],
-        outcomes=["Understanding of UK clinical practice and governance", "Insight into UK patient pathways", "[[Further outcomes]]"],
-        faqs=[("What do I need to take part?", "[[e.g. a computer with a stable internet connection, a set English level.]]")],
-    ),
-    dict(
         slug="medical-student-camp", cat="clinical",
         title="Medical Student Camp",
         short="A short programme in London that introduces medical students to UK healthcare and medical education.",
@@ -166,7 +156,7 @@ COURSES = [
         title="OET preparation",
         short="Prepare for the Occupational English Test, the English exam designed for healthcare professionals.",
         who="Doctors and nurses who need an OET result to register or work in an English-speaking country.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
+        fmt="Online", length="20 weeks", price="Contact us to discuss", start="Contact us to discuss",
         overview=[
             "The Occupational English Test (OET) is an English language test designed for healthcare professionals. Many regulators and employers in English-speaking countries accept it as proof of English for registration and employment.",
             "Our course covers all four parts of the test (listening, reading, writing and speaking) using real healthcare scenarios, with practice tests and feedback from experienced tutors.",
@@ -179,17 +169,20 @@ COURSES = [
         title="IELTS preparation",
         short="Structured preparation for the IELTS Academic test, with a focus on healthcare professionals.",
         who="Healthcare professionals who need an IELTS score for study, registration or work.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["Our IELTS course builds the skills and exam technique you need for all four parts of the test, with practice tests and personal feedback."],
-        outcomes=["Exam technique for listening, reading, writing and speaking", "Practice tests with feedback", "[[Further outcomes]]"],
-        faqs=[("Which score do I need?", "This depends on your university, regulator or employer. Check their current requirements.")],
+        fmt="Online", length="50 hours", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["Our online IELTS course teaches the language, techniques and strategies you need to maximise your score, with two complete, timed practice tests."],
+        outcomes=["The language, techniques and strategies you need to maximise your score",
+                  "Two complete IELTS practice tests, timed so you see how you will perform",
+                  "Video tutorials and interactive questions with instant feedback and explanations",
+                  "Progress and scores you can easily track"],
+        faqs=[],
     ),
     dict(
         slug="english-for-doctors", cat="english",
         title="English for doctors",
         short="The English doctors need for consultations, history taking, handovers and clinical writing.",
         who="Doctors whose first language is not English.",
-        fmt="Online", length="100 hours", price=TBC_PRICE, start=TBC_DATES,
+        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
         overview=["Communicating accurately and effectively is critical to patients' safety, care and wellbeing. This course teaches the English doctors use every day, from taking a history and explaining a diagnosis to handing over to colleagues and writing clinical notes."],
         outcomes=["Confident history taking and patient explanations", "Clear handovers and case presentations", "Accurate clinical notes and letters", "[[Further outcomes]]"],
         faqs=[("What level of English do I need to start?", "[[e.g. CEFR B1 or above. You can check your level with our free English level check.]]")],
@@ -199,80 +192,105 @@ COURSES = [
         title="English for nurses",
         short="Practical English for patient care, handovers, care plans and working in a nursing team.",
         who="Nurses whose first language is not English.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
+        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
         overview=["This course teaches the English nurses use on the ward: talking with patients and families, handing over, writing care plans and working with the wider team."],
-        outcomes=["Clear communication with patients and families", "Accurate handovers and nursing notes", "[[Further outcomes]]"],
-        faqs=[("What level of English do I need to start?", "[[Answer]]")],
+        outcomes=["Clear communication with patients and families", "Accurate handovers and nursing notes",
+                  "Safe drug calculations and medication checks", "Confident use of hospital charts and SBAR"],
+        faqs=[("What level of English do I need to start?",
+               "The course is designed for nurses with an intermediate (B1–B2) level of English. Not sure of your level? Take our free <a href=\"english-level-check.html\">English level check</a>."),
+              ("Can nursing students join?",
+               "Yes. The course is for nursing professionals and students who work or study in English."),
+              ("Do you offer one-to-one tutoring?",
+               "Yes. We offer private one-to-one online tutoring with our experienced tutors. <a href=\"../contact.html\">Contact us</a> for more details.")],
     ),
     dict(
         slug="english-for-gps", cat="english",
         title="English for GPs",
         short="English for primary care: consultations, telephone triage, referrals and patient education.",
         who="General practitioners whose first language is not English.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
+        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
         overview=["This course focuses on the language of primary care, including face-to-face and telephone consultations, referral letters and explaining treatment to patients."],
-        outcomes=["Structured, patient-centred consultations", "Clear referral letters", "[[Further outcomes]]"],
-        faqs=[("What level of English do I need to start?", "[[Answer]]")],
+        outcomes=["Structured, patient-centred consultations", "Clear explanations of tests, diagnoses and treatment",
+                  "Confident conversations about medication and side effects", "Clear letters to family doctors and GPs"],
+        faqs=[("What level of English do I need to start?",
+               "The course is designed for GPs and medical students with an intermediate to advanced level of English. Not sure of your level? Take our free <a href=\"english-level-check.html\">English level check</a>."),
+              ("Can medical students join?",
+               "Yes. The course is for GPs and medical students."),
+              ("Do you offer one-to-one tutoring?",
+               "Yes. We offer private one-to-one online tutoring with our experienced tutors. <a href=\"../contact.html\">Contact us</a> for more details.")],
     ),
     dict(
         slug="english-for-radiography", cat="english",
         title="English for radiography",
         short="The English radiographers need to explain procedures, reassure patients and report clearly.",
         who="Radiographers and imaging professionals whose first language is not English.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["Clear explanations of imaging procedures", "[[Further outcomes]]"],
-        faqs=[("What level of English do I need to start?", "[[Answer]]")],
+        fmt="Online", length="30 hours", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["This 30-hour, online course teaches the English that enables radiographers to enhance their professional communication internationally."],
+        outcomes=["Clear patient communication, from taking a history to instructing patients",
+                  "Confident English for MRI, CT scans and chest X-rays",
+                  "The language of safety, diagnosing and monitoring in radiography",
+                  "English to keep up with new research and take part in conferences"],
+        faqs=[],
     ),
     dict(
         slug="english-for-pandemics", cat="english",
         title="English for pandemics",
         short="The vocabulary and communication skills needed for infectious disease and public health emergencies.",
         who="Healthcare professionals working in infection control, emergency care or public health.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["[[Outcome]]", "[[Outcome]]"],
-        faqs=[("What level of English do I need to start?", "[[Answer]]")],
+        fmt="Online", length="10 hours", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["This 10-hour, online course teaches the English you need to discuss pandemic terminology. It is accredited and certificated by the CPD Standards Office in the UK."],
+        outcomes=["The English you need to discuss pandemic terminology"],
+        faqs=[],
     ),
     dict(
         slug="medical-terminology", cat="english",
         title="Medical terminology",
         short="Build a solid foundation in English medical vocabulary across body systems and specialties.",
         who="Healthcare professionals and students who want to strengthen their medical vocabulary in English.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["Understanding of how medical terms are built", "Vocabulary across the main body systems", "[[Further outcomes]]"],
-        faqs=[("Is this suitable for beginners?", "[[Answer]]")],
+        fmt="Online", length="2 months", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["Learn how medical terms are built from roots, prefixes and suffixes, how they are pronounced and how they translate into everyday English."],
+        outcomes=["Hundreds of medical terms covering body parts, symptoms, conditions, treatments and procedures",
+                  "How medical terms are formed and the key patterns they use",
+                  "How medical terms are pronounced",
+                  "How medical terms translate into everyday English"],
+        faqs=[],
     ),
     dict(
         slug="medical-academic-writing", cat="english",
         title="Medical academic writing",
         short="Write clear, well-structured essays, reports and dissertations in English for postgraduate study.",
         who="Healthcare professionals preparing for, or already on, an English-language postgraduate course.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["Clear academic structure and style", "Correct referencing and use of sources", "[[Further outcomes]]"],
-        faqs=[("Is this linked to a university course?", "[[Answer]]")],
+        fmt="Online", length="50 hours", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["The language skills you need to study and work effectively with English language materials at a high level: writing articles, giving presentations, listening to lectures and reading research papers."],
+        outcomes=["Skills and strategies to listen to academic talks, give presentations and read academic texts",
+                  "The key features of academic writing, so you can write abstracts, articles and research papers clearly",
+                  "A wider academic vocabulary",
+                  "Deeper knowledge of grammar and structure",
+                  "Stronger study skills as an independent learner and researcher"],
+        faqs=[],
     ),
     dict(
         slug="writing-for-publication", cat="english",
         title="Writing for publication",
         short="Prepare research papers and case reports for submission to English-language medical journals.",
-        who="Clinicians and researchers who want to publish in international journals.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["Understanding of journal article structure", "Writing a clear abstract", "Responding to peer review", "[[Further outcomes]]"],
-        faqs=[("Will you edit my paper?", "[[Answer]]")],
+        who="Healthcare researchers, professionals and students who want to publish in international journals.",
+        fmt="Online", length="30 hours", price="Contact us to discuss", start="Contact us to discuss",
+        overview=["A 30-hour course in the structure and language of research articles written in English for international journals."],
+        outcomes=["The structure and language of a research article, using the IMRAD convention",
+                  "How to write each section: Introduction, Methods, Results and Discussion",
+                  "How to write an abstract, choose a journal, write a covering letter and engage with editors",
+                  "A clear idea of what you need to do to have your research successfully published"],
+        faqs=[],
     ),
     dict(
         slug="english-level-check", cat="english",
         title="English level check",
         short="Find out your current level of English so you can choose the right course.",
         who="Anyone who is unsure which of our English courses suits them.",
-        fmt="Online", length="[[e.g. 30 minutes]]", price="[[Free / price]]", start="Any time",
-        overview=["[[Describe how the level check works and what you receive afterwards.]]"],
+        fmt="Online", length="About 20 minutes", price=None, start="Any time",
+        overview=["A 60-question online test that shows your current level of English on the CEFR scale. Your results are sent to you by email."],
         outcomes=["Your current English level", "A recommended course"],
-        faqs=[("How long does it take?", "[[Answer]]")],
+        faqs=[],
     ),
     # --- Professional development ----------------------------------------
     dict(
@@ -300,16 +318,6 @@ COURSES = [
         title="AI in healthcare",
         short="Understand how artificial intelligence is used in healthcare today, and how to use it safely.",
         who="Clinicians and healthcare managers who want to understand and evaluate AI tools.",
-        fmt="[[Format]]", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["[[Outcome]]", "[[Outcome]]"],
-        faqs=[("Do I need a technical background?", "[[Answer]]")],
-    ),
-    dict(
-        slug="it-in-healthcare", cat="professional",
-        title="IT in healthcare",
-        short="The digital systems behind modern healthcare, from electronic patient records to data security.",
-        who="Healthcare professionals and managers working with digital health systems.",
         fmt="[[Format]]", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
         overview=["[[Describe the course content.]]"],
         outcomes=["[[Outcome]]", "[[Outcome]]"],
@@ -544,8 +552,8 @@ def section_head(eyebrow, line1, line2, text="", button=""):
 CHEVRON = ('<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
            '<path d="M1 1.5l5 5 5-5"/></svg>')
 
-TRAINING_SLUGS = ["medical-observership", "online-medical-observership", "leadership-in-healthcare",
-                  "elderly-care-training", "medical-student-camp", "it-in-healthcare", "ai-in-healthcare"]
+TRAINING_SLUGS = ["medical-observership", "leadership-in-healthcare",
+                  "elderly-care-training", "medical-student-camp", "ai-in-healthcare"]
 ENGLISH_SLUGS = ["english-for-doctors", "english-for-nurses", "english-for-gps", "english-for-radiography",
                  "english-for-pandemics", "medical-terminology", "medical-academic-writing",
                  "writing-for-publication", "ielts-preparation", "english-level-check"]
@@ -575,11 +583,10 @@ def mega(p, key, label, intro, links, current=False):
 def header(p, active):
     cur = lambda href: ' aria-current="page"' if href == active else ""
     training = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in TRAINING_SLUGS]
-    training.append(("All observerships", "observerships.html", "Compare in-person and online clinical observerships."))
     english = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in ENGLISH_SLUGS]
     # Which menu item to highlight: course pages pass active="courses/<slug>.html"
     slug = active[len("courses/"):-len(".html")] if active.startswith("courses/") else ""
-    edu_active = slug in TRAINING_SLUGS or active == "observerships.html"
+    edu_active = slug in TRAINING_SLUGS
     english_active = slug in ENGLISH_SLUGS
     oet_cur = ' aria-current="page"' if slug == "oet-preparation" else ""
     nav = f"""
@@ -812,7 +819,6 @@ def finder():
         opts.append("</optgroup>")
     chips = [("Strategy and advisory", "consultancy.html#strategy"),
              ("Hospital partnerships", "consultancy.html#hospital-partnerships"),
-             ("Observerships", "observerships.html"),
              ("Medical English", "education.html#english")]
     chip_html = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in chips)
     return f"""<form class="finder" role="search" aria-label="Find a service or programme">
@@ -868,28 +874,29 @@ def build_home():
   </div>
 </section>
 
-<section class="block tint home-consult"><div class="wrap wide intro">
-  <div class="mark"><img src="assets/lme-colour.png" width="332" height="196" alt=""></div>
-  <div class="consult-body">
-    <p class="eyebrow rule">Consultancy</p>
-    <h2>Managed healthcare <span class="accent">services</span></h2>
-    <p class="consult-lead">Our managed services help hospitals, institutions and organisations achieve lasting value through flexibility, expertise and strategic support. We provide comprehensive consultancy and tailored solutions, giving you access to the knowledge and resources needed to improve healthcare outcomes.</p>
-    {btn('consultancy.html', 'Start today', 'btn-primary consult-btn')}
-  </div>
-</div>
-<div class="wrap wide feat-wrap">
-  <p class="eyebrow rule feat-label">Services</p>
-  <article class="feat">
+<section class="block tint home-consult"><div class="wrap wide cs-grid">
+  <article class="feat cs-col cs-brand">
+    <div class="feat-media"><span class="feat-dot" aria-hidden="true"></span><div class="cs-logo"><img src="assets/lme-colour.png" width="332" height="196" alt="London Medical Exchange"></div></div>
+    <div class="feat-body">
+      <p class="eyebrow rule">Consultancy</p>
+      <h2>Managed healthcare <span class="accent">services</span></h2>
+      <p>Our managed services help hospitals, institutions and organisations achieve lasting value through flexibility, expertise and strategic support. We provide comprehensive consultancy and tailored solutions, giving you access to the knowledge and resources needed to improve healthcare outcomes.</p>
+      {btn('consultancy.html', 'Start today', 'btn-primary feat-btn')}
+    </div>
+  </article>
+  <article class="feat cs-col">
     <div class="feat-media"><span class="feat-dot" aria-hidden="true"></span><img src="assets/img/hospital-partnerships.jpg" alt="Aerial view of a modern hospital campus" loading="lazy"></div>
     <div class="feat-body">
+      <p class="eyebrow rule">Services</p>
       <h3>Hospital <span class="accent">partnerships</span></h3>
       <p>Our partnership programme gives hospitals exclusive access to medical conferences, medical devices and consultancy, so your teams stay up to date with the latest advances and can draw on expert guidance from industry professionals.</p>
       {btn('consultancy.html?open=hospital-partnerships#hospital-partnerships', 'Read more', 'btn-ghost feat-btn')}
     </div>
   </article>
-  <article class="feat flip">
+  <article class="feat cs-col flip">
     <div class="feat-media"><span class="feat-dot" aria-hidden="true"></span><img src="assets/img/medical-conferences.jpg" alt="Audience at a medical conference" loading="lazy"></div>
     <div class="feat-body">
+      <p class="eyebrow rule">Services</p>
       <h3>Medical <span class="accent">conferences</span></h3>
       <p>We specialise in helping you plan and run successful medical conferences. Our experienced team provides full support and expert guidance, from logistics and speaker management to attendee engagement, so your event runs smoothly and makes an impact.</p>
       {btn('consultancy.html?open=medical-conferences#medical-conferences', 'Read more', 'btn-ghost feat-btn')}
@@ -985,10 +992,9 @@ def build_education():
     groups = []
     for key, label, intro in CATEGORIES:
         cards = "".join(course_card(c) for c in COURSES if c["cat"] == key)
-        extra = (btn('observerships.html', 'About our observerships', 'btn-ghost') if key == "clinical" else "")
         first, _, rest = label.partition(" ")
         groups.append(f"""<div class="course-group" id="{key}">
-  {section_head(e(label), e(first) + ' ', e(rest or ''), e(intro), extra)}
+  {section_head(e(label), e(first) + ' ', e(rest or ''), e(intro))}
   <div class="grid grid-3">{cards}</div></div>""")
     body = f"""
 {page_head('Education and training', 'Education for ', 'healthcare professionals.',
@@ -1094,6 +1100,383 @@ def build_english_for_doctors(c):
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
          active=f"courses/{c['slug']}.html")
 
+
+
+EFN_OVERVIEW = [
+    "Communicating accurately and effectively is critical to the safety, care and wellbeing of patients.",
+    "This 100-hour, online course teaches the English that nursing professionals and students need to communicate effectively in all essential situations at work, including key patient interactions, clinical pathways, giving accurate handovers, drugs calculations, post-operative and end-of-life care.",
+    "The course is designed for nurses with intermediate (B1–B2) level of English who work or study in English. The course is easy to use, enjoyable and, above all, practical.",
+]
+EFN_UNITS = [
+    ("Introducing yourself and saying what you do", ["Welcoming a patient", "Talking to patients and colleagues", "Describing your role and responsibilities", "Staff in the hospital", "Medical terminology", "Everyday healthcare language", "Hospital charts: patient admission form"]),
+    ("Talking about pain", ["Types of pain", "Pain severity and location", "Administering pain medication", "Types of pain killers, side effects", "Chronic pain: osteoarthritis", "Hospital charts: pain scales", "The body: anterior and posterior"]),
+    ("Infection control", ["PPE, micro-organisms, HCAIs", "Taking a blood sample", "Taking a temperature, abnormal readings", "Wound infections, burns chart", "Isolation nursing", "Hospital chart: wound care chart", "The body: skin, nails, hair"]),
+    ("Intravenous therapy and IV injections", ["IV equipment, needle stick injuries", "Administering IV fluids", "Checking and giving an IV antibiotic; VIP scores", "Drug calculations", "Talking about clinical pathways", "Hospital charts: fluid balance chart", "The body: arms and hands"]),
+    ("Administration of medications", ["Types of medication", "Checking drugs, dose, frequency, allergies", "Discussing side effects and precautions", "Medication and the elderly", "Putting in eye drops and eye ointment", "Hospital charts: drug charts", "The body: ears and eyes"]),
+    ("Pressure area care", ["Pressure ulcers and ulcer stages", "Changing a patient’s position", "Intentional rounding", "Pressure area care of wheelchair-bound patients", "Waterlow pressure area assessment tool", "The body: lower back and buttocks"]),
+    ("Injuries and falls", ["Falls and injuries", "Sprains, strains, fractures and dislocations", "Care of a patient with a plaster cast", "Giving a handover", "Writing an incident report", "Hospital charts: Falls Risk Assessment", "The body: legs, thighs, hips, feet"]),
+    ("Breathing difficulties", ["Respiration and respiratory difficulties", "Breathing equipment", "Asthma: types of inhalers and nebulisers", "Upper respiratory tract infections", "Discussing lifestyle changes", "Hospital charts: oxygen prescription", "The body: the chest"]),
+    ("Post-operative care", ["Vocabulary of post-operative care", "Taking a handover in Recovery", "Explaining discharge information", "Managing phone enquiries", "Using SBAR to communicate with colleagues", "Hospital documentation: district nurse referral", "The body: the abdomen"]),
+    ("End-of-life care", ["Types of cancer and cancer treatment", "Talking about chemotherapy side effects", "Managing unpleasant symptoms post-radiotherapy", "Palliative care", "Supporting relatives", "Hospital charts: DNAR orders", "The body: mouth and throat"]),
+]
+
+
+def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None):
+    """English for nurses / GPs: the English for doctors layout (photo header, Key details, overview,
+    course units split across two sides). The overview sits beside a photo, or beside What you'll gain
+    when gain_first; otherwise FAQs and What you'll gain come after the units."""
+    p = "../"
+    apply = f"{p}contact.html?type=individual&amp;course={c['slug']}"
+
+    def tab(i, t):
+        on = ' aria-selected="true"' if i == 0 else ' aria-selected="false" tabindex="-1"'
+        return f'<button type="button" class="unit-tab" role="tab" id="unit-tab-{i}" aria-controls="unit-{i}"{on}><span>{e(t)}</span></button>'
+    half = (len(units) + 1) // 2
+    left = "".join(tab(i, t) for i, (t, _) in enumerate(units[:half]))
+    right = "".join(tab(i + half, t) for i, (t, _) in enumerate(units[half:]))
+    panels = "".join(
+        f'<div class="unit-panel" role="tabpanel" id="unit-{i}" aria-labelledby="unit-tab-{i}">'
+        f'<h3>{e(t)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>'
+        for i, (t, items) in enumerate(units))
+    details = "".join(f'<div class="kd-item"><dt>{l}</dt><dd>{v}</dd></div>' for l, v in [
+        ("Format", e(c['fmt'])), ("Length", e(c['length'])), (level_label, level),
+        ("Price", e(c['price']) if c['price'] else None), ("Starts", e(c['start']))] if v is not None)
+    faqs = "".join(f'<details class="cm-faq" name="faq-{c["slug"]}"><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>'
+                   for q, a in c["faqs"])   # answers are trusted HTML (they hold links)
+    outcomes = "".join(f"<li>{e(t)}</li>" for t in c["outcomes"])
+    gain = f"""<div class="oet-gain-wrap">
+      <div class="cm-gain oet-gain">
+        <span class="oet-gain-dots" aria-hidden="true"></span>
+        <p class="eyebrow doc-label">What you'll gain</p>
+        <ul>{outcomes}</ul>
+      </div>
+    </div>"""
+    faq_box = f"""<div class="cm-faqs faq-x">
+      <p class="eyebrow doc-label">Frequently asked questions</p>
+      {faqs}
+    </div>"""
+    overview_html = "\n      ".join([f'<p class="doc-lead">{e(overview[0])}</p>'] + [f"<p>{e(t)}</p>" for t in overview[1:]])
+    if side_html is not None:
+        side = side_html
+        bottom = ""
+    elif gain_first:
+        side = gain
+        bottom = f'<section class="doc-block efn-faqs">{faq_box}</section>' if show_faqs else ""
+    else:
+        side = f'<div class="doc-photo{photo_cls}"><img src="../assets/img/{photo[0]}" alt="{photo[1]}" loading="lazy"></div>'
+        bottom = f'<section class="doc-block efn-bottom">\n    {faq_box}\n    {gain}\n  </section>' if show_faqs else ""
+    units_html = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Online course content</p>
+    <h2>{len(units)} units, <span class="accent">{h2_units}</span></h2>
+    <div class="units-x">
+      <div class="unit-tabs left" role="tablist" aria-label="Course units">{left}</div>
+      <div class="unit-stage"><span class="unit-blob" aria-hidden="true"></span>{panels}</div>
+      <div class="unit-tabs right" role="tablist" aria-label="Course units, continued">{right}</div>
+    </div>
+  </section>"""
+    related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
+    rel = "".join(course_card(x, p) for x in related)
+    body = f"""
+<section class="course-hero efn-hero{'' if hero else ' no-photo'}{hero_cls}"{f" style=\"background-image:url('{p}assets/img/{hero}')\"" if hero else ''}><div class="wrap doc-wrap">
+  <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#english">Medical English</a></p>
+  <p class="eyebrow">Medical English</p>
+  <h1>{h1 or f'Online English <span class="accent">for {who_for}.</span>'}</h1>
+  <p class="lead">{e(lead)}</p>{hero_aside}
+</div></section>
+<div class="wrap doc-wrap kd-wrap">
+  <div class="key-details" aria-label="Key details">
+    <p class="kd-title">Key details</p>
+    <dl class="kd-list">{details}</dl>
+    <a class="btn btn-primary kd-btn" href="{apply}">Apply or enquire {ARROW}</a>
+  </div>
+</div>
+<section class="block tint doc-section"><div class="wrap doc-wrap">
+  <section id="overview" class="doc-block doc-overview{'' if side else ' solo'}">
+    <div>
+      <p class="eyebrow doc-label">Course overview</p>
+      <h2>{h2_overview}</h2>
+      {overview_html}
+    </div>
+    {side}
+  </section>
+  {content_html or units_html}
+  {bottom}
+</div></section>
+<section class="block white"><div class="wrap">
+  {section_head("Related programmes", "You may also ", "be interested in.")}
+  <div class="grid grid-3">{rel}</div>
+</div></section>
+"""
+    page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
+         active=f"courses/{c['slug']}.html")
+
+
+
+def build_english_for_nurses(c):
+    build_english_units_page(c, EFN_UNITS, EFN_OVERVIEW, "nurses-hero.jpg", "nurses", "B1–B2",
+                             'English that keeps <span class="accent">patients safe.</span>', "admission to end-of-life care.",
+                             photo=("nurses-online.webp", "A nurse giving a patient a vaccination"))
+
+
+EFG_OVERVIEW = [
+    "Communicating accurately and effectively is critical to the safety, care and wellbeing of patients.",
+    "This 100-hour, online course teaches the English that enables GPs to deliver outstanding levels of practice and care, build strong relationships with patients and colleagues, and lead and participate in successful healthcare teams.",
+    "The course is designed for GPs and medical students with an intermediate to advanced level of English.",
+]
+EFG_UNITS = [
+    ("Consulting Patients", ["Greeting a patient", "Clerking a patient", "Non-verbal communication and therapeutic listening", "The patient admission form", "Writing a patient file note", "The body: anterior", "The body: posterior"]),
+    ("Interviewing a Patient", ["The language used in healthcare", "Conducting patient interviews", "The Calgary–Cambridge Observation Guide", "Asking different types of questions", "Cardiovascular conditions"]),
+    ("Examining a Patient", ["Patient confidentiality", "Putting a patient at ease", "The female reproductive system", "Doing an internal examination", "Protecting vulnerable patients", "The body: the senses", "The body: the mouth", "Writing letters to a family doctor or GP"]),
+    ("Explaining Tests", ["Types of blood tests", "Taking a blood sample", "Radiological tests", "Testing for tuberculosis", "Cervical smear tests", "Taking a urine specimen", "Diabetes tests", "Pathology forms"]),
+    ("Taking Observations", ["Blood pressure and pulse", "Temperature", "Discussing neurological changes", "The body: the arms", "The body: the hands", "The body: skin, nails, hair"]),
+    ("Talking about Pain", ["Talking about pain", "Talking about pain severity", "Using pain scales", "Talking about pain location", "Describing acute and chronic pain", "Discussing chronic back pain"]),
+    ("Discussing a Diagnosis", ["Discussing a diagnosis", "The body: the abdomen", "The body: the intestines", "Discussing IBS with a patient", "Infectious diseases and conditions", "The body: the ears"]),
+    ("Falls and Injuries", ["Discussing injuries", "The body: bones and ligaments", "The body: muscles and tendons", "Managing a fractured clavicle 1", "Managing a fractured clavicle 2", "The body: shoulders", "Care of a patient with a plaster cast", "The body: feet and ankles", "The body: hips, thighs and pelvis, discussing arthritis"]),
+    ("Administration of Medications", ["Administering medications", "Dose and frequency of medication", "Allergies and adverse drug reactions", "Talking about side effects and precautions", "Analgesia and side effects", "Patient controlled analgesia", "Medication and the elderly", "The body: the eyes", "Putting in eye ointment"]),
+    ("Breathing Difficulties", ["Breathing equipment", "The body: the chest", "Talking about respiration", "Talking about breathing difficulties", "Upper respiratory tract infections", "Managing asthma", "Breathing in asthma", "Suggesting lifestyle changes"]),
+    ("Explaining Treatment", ["Diabetes management", "Constipation", "Managing urinary incontinence", "Stoma therapy", "The kidneys, fluid loss and dehydration"]),
+    ("Oncology and End-of-Life Care", ["Types of cancers", "Oncology and chemotherapy", "Radiotherapy", "The breast and breast cancer", "Cancer of the cervix", "Lung cancer", "Writing to the GP after treatment for lung cancer", "Discussing palliative care", "End-of-life care"]),
+    ("Wound Management", ["Discussing different diagnoses", "Discussing injuries", "Discussing IBS", "Infectious diseases and conditions", "Answering a bleep", "The body: intestines, abdomen", "The body: feet, ankles"]),
+]
+
+
+EFR_OVERVIEW = [
+    "The demand for radiography has grown dramatically over the last few years. Medical imaging plays a vital role in modern healthcare, with almost all patient pathways reliant on an effective service to improve patient outcomes.",
+    "This 30-hour, online course teaches the English that enables radiographers to enhance their professional communication internationally.",
+    "It teaches the language you need to participate effectively in this international world, whether it be treating patients in English or keeping up with new research and attending conferences.",
+    "The course is designed for students with an upper-intermediate or advanced (B1 or B2) level of English.",
+    "The course is dynamic and engaging. It includes video, audio, articles, vocabulary, recording and pronunciation activities.",
+]
+EFR_UNITS = [
+    ("The Radiographer", ["The job", "The training and skills you need", "Safety in radiography", "Patient communication: a patient history"]),
+    ("MRI", ["What is magnetic resonance imaging?", "The uses of MRI", "Future development in MRI", "MRI and patients"]),
+    ("The Chest X-ray", ["The chest and ribs", "Respiration", "Diagnosing and monitoring", "Patient communication: instructing the patient"]),
+    ("The CT Scan", ["The CT scanner", "Having a CT scan", "The contrast medium in CT", "The uses of CT", "CT or virtual colonoscopy", "Patient communication: CT scans"]),
+    ("Communication in Radiography", ["Greeting the patient", "A communication framework in healthcare", "Communication style in radiography", "Communicating for special situations", "Communication with challenging patients"]),
+]
+
+
+def build_english_for_radiography(c):
+    build_english_units_page(c, EFR_UNITS, EFR_OVERVIEW, "radiography-hero.jpg", "radiography", "B1–B2",
+                             'English for <span class="accent">medical imaging.</span>', "patient history to CT scan.",
+                             gain_first=True, show_faqs=False)
+
+EFP_OVERVIEW = [
+    "This 10-hour, online course is designed specifically for those who work in the healthcare industry and want to use English more proficiently at work, in research or in their studies.",
+    "At the end of this course, you will have learnt the English you need to discuss pandemic terminology.",
+    "The course is designed for students with an upper-intermediate or advanced (B1 or B2) level of English.",
+    "The course is accredited and certificated by the CPD Standards Office in the UK, whose professional qualifications are recognised around the world.",
+    "The course is dynamic and engaging. It includes video, audio, articles, vocabulary, recording and pronunciation activities.",
+]
+EFP_TOPICS = ["What are viruses?", "Types of virus", "Coronaviruses and Covid-19", "Management of pandemics", "Antivirals and vaccines"]
+EFP_FORMATS = ["Vocabulary and pronunciation", "Animated videos", "Talks and discussions", "Articles", "Most up-to-date content"]
+
+
+def build_english_for_pandemics(c):
+    def deck(title, items, key):
+        cards = "".join(f'<li class="efp-card" style="--i:{i - 2}"><span class="n">{i + 1:02d}</span><span class="t">{e(t)}</span></li>'
+                        for i, t in enumerate(items))
+        return (f'<div class="efp-deck" tabindex="0" role="group" aria-label="{e(title)}" aria-expanded="false" data-deck="{key}">'
+                f'<ol class="efp-cards">{cards}</ol>'
+                f'<div class="efp-cover"><p>{e(title)}</p></div></div>')
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Study units include</p>
+    <h2>From viruses <span class="accent">to vaccines.</span></h2>
+    <div class="efp-stage">
+      {deck("What you'll study", EFP_TOPICS, "study")}
+      {deck("How you'll learn", EFP_FORMATS, "learn")}
+    </div>
+  </section>"""
+    build_english_units_page(c, [], EFP_OVERVIEW, "pandemics-hero.jpg", "pandemics", "B1–B2",
+                             'English for <span class="accent">pandemics.</span>', "",
+                             photo=("pandemics-virus.jpg", "A close-up illustration of a coronavirus"),
+                             photo_cls=" framed", show_faqs=False, content_html=content)
+
+MT_OVERVIEW = [
+    "Medical terminology is language used to precisely describe the human body, including its different parts, processes, conditions affecting it, and treatments and procedures performed upon it.",
+    "By using an agreed set of medical terms, healthcare professionals can communicate accurately with other professionals around the world.",
+    "At first, medical terminology can seem like another language. However, it has a regular structure that can be learnt quickly. In essence, you need to understand the roots of medical terms, very often derived from Old English, Latin or Greek, and the prefixes and suffixes which combine with the roots to give specific meanings.",
+    "You read, listen and do multiple activities to learn the many terms in the course. At the end of the course, you will receive an electronic certificate.",
+]
+MT_CONTENTS = ["Analysis of root words, prefixes and suffixes", "Terms for parts of the body and body systems",
+               "Terms for conditions, treatments and procedures", "Pronunciation guide",
+               "Translating medical terms into everyday language", "Using medical terms in practice"]
+MT_WHO = ["Healthcare professionals and students", "Anyone thinking about a career in medical administration",
+          "Anyone with an interest in discovering more about medical language, its etymology and meaning"]
+
+
+def build_medical_terminology(c):
+    items = "".join(f'<li><span class="n">{i:02d}</span>{e(t)}</li>' for i, t in enumerate(MT_CONTENTS, 1))
+    who = "".join(f"<li>{e(t)}</li>" for t in MT_WHO)
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">What's in the course</p>
+    <h2>From root words <span class="accent">to real practice.</span></h2>
+    <div class="mt-grid">
+      <div class="mt-card"><p class="mt-title">Course content</p><ol>{items}</ol></div>
+      <div class="mt-card mt-dark"><p class="mt-title">Who the course is for</p><ul>{who}</ul></div>
+    </div>
+  </section>"""
+    build_english_units_page(c, [], MT_OVERVIEW, "terminology-hero.jpg", "medical terminology", "Electronic certificate",
+                             'The language of <span class="accent">medicine.</span>', "",
+                             gain_first=True, show_faqs=False, content_html=content, level_label="Certificate")
+
+MAW_OVERVIEW = [
+    "This course enables medical professionals and students to engage internationally.",
+    "Writing articles, giving presentations, listening to lectures and reading research papers in English is increasingly important in the globalised world of healthcare.",
+    "LME’s online English for Medical Academic Purposes course gives you the language skills you need to study and work effectively with English language materials at a high level.",
+    "It provides the tools you need to write effectively, attend international conferences and events, and work with professionals and students from other countries.",
+    "English is the lingua franca of international medicine and pharmacy. The vast majority of research is published in English, and most conferences are given in English.",
+]
+# (label, statement, icon) for the six cards
+_I = 'fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"'
+MAW_ENABLES = [
+    ("Research", "Keep up with the latest research",
+     f'<svg viewBox="0 0 100 100" {_I}><circle cx="42" cy="42" r="26"/><path d="M61 61l25 25"/></svg>'),
+    ("Conferences", "Attend and speak at conferences",
+     f'<svg viewBox="0 0 100 100" {_I}><rect x="36" y="10" width="28" height="48" rx="14"/><path d="M24 46a26 26 0 0 0 52 0M50 72v18M34 90h32"/></svg>'),
+    ("Writing", "Write articles and reports in English",
+     f'<svg viewBox="0 0 100 100" {_I}><path d="M66 12l22 22-50 50H16V62z"/><path d="M56 22l22 22"/></svg>'),
+    ("Overseas", "Study and practise overseas",
+     f'<svg viewBox="0 0 100 100" {_I}><circle cx="50" cy="50" r="38"/><path d="M12 50h76M50 12c-14 16-14 60 0 76M50 12c14 16 14 60 0 76"/></svg>'),
+    ("Projects", "Participate in international projects",
+     f'<svg viewBox="0 0 100 100" {_I}><rect x="12" y="12" width="32" height="32" rx="8"/><rect x="56" y="12" width="32" height="32" rx="8"/><rect x="12" y="56" width="32" height="32" rx="8"/><rect x="56" y="56" width="32" height="32" rx="16"/></svg>'),
+    ("Networking", "Network effectively in the global healthcare environment",
+     f'<svg viewBox="0 0 100 100" {_I}><circle cx="50" cy="22" r="10"/><circle cx="20" cy="76" r="10"/><circle cx="80" cy="76" r="10"/><path d="M45 31L25 67M55 31l20 36M30 76h40"/></svg>'),
+]
+
+
+def build_medical_academic_writing(c):
+    items = "".join(f'<li class="maw-card"><span class="maw-icon" aria-hidden="true">{svg}</span>'
+                    f'<p class="maw-label">{e(lab)}</p><p class="maw-text">{e(t)}</p></li>'
+                    for lab, t, svg in MAW_ENABLES)
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Why medical academic English</p>
+    <h2>A strong command of academic English <span class="accent">lets you:</span></h2>
+    <ul class="maw-grid">{items}</ul>
+  </section>"""
+    build_english_units_page(c, [], MAW_OVERVIEW, "academic-writing-hero.jpg", "medical academic writing", None,
+                             'English for <span class="accent">academic medicine.</span>', "",
+                             gain_first=True, show_faqs=False, content_html=content)
+
+WFP_OVERVIEW = [
+    "This 30-hour course is for healthcare researchers, professionals and students who want to write research articles in English for submission to international journals.",
+    "It teaches the structure and language needed, describes the conventions used, analyses multiple examples, and provides tasks to complete. By the end of the course, you will have a clear idea of what you need to do to have your research successfully published.",
+    "The course is written by John Skelton BA MA FRCGP (Hon), Emeritus Professor at the Institute of Clinical Science at the University of Birmingham. He is the author of two books on clinical communication, and has had original research published in journals as diverse as Applied Linguistics, The Lancet and The British Medical Journal. In 2016 he became one of the few non-clinicians ever to be awarded Honorary Fellowship of the Royal College of General Practitioners.",
+]
+WFP_UNITS = [
+    ("Introduction", ["Key challenges faced when writing research in English", "The IMRAD convention (Introduction, Methods, Results and Discussion)", "Using a strong, predictable structure when writing"]),
+    ("The Game of Writing", ["How readers read", "Understanding the rules for writing for publication"]),
+    ("Writing the Introduction", ["Structuring an Introduction", "A key framework to use: the ‘four moves’", "Analysing examples and language", "Writing a ‘framework version’"]),
+    ("Writing the Methods", ["The CONSORT statement", "The Methods checklist", "Analysing examples and language"]),
+    ("Writing the Results", ["The ideal vs the real", "The Results checklist", "Using tables", "Analysing examples and language"]),
+    ("Writing the Discussion", ["How to structure the Discussion", "Articulating findings, explanations and implications", "Describing strengths and limitations", "Analysing examples and language"]),
+    ("Do Too Many Cooks Spoil the Broth?", ["Using the IMRAD checklist to structure a research article", "Developing an example research article", "Writing an example research article"]),
+    ("A Note on Qualitative Research", ["Qualitative vs quantitative research", "Features of qualitative research", "Analysing examples and language"]),
+    ("10 Tips for Submission", ["Abstract", "Journal selection", "References", "Covering letter", "Engaging with editors", "Review and revision"]),
+    ("Collecting Examples", ["Identifying common language patterns", "Collecting examples of useful language"]),
+]
+
+
+def build_writing_for_publication(c):
+    build_english_units_page(c, WFP_UNITS, WFP_OVERVIEW, "publication-hero.png", "writing for publication", None,
+                             'Get your research <span class="accent">published.</span>', "from first draft to submission.",
+                             gain_first=True, show_faqs=False, h1='Writing <span class="accent">for publication.</span>')
+
+IELTS_OVERVIEW = [
+    "If you need a high score in IELTS for study or professional reasons, then this course will help you.",
+    "This online course has 50 hours of teaching content. It teaches you the language, the techniques and the strategies you need to maximise your score.",
+    "You will also have two complete practice IELTS tests, timed so you see how you will perform in the actual test.",
+]
+IELTS_TUTOR = ["Work directly with an IELTS expert", "Zoom video teaching sessions for detailed input and practice",
+               "Detailed marking and feedback on four pieces of IELTS Writing work within the course"]
+IELTS_ONLINE = ["Accessible wherever you have an internet connection", "Engaging and motivating multimedia content",
+                "Video tutorials, interactive questions, instant feedback and explanations",
+                "Trackable, so you can easily check your progress and scores",
+                "Updateable content, so it is always fresh and relevant"]
+
+
+def build_ielts_preparation(c):
+    online = "".join(f"<li>{e(t)}</li>" for t in IELTS_ONLINE)
+    tutor = "".join(f"<li>{e(t)}</li>" for t in IELTS_TUTOR)
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Course options</p>
+    <h2>Study on your own, <span class="accent">or with a tutor.</span></h2>
+    <div class="io-wrap">
+      <article class="io-card io-self">
+        <span class="io-blob" aria-hidden="true"></span>
+        <p class="io-kicker">Self-study</p>
+        <h3>Online Academic IELTS Course</h3>
+        <p class="io-sub">50 hours of teaching content, at your own pace.</p>
+        <p class="io-list-title">Why online</p>
+        <ul class="io-feats">{online}</ul>
+      </article>
+      <article class="io-card io-tutor">
+        <span class="io-sticker">Advanced option</span>
+        <p class="io-kicker">Course + Tutor</p>
+        <h3>Online Academic IELTS Course + Tutor</h3>
+        <p class="io-sub">Combine self-study with one-to-one IELTS lessons to maximise your chances of success. Get detailed feedback and advice on your Speaking and Writing, and answers to your questions on how to improve your score in all four test papers.</p>
+        <ul class="io-feats">{tutor}</ul>
+      </article>
+    </div>
+  </section>
+  <section class="doc-block ielts-writer">
+    <ul class="people">
+      <li><div class="person"><div class="person-photo ielts-writer-photo"><img src="../assets/img/ielts-writer.jpg" alt="Annelie Phillips" loading="lazy"></div>
+      <div class="person-card"><h3>Annelie Phillips</h3><p>IELTS trainer, materials writer and examiner</p></div></div></li>
+    </ul>
+    <div>
+      <p class="eyebrow doc-label">About the writer</p>
+      <h2>Written by <span class="accent">an IELTS examiner.</span></h2>
+      <p class="doc-lead">Ms Annelie Phillips is a highly experienced IELTS trainer, materials writer and examiner. Having successfully prepared hundreds of learners to achieve high scores in the IELTS Academic test, Annelie understands exactly what candidates need to do to perform at their best in the test.</p>
+      <p class="oet-sub">Tutor qualifications</p>
+      <p>All tutors follow the British Council accreditation requirements, and all teachers have a minimum qualification of CELTA or equivalent (e.g. Trinity TESOL) and an initial degree.</p>
+      <p>The majority of the tutors also hold a Diploma-level qualification, such as DELTA, and/or a Masters-level qualification or a PGCE in Modern Foreign Languages, described as TEFLQ by the British Council.</p>
+    </div>
+  </section>"""
+    build_english_units_page(c, [], IELTS_OVERVIEW, "ielts-hero.jpg", "IELTS", "Score 5.5 to 6.5",
+                             'Maximise your <span class="accent">IELTS score.</span>', "",
+                             gain_first=True, show_faqs=False, content_html=content, level_label="Target score",
+                             h1='Online Academic <span class="accent">IELTS preparation.</span>',
+                             lead="Helping students achieve a score of 5.5 to 6.5 in the IELTS Academic English test.",
+                             hero_cls=" ielts-hero")
+
+
+ELC_OVERVIEW = [
+    "Welcome to your Online English Evaluation.",
+    "This test will give you an indication of your current level of English, and how it maps against the Common European Framework of Reference (CEFR), used around the world to describe language ability.",
+    "It should take around 20 minutes to answer 60 multiple-choice questions. For each question, choose the best word or phrase (a, b, c or d) to fill the blank.",
+    "When you have finished, you will receive an email with your results.",
+]
+# (level, name, sub-levels, colour class) for the CEFR staircase
+ELC_LEVELS = [("A1", "Beginners", "1 and 2", "a1"), ("A2", "Basic level", "1 and 2", "a2"),
+              ("B1", "Intermediate level", "1, 2, 3 and 4", "b1"), ("B2", "Upper-intermediate level", "1, 2, 3 and 4", "b2"),
+              ("C1", "Advanced level", "", "c1")]
+
+
+def build_english_level_check(c):
+    side = ""
+    steps = "".join(f'<li class="elc-step elc-{k}" style="--i:{i}"><div class="elc-badge"><b>{lv}</b><span>{e(nm)}</span>'
+                    f'{f"<small>{e(sub)}</small>" if sub else ""}</div><div class="elc-riser" aria-hidden="true"></div></li>'
+                    for i, (lv, nm, sub, k) in enumerate(ELC_LEVELS))
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Understanding your score</p>
+    <h2>Where you sit on <span class="accent">the CEFR scale.</span></h2>
+    <div class="elc-scale">
+      <ol class="elc-steps">{steps}</ol>
+      <div class="elc-bands" aria-hidden="true"><span class="elc-band-basic">Basic level</span><span class="elc-band-int">Intermediate level</span><span class="elc-band-adv">Advanced level</span></div>
+    </div>
+  </section>"""
+    build_english_units_page(c, [], ELC_OVERVIEW, "level-check-hero.jpg", "level check", "60 multiple choice",
+                             'Find your <span class="accent">level of English.</span>', "",
+                             show_faqs=False, content_html=content, level_label="Questions",
+                             h1='Online English <span class="accent">level check.</span>',
+                             lead="Find out your current level of English so you can choose the right course.",
+                             side_html=side, hero_cls=" elc-hero")
+
+def build_english_for_gps(c):
+    build_english_units_page(c, EFG_UNITS, EFG_OVERVIEW, "gp-hero.jpg", "GPs", "Intermediate to advanced",
+                             'English for <span class="accent">primary care.</span>', "consultation to care plan.",
+                             gain_first=True)
 
 
 # OET preparation: summarised from the three LME brochures (assets/docs/oet-level-1/2/3.pdf).
@@ -1293,18 +1676,19 @@ def oet_sections(c, p):
         n, W = L["n"], L["weeks"]
         on = ' aria-selected="true"' if k == 0 else ' aria-selected="false" tabindex="-1"'
         switch.append(f'<button type="button" class="oet-lv" role="tab" id="oet-lv-{n}" aria-controls="oet-pane-{n}"{on}>Level {n}</button>')
-        left = "".join(week_tab(L, i, w) for i, w in enumerate(W[:10]))
-        right = "".join(week_tab(L, i + 10, w) for i, w in enumerate(W[10:]))
+        W = W[:10]   # the page shows weeks 1 to 10; the brochure has the full course
+        left = "".join(week_tab(L, i, w) for i, w in enumerate(W[:5]))
+        right = "".join(week_tab(L, i + 5, w) for i, w in enumerate(W[5:]))
         panels = "".join(week_panel(L, i, w) for i, w in enumerate(W))
         hidden = "" if k == 0 else " hidden"
         panes.append(f"""
     <div class="oet-pane" role="tabpanel" id="oet-pane-{n}" aria-labelledby="oet-lv-{n}"{hidden}>
       <div class="units-x oet-weeks{' titled' if isinstance(W[0], tuple) else ''}">
-        <div class="unit-tabs left" role="tablist" aria-label="Level {n}, weeks 1 to 10">{left}</div>
+        <div class="unit-tabs left" role="tablist" aria-label="Level {n}, weeks 1 to 5">{left}</div>
         <div class="unit-stage"><span class="unit-blob" aria-hidden="true"></span>{panels}</div>
-        <div class="unit-tabs right" role="tablist" aria-label="Level {n}, weeks 11 to 20">{right}</div>
+        <div class="unit-tabs right" role="tablist" aria-label="Level {n}, weeks 6 to 10">{right}</div>
       </div>
-      <p class="oet-pane-pdf"><a href="{pdf(n)}" target="_blank" rel="noopener">Read the full Level {n} brochure (PDF) {ARROW}</a></p>
+      <p class="oet-pane-pdf"><a href="{pdf(n)}" target="_blank" rel="noopener" aria-label="Read full details: Level {n} brochure (PDF, opens in a new tab)">Read full details {ARROW}</a></p>
     </div>""")
 
     return f"""
@@ -1319,14 +1703,18 @@ def oet_sections(c, p):
         {"".join(f"<p>{e(t)}</p>" for t in c["overview"])}
         <p>{e(OET_INTRO[1])}</p>
       </div>
-      <div class="cm-gain">
-        <p class="eyebrow doc-label">What you'll gain</p>
-        <ul>{"".join(f"<li>{e(t)}</li>" for t in c["outcomes"])}</ul>
+      <div class="oet-gain-wrap">
+        <div class="cm-gain oet-gain">
+          <span class="oet-gain-dots" aria-hidden="true"></span>
+          <p class="eyebrow doc-label">What you'll gain</p>
+          <ul>{"".join(f"<li>{e(t)}</li>" for t in c["outcomes"])}</ul>
+        </div>
       </div>
     </div>
     <div class="oet-cards">{''.join(cards)}
     </div>
     <div class="oet-level-check">
+      <span class="oet-lc-mark" aria-hidden="true">?</span>
       <div>
         <h3>Which level is right for me?</h3>
         <p>Complete the online English evaluation to check your current English level. If your English level is higher than the Level 1 entry requirement, you can move straight to Level 2 or Level 3.</p>
@@ -1341,12 +1729,45 @@ def oet_sections(c, p):
   <section id="content" class="doc-block doc-content oet-content">
     <p class="eyebrow doc-label">Online course content</p>
     <h2>20 weeks, <span class="accent">week by week.</span></h2>
-    <div class="oet-switch" role="tablist" aria-label="Course level">{''.join(switch)}</div>
+    <div class="oet-switch-row">
+      <div class="oet-switch" role="tablist" aria-label="Course level">{''.join(switch)}</div>
+      <p class="oet-first10">A look at the first 10 weeks</p>
+    </div>
     {''.join(panes)}
   </section>"""
 
 
-def build_course_modern(c, hero_img=None, extra=""):
+# Postgraduate courses: QMUL programmes we offer, from our course offer (assets/docs/lme-qmul-course-offer.pdf).
+PG_OFFER_PDF = "assets/docs/lme-qmul-course-offer.pdf"
+
+
+def pg_sections(c, p):
+    """COURSE OVERVIEW for the postgraduate page, in the OET page layout, with a button to our QMUL course offer."""
+    pdf = p + PG_OFFER_PDF
+    return f"""
+  <section id="overview" class="doc-block oet-overview pg-overview">
+    <p class="eyebrow doc-label">Course overview</p>
+    <div class="oet-intro">
+      <div>
+        <h2>A UK postgraduate qualification, <span class="accent">without relocating.</span></h2>
+        <p class="oet-sub">Who it's for</p>
+        <p class="cm-who">{e(c['who'])}</p>
+        <p class="oet-sub">About the programme</p>
+        {"".join(f"<p>{e(t)}</p>" for t in c["overview"])}
+        <a class="btn btn-primary pg-pdf-btn" href="{pdf}" target="_blank" rel="noopener" aria-label="View our QMUL course offer (PDF, opens in a new tab)">View our QMUL course offer {ARROW}</a>
+      </div>
+      <div class="oet-gain-wrap">
+        <div class="cm-gain oet-gain">
+          <span class="oet-gain-dots" aria-hidden="true"></span>
+          <p class="eyebrow doc-label">What you'll gain</p>
+          <ul>{"".join(f"<li>{e(t)}</li>" for t in c["outcomes"])}</ul>
+        </div>
+      </div>
+    </div>
+  </section>"""
+
+
+def build_course_modern(c, hero_img=None, extra="", show_faqs=True, show_related=True, faq_cls="", hero_cls=""):
     """A course page in the English for doctors layout: header (photo, or navy until one is supplied),
     Key details bar, then the course's own text: who it's for, about, what you'll gain, FAQs.
     The wording comes unchanged from the course data."""
@@ -1357,12 +1778,13 @@ def build_course_modern(c, hero_img=None, extra=""):
         ("Format", e(c['fmt'])), ("Length", e(c['length'])), ("Price", e(c['price'])), ("Starts", e(c['start']))])
     overview = "".join(f"<p>{e(t)}</p>" for t in c["overview"])
     outcomes = "".join(f"<li>{e(t)}</li>" for t in c["outcomes"])
-    faqs = "".join(f'<details class="cm-faq"><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{e(a)}</p></details>'
+    group = f' name="faq-{c["slug"]}"' if faq_cls else ""   # one answer open at a time
+    faqs = "".join(f'<details class="cm-faq"{group}><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{e(a)}</p></details>'
                    for q, a in c["faqs"])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
     rel = "".join(course_card(x, p) for x in related)
     style = f' style="background-image:url(\'{p}assets/img/{hero_img}\')"' if hero_img else ""
-    hero_cls = "course-hero" + ("" if hero_img else " no-photo")
+    hero_cls = "course-hero" + ("" if hero_img else " no-photo") + (f" {hero_cls}" if hero_cls else "")
     body = f"""
 <section class="{hero_cls}"{style}><div class="wrap doc-wrap">
   <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#{c['cat']}">{e(cat_label)}</a></p>
@@ -1390,15 +1812,15 @@ def build_course_modern(c, hero_img=None, extra=""):
       <ul>{outcomes}</ul>
     </div>
   </div>"""}
-  <div class="cm-faqs">
+  {f"""<div class="cm-faqs {faq_cls}">
     <p class="eyebrow doc-label">Frequently asked questions</p>
     {faqs}
-  </div>
+  </div>""" if show_faqs else ""}
 </div></section>
-<section class="block white"><div class="wrap">
+{f"""<section class="block white"><div class="wrap">
   {section_head("Related programmes", "You may also ", "be interested in.")}
   <div class="grid grid-3">{rel}</div>
-</div></section>
+</div></section>""" if show_related else ""}
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
          active=f"courses/{c['slug']}.html")
@@ -1407,8 +1829,28 @@ def build_course_modern(c, hero_img=None, extra=""):
 def build_course(c):
     if c["slug"] == "english-for-doctors":
         return build_english_for_doctors(c)
+    if c["slug"] == "english-for-nurses":
+        return build_english_for_nurses(c)
+    if c["slug"] == "english-for-gps":
+        return build_english_for_gps(c)
+    if c["slug"] == "english-for-radiography":
+        return build_english_for_radiography(c)
+    if c["slug"] == "english-for-pandemics":
+        return build_english_for_pandemics(c)
+    if c["slug"] == "medical-terminology":
+        return build_medical_terminology(c)
+    if c["slug"] == "medical-academic-writing":
+        return build_medical_academic_writing(c)
+    if c["slug"] == "writing-for-publication":
+        return build_writing_for_publication(c)
+    if c["slug"] == "ielts-preparation":
+        return build_ielts_preparation(c)
+    if c["slug"] == "english-level-check":
+        return build_english_level_check(c)
     if c["slug"] == "oet-preparation":
-        return build_course_modern(c, extra=oet_sections(c, "../"))
+        return build_course_modern(c, extra=oet_sections(c, "../"), show_faqs=False)   # FAQs hidden for now
+    if c["slug"] == "postgraduate-courses":
+        return build_course_modern(c, hero_img="queens-building.jpg", hero_cls="pg-hero", extra=pg_sections(c, "../"), show_related=False, faq_cls="faq-x")
     p = "../"
     cat_label = next(l for k, l, _ in CATEGORIES if k == c["cat"])
     overview = "".join(f"<p>{e(t)}</p>" for t in c["overview"])
@@ -1458,41 +1900,6 @@ def build_course(c):
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
          active=f"courses/{c['slug']}.html")
-
-
-def build_observerships():
-    obs = next(c for c in COURSES if c["slug"] == "medical-observership")
-    cards = "".join(course_card(c) for c in COURSES if c["cat"] == "clinical")
-    inc = "".join(f"<li>{e(t)}</li>" for t in obs["included"])
-    steps = [("Enquire", "Tell us your specialty, experience and preferred dates."),
-             ("Match and apply", "We match you with a UK clinical partner and help with your documents and visa letter."),
-             ("Arrive in London", "We meet you at the airport and take you to your accommodation."),
-             ("Observe and present", "Finish with a 15-minute presentation and a certificate from the host hospital.")]
-    body = f"""
-{page_head('Clinical observerships', 'Experience UK healthcare ', 'from the inside.',
-           'Observe UK doctors and nurses in your specialty, learn how the NHS manages patients, and build international connections.',
-           '<p class="crumbs"><a href="education.html">Education and training</a></p>')}
-<section class="block tint"><div class="wrap">
-  {section_head('Programmes', 'Choose your ', 'observership.')}
-  <div class="grid grid-3">{cards}</div>
-</div></section>
-<section class="block"><div class="wrap">
-  {section_head('How it works', 'From enquiry ', 'to certificate.', 'Our London team supports you at every stage.', btn('contact.html?type=individual&course=medical-observership', 'Plan your observership'))}
-  {stepper(steps, ['chat', 'file', 'globe', 'check'])}
-</div></section>
-<section class="block white"><div class="wrap split">
-  <div>
-    <p class="eyebrow">Included in London placements</p>
-    <h2>We take care of <span class="accent">the details.</span></h2>
-    <p>Our team arranges everything around your clinical time, so you can focus on learning.</p>
-  </div>
-  <div class="panel"><ul class="ticks cols-2">{inc}</ul></div>
-</div></section>
-{cta_band('', 'Ready to plan <span class="accent">your observership?</span>', 'Tell us your specialty and preferred dates and we will confirm availability.', 'individual', 'Send an enquiry')}
-"""
-    page("observerships.html", "Clinical observerships in London",
-         "Medical observerships in London for international doctors and nurses, with accommodation, visa letter, airport transfer and 24/7 support included. Online observerships also available.",
-         body, active="observerships.html")
 
 
 def build_about():
@@ -1566,65 +1973,69 @@ LEGAL_NOTICE = ('<p class="notice"><strong>Draft for review.</strong> This page 
 
 def build_privacy():
     c = CONFIG
-    body = f"""
-<section class="page-head"><div class="wrap"><h1>Privacy policy</h1>
-<p class="lead">How we collect, use and protect your personal information.</p></div></section>
-<section class="block"><div class="wrap prose">
-{LEGAL_NOTICE}
-<p>Last updated: [[date]]</p>
-<h2>Who we are</h2>
-<p>{c['legal_name']} ("London Medical Exchange", "we", "us") is the controller of your personal data. We are registered in England and Wales under company number {c['company_number']}, and our registered office is {c['registered_office']}. We are registered with the Information Commissioner's Office (ICO) under number {c['ico_number']}.</p>
-<p>Contact us about privacy at <a href="mailto:{c['email']}">{c['email']}</a> or by post to our registered office.</p>
-<h2>What we collect</h2>
-<ul>
-<li><strong>Enquiry details:</strong> your name, email, phone or WhatsApp number, country, profession or organisation, the programme you are interested in and your message.</li>
-<li><strong>Application details:</strong> for courses and observerships, information such as your qualifications, CV, professional registration, passport details for visa letters, and emergency contacts. [[Confirm the full list.]]</li>
-<li><strong>Special category data:</strong> where needed for a placement, health information such as vaccination records. We only collect this with your explicit consent or where the law allows. [[Confirm.]]</li>
-<li><strong>Payment details:</strong> [[how payments are taken and by whom]].</li>
+    mail = f'<a href="mailto:{c['email']}">{c['email']}</a>'
+    sections = [
+        ("Who we are", f"""<ul>
+<li>{c['legal_name'].strip()} ("London Medical Exchange", "we", "us") is the controller of your personal data.</li>
+<li><strong>Company number:</strong> {c['company_number']} (registered in England and Wales)</li>
+<li><strong>Registered office:</strong> {c['registered_office']}</li>
+<li><strong>Data protection:</strong> we are registered with the Information Commissioner's Office (ICO) under number {c['ico_number']}.</li>
+<li>We handle your data in line with UK data protection law (<a href="https://www.gov.uk/data-protection" target="_blank" rel="noopener">UK GDPR</a> and the Data Protection Act 2018).</li>
 </ul>
-<h2>How we use it and our legal basis</h2>
-<table>
+<p class="policy-gap">Contact us about privacy at {mail} or by post to our registered office.</p>"""),
+        ("What we collect", """<ul>
+<li><strong>Enquiry details:</strong> your name, email, phone or WhatsApp number, country, profession or organisation, the programme you are interested in and your message.</li>
+<li><strong>Application details:</strong> for courses and observerships, information such as your qualifications, CV, professional registration, passport details for visa letters, and emergency contacts.</li>
+<li><strong>Payment details:</strong> we do not take payments on this website, so we do not collect card or other payment details here.</li>
+</ul>"""),
+        ("How we use it and our legal basis", """<table class="policy-table">
 <tr><th>Purpose</th><th>Legal basis</th></tr>
 <tr><td>Replying to your enquiry</td><td>Legitimate interests, or steps taken at your request before entering a contract</td></tr>
 <tr><td>Processing your application and delivering your course or placement</td><td>Contract</td></tr>
 <tr><td>Arranging accommodation, visa letters and travel</td><td>Contract</td></tr>
-<tr><td>Sending news about our courses</td><td>Consent, which you can withdraw at any time</td></tr>
 <tr><td>Keeping financial and legal records</td><td>Legal obligation</td></tr>
-</table>
-<h2>Who we share it with</h2>
-<p>We share your information only where necessary, with: our UK clinical and academic partners, for your placement or course; accommodation and transport providers; our office in Shanghai; and service providers who help us run our business, such as email and IT providers. [[List key processors.]] We never sell your data.</p>
-<h2>International transfers</h2>
-<p>Because we operate in the UK and China, your data may be transferred between them. Where we transfer data outside the UK, we use appropriate safeguards such as the UK International Data Transfer Agreement. [[Confirm with your adviser, including any requirements under Chinese data protection law.]]</p>
-<h2>How long we keep it</h2>
-<p>We keep enquiry details for [[x months]] and application and course records for [[x years]], unless the law requires us to keep them longer.</p>
-<h2>Your rights</h2>
-<p>You have the right to access, correct or delete your data, to restrict or object to how we use it, to data portability, and to withdraw consent at any time. To use these rights, email <a href="mailto:{c['email']}">{c['email']}</a>.</p>
-<p>If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>
-<h2>Cookies</h2>
-<p>See our <a href="cookies.html">cookie policy</a>.</p>
+</table>"""),
+        ("Who we share it with", """<p>We share your information only where necessary, with:</p>
+<ul>
+<li>our UK clinical and academic partners, for your placement or course</li>
+<li>accommodation and transport providers</li>
+<li>our office in Shanghai</li>
+<li>service providers who help us run our business, such as email and IT providers</li>
+</ul>
+<p>We never sell your data.</p>"""),
+        ("International transfers", """<ul>
+<li>Because we have an office in Shanghai, your data may be transferred from the UK to China.</li>
+<li>Where we transfer data outside the UK, we use appropriate safeguards as required by UK data protection law, such as the UK International Data Transfer Agreement.</li>
+</ul>"""),
+        ("How long we keep it", """<ul>
+<li>We keep the personal data we collect for one year, unless the law requires us to keep it longer (for example, financial records).</li>
+</ul>"""),
+        ("Your rights", f"""<p>You have the right to:</p>
+<ul>
+<li>access, correct or delete your data</li>
+<li>restrict or object to how we use it</li>
+<li>data portability</li>
+<li>withdraw consent at any time</li>
+</ul>
+<p>To use these rights, email {mail}. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>"""),
+        ("Cookies", """<ul>
+<li>This website does not use cookies or tracking technologies.</li>
+</ul>"""),
+    ]
+    slug = lambda t: "pp-" + re.sub(r"[^a-z]+", "-", t.lower()).strip("-")
+    secs = "".join(f'<section class="policy-sec" id="{slug(t)}"><h2><span class="n">{i}.</span> {e(t)}</h2>{b}</section>'
+                   for i, (t, b) in enumerate(sections, 1))
+    body = f"""
+<section class="page-head"><div class="wrap wide"><h1>Privacy policy</h1>
+<p class="lead">How we collect, use and protect your personal information.</p></div></section>
+<section class="block"><div class="wrap wide policy">
+<article class="policy-doc">
+<p class="policy-date">Last updated: 23, December 2026</p>
+{secs}
+</article>
 </div></section>"""
     page("privacy.html", "Privacy policy",
          "How London Medical Exchange collects, uses and protects your personal information, and your rights under UK data protection law.", body)
-
-
-def build_cookies():
-    body = f"""
-<section class="page-head"><div class="wrap"><h1>Cookie policy</h1>
-<p class="lead">How this website uses cookies and similar technologies.</p></div></section>
-<section class="block"><div class="wrap prose">
-{LEGAL_NOTICE}
-<p>Last updated: [[date]]</p>
-<h2>What cookies are</h2>
-<p>Cookies are small files stored on your device when you visit a website. Some are essential for the site to work; others help the owner understand how the site is used or show you advertising.</p>
-<h2>Cookies we use</h2>
-<p>This website currently uses <strong>no cookies</strong> and no analytics or advertising tracking.</p>
-<p>If we add analytics, embedded videos or marketing tools in future, we will update this page and ask for your consent before setting any non-essential cookies, as required by the Privacy and Electronic Communications Regulations (PECR).</p>
-<h2>Managing cookies</h2>
-<p>You can block or delete cookies in your browser settings. See your browser's help pages for instructions.</p>
-<h2>Contact</h2>
-<p>Questions? Email <a href="mailto:{CONFIG['email']}">{CONFIG['email']}</a>.</p>
-</div></section>"""
-    page("cookies.html", "Cookie policy", "How the London Medical Exchange website uses cookies.", body)
 
 
 def build_terms():
@@ -1666,8 +2077,8 @@ def build_404():
 
 
 def build_sitemap():
-    pages = ["", "consultancy.html", "education.html", "observerships.html", "about.html",
-             "contact.html", "privacy.html", "cookies.html", "terms.html"]
+    pages = ["", "consultancy.html", "education.html", "about.html",
+             "contact.html", "privacy.html", "terms.html"]
     pages += [course_url(c) for c in COURSES]
     urls = "".join(f"<url><loc>{CONFIG['site_url']}/{p}</loc></url>" for p in pages)
     (OUT / "sitemap.xml").write_text(
@@ -1698,11 +2109,9 @@ def main():
     build_home()
     build_consultancy()
     build_education()
-    build_observerships()
     build_about()
     build_contact()
     build_privacy()
-    build_cookies()
     build_terms()
     build_404()
     for c in COURSES:

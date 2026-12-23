@@ -345,3 +345,32 @@ document.querySelectorAll('form.finder').forEach(function (f) {
   document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest(sel)) e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest(sel)) e.preventDefault(); });
 })();
+
+/* FAQ groups (<details name="...">): opening one closes the others, also in browsers without native support */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('details.cm-faq[name]'));
+  items.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      items.forEach(function (o) { if (o !== d && o.getAttribute('name') === d.getAttribute('name')) o.open = false; });
+    });
+  });
+})();
+
+// English for pandemics: card decks fan out on hover, focus or tap; only one deck open at a time.
+(function () {
+  var decks = [].slice.call(document.querySelectorAll('.efp-deck'));
+  function set(d, on) {
+    d.classList.toggle('open', on);
+    d.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function open(d) { decks.forEach(function (o) { set(o, o === d); }); }
+  decks.forEach(function (d) {
+    d.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') open(d); });
+    d.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') set(d, false); });
+    d.addEventListener('click', function () { if (!window.matchMedia('(hover: hover)').matches) { d.classList.contains('open') ? set(d, false) : open(d); } });
+    d.addEventListener('focus', function () { if (d.matches(':focus-visible')) open(d); });
+    d.addEventListener('blur', function () { set(d, false); });
+    d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') set(d, false); });
+  });
+})();

@@ -1043,3 +1043,305 @@ section.block .wrap.wide .eyebrow, .svc-wrap .eyebrow { font-size: 1.02rem; lett
 /* OET overview (v2): who it's for and about the programme sit inside the overview */
 .oet-intro .oet-sub { margin: 30px 0 8px; }
 .oet-intro .cm-who { margin: 0 0 6px; }
+
+/* Home, Consultancy and Services (v4): three equal columns. The LME logo sits in the same
+   arch shape and size as the two service photos, each with its coloured dot. */
+.cs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; align-items: stretch; }
+.cs-grid .feat { display: flex; flex-direction: column; gap: 40px; align-items: stretch; }
+.cs-grid .feat.flip { margin-top: 0; }
+.cs-grid .feat-media { width: min(100%, 300px); margin-left: 24px; }
+.cs-logo { position: relative; z-index: 1; width: 100%; aspect-ratio: 3 / 4; border-radius: 999px 999px 28px 28px; background: #fff; box-shadow: var(--shadow-lg); display: grid; place-items: center; transition: transform .5s ease; }
+.cs-grid .feat-media .cs-logo img { width: 64%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: 0; box-shadow: none; transform: none; }
+.cs-grid .feat:hover .cs-logo { transform: translateY(-6px); }
+.cs-brand .feat-dot { background: radial-gradient(circle at 30% 30%, #f7d3a6, var(--peach)); }
+.cs-grid .feat-body { display: flex; flex-direction: column; flex: 1; }
+.cs-grid .feat-body .eyebrow { margin-bottom: 16px; }
+.cs-grid .feat-body h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: var(--navy-deep); margin: 0 0 18px; line-height: 1.15; }
+.cs-grid .feat-body h2 .accent { color: var(--blue); }
+.cs-grid .feat-body h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.cs-grid .feat-body .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 1100px) {
+  .cs-grid { grid-template-columns: minmax(0, 1fr); gap: 80px; }
+  .cs-grid .feat { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: center; }
+  .cs-grid .feat-media { width: 100%; margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .cs-grid .feat { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .cs-grid .feat-media { max-width: 260px; margin: 0 auto; }
+}
+
+/* Privacy policy: plain document layout. Text lines up with the header logo; numbered black headings; borderless table. System font stack (no web font download, works in China). */
+.policy { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.policy-doc { max-width: 1000px; color: var(--text); font-size: 1.2rem; line-height: 1.75; }
+.policy-sec { scroll-margin-top: 130px; }
+.policy-sec + .policy-sec { margin-top: 48px; }
+.policy-sec h2 { margin: 0 0 18px; font-size: 1.8rem; font-weight: 700; line-height: 1.3; color: #111; }
+.policy-sec h2 .n { margin-right: 6px; }
+.policy-sec ul { padding-left: 1.2em; margin: 0 0 12px; }
+.policy-sec li { margin-bottom: 6px; }
+.policy-sec p { margin: 0 0 12px; }
+.policy-sec > :last-child { margin-bottom: 0; }
+.policy-sec .policy-gap { margin-top: 1.75em; }
+.policy-sec a { color: var(--blue); text-decoration: underline; }
+.policy-date { margin: 0 0 40px; color: var(--muted); font-size: 1.1rem; }
+.policy-table { border-collapse: collapse; width: 100%; font-size: 1.15rem; }
+.policy-table th, .policy-table td { border: 0; background: none; padding: 8px 24px 8px 0; text-align: left; vertical-align: top; }
+.policy-table th { font-weight: 700; color: #111; padding-bottom: 10px; }
+.policy-table td:first-child { width: 50%; }
+@media (max-width: 640px) {
+  .policy-sec + .policy-sec { margin-top: 38px; }
+  .policy-doc { font-size: 1.1rem; }
+  .policy-sec h2 { font-size: 1.45rem; }
+  .policy-table, .policy-table tbody, .policy-table tr, .policy-table td { display: block; width: auto; }
+  .policy-table tr:first-child { display: none; }
+  .policy-table td { padding: 0; }
+  .policy-table td:first-child { width: auto; padding-top: 12px; font-weight: 600; color: #111; }
+}
+
+/* OET (v3): livelier "What you'll gain" and "Which level is right for me?" cards in the logo colours.
+   Gain card: deep navy with a border light that travels clockwise (blue to peach) and a peach dot pattern.
+   Level card: blue-to-peach gradient border with a large faint question mark behind the text. */
+@property --oet-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes oet-spin { to { --oet-angle: 360deg; } }
+/* Glass card: translucent navy over soft blue and peach glows, so the blur has colour to work with */
+.oet-gain-wrap { position: relative; isolation: isolate; }
+.oet-gain-wrap::before { content: ""; position: absolute; z-index: -1; inset: -8px; border-radius: 30px; filter: blur(18px); opacity: .95;
+  background: conic-gradient(from var(--oet-angle), transparent 0 30%, var(--blue-logo) 55%, var(--peach) 80%, transparent 92%); animation: oet-spin 5s linear infinite; }
+.oet-gain-wrap::after { content: ""; position: absolute; z-index: -2; inset: 8% -6% -4% 10%;
+  background: radial-gradient(circle at 18% 22%, rgba(79, 130, 247, .55), transparent 46%), radial-gradient(circle at 85% 80%, rgba(240, 184, 120, .55), transparent 44%); filter: blur(10px); }
+.oet-gain { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(255, 255, 255, .22); border-top: 1px solid rgba(255, 255, 255, .22); border-radius: 24px; padding: 42px 38px 32px;
+  background: linear-gradient(150deg, rgba(42, 91, 215, .74) 0%, rgba(0, 42, 140, .84) 45%, rgba(0, 19, 63, .93) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .06), 0 26px 60px -18px rgba(0, 42, 140, .55); }
+/* the light that runs clockwise round the edge */
+.oet-gain::before { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; padding: 4px; pointer-events: none;
+  background: conic-gradient(from var(--oet-angle), transparent 0 28%, var(--blue-logo) 52%, #fff 70%, var(--peach) 80%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: oet-spin 5s linear infinite; }
+/* glass sheen across the top */
+.oet-gain-dots { position: absolute; top: 22px; right: 24px; width: 84px; height: 56px; z-index: -1; background: radial-gradient(circle, rgba(240, 184, 120, .8) 1.6px, transparent 2.2px) 0 0 / 14px 14px; }
+.oet-gain::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 55%; background: linear-gradient(180deg, rgba(255, 255, 255, .14), transparent); pointer-events: none; }
+.oet-gain .doc-label { color: var(--peach); }
+.oet-gain li { color: #fff; border-bottom-color: rgba(255, 255, 255, .14); }
+.oet-gain li::before { background: linear-gradient(135deg, var(--blue-logo), var(--blue)); box-shadow: 0 0 0 4px rgba(255, 255, 255, .12); }
+.oet-gain li::after { border-color: #fff; }
+
+.oet-level-check { position: relative; isolation: isolate; overflow: hidden; border: 2px solid transparent; border-radius: 24px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, var(--peach), var(--blue-logo) 50%, var(--navy)) border-box;
+  box-shadow: 0 22px 54px -20px rgba(0, 42, 140, .28); }
+.oet-lc-mark { position: absolute; z-index: -1; left: 30px; top: 18px; font-size: 14rem; font-weight: 800; line-height: 1; color: rgba(79, 130, 247, .11); pointer-events: none; user-select: none; }
+.oet-level-check h3 { font-size: 1.75rem; }
+.oet-scores th { color: var(--navy); border-bottom: 2px solid var(--blue-tint); }
+.oet-scores td { border-bottom: 1px dashed #dfe5f3; }
+.oet-scores td:first-child { font-variant-numeric: tabular-nums; color: var(--blue); }
+.oet-scores td:last-child { color: var(--peach); filter: brightness(.82); }
+.oet-scores tbody tr { transition: background .2s ease; }
+.oet-scores tbody tr:hover { background: var(--blue-tint); }
+
+@media (prefers-reduced-motion: reduce) { .oet-gain::before, .oet-gain-wrap::before { animation: none; } }
+@media (max-width: 640px) {
+  .oet-gain { padding: 34px 24px 26px; }
+  .oet-gain-dots { top: 14px; right: 14px; width: 56px; height: 42px; }
+  .oet-gain-wrap::after { inset: 8% 0 -4% 6%; }
+  .oet-lc-mark { font-size: 10rem; top: 10px; left: 16px; }
+  .oet-weeks .unit-tab, .oet-weeks .unit-tabs.right .unit-tab { flex: 0 0 calc(20% - 7px); }
+}
+
+/* OET course content: "A look at the first 10 weeks" beside the level switch; weeks start right under it */
+.oet-switch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 4px 0 28px; }
+.oet-switch-row .oet-switch { margin: 0; }
+.oet-first10 { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 1.04rem; }
+.oet-first10::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--peach); }
+.oet-weeks { align-items: start; }
+.oet-weeks .unit-stage { min-height: 0; padding: 34px 30px 40px; }
+@media (max-width: 640px) { .oet-switch-row .oet-switch { width: 100%; } }
+
+/* Postgraduate courses (OET layout) */
+.pg-pdf-btn { margin-top: 18px; }
+/* softer "What you'll gain" (OET and postgraduate): light frosted glass, navy text; the moving edge light and glow stay */
+.oet-gain { background: linear-gradient(150deg, rgba(255, 255, 255, .88) 0%, rgba(233, 239, 253, .84) 55%, rgba(251, 238, 222, .8) 100%);
+  border-color: rgba(255, 255, 255, .9); box-shadow: inset 0 1px 0 #fff, 0 24px 56px -22px rgba(0, 42, 140, .35); }
+.oet-gain::after { background: linear-gradient(180deg, rgba(255, 255, 255, .5), transparent); }
+.oet-gain .doc-label { color: var(--navy) !important; }
+.oet-gain li { color: var(--navy-deep); border-bottom-color: rgba(0, 42, 140, .09); }
+.oet-gain li::before { box-shadow: 0 0 0 4px rgba(79, 130, 247, .14); }
+.oet-gain-wrap::before { opacity: .75; }
+.oet-gain-wrap::after { opacity: .6; }
+
+/* FAQ (postgraduate): white rows, a pale angled panel on the right holding a chevron; one open at a time */
+.faq-x { max-width: 1000px; }
+.faq-x .cm-faq { position: relative; overflow: hidden; background: #fff; border: 0; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 4px rgba(0, 19, 63, .04), 0 10px 24px -12px rgba(0, 19, 63, .18); transition: box-shadow .25s ease; }
+.faq-x .cm-faq::before { content: ""; position: absolute; top: 0; right: 0; width: 96px; height: 76px; background: linear-gradient(110deg, transparent 0 28%, var(--blue-tint) 28% 100%); pointer-events: none; transition: background .25s ease; }
+.faq-x .cm-faq[open] { box-shadow: 0 2px 4px rgba(0, 19, 63, .05), 0 18px 40px -16px rgba(0, 42, 140, .3); }
+.faq-x .cm-faq[open]::before { background: linear-gradient(110deg, transparent 0 28%, #d7e2fb 28% 100%); }
+.faq-x .cm-faq summary { position: relative; min-height: 76px; padding: 22px 104px 22px 28px; font-size: 1.1rem; font-weight: 700; color: var(--navy-deep); }
+.faq-x .cm-faq summary:hover { color: var(--blue); }
+.faq-x .cm-faq summary:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; border-radius: 12px; }
+.faq-x .cm-faq .plus { position: absolute; right: 36px; top: 30px; width: 11px; height: 11px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); transition: transform .25s ease; }
+.faq-x .cm-faq .plus::before, .faq-x .cm-faq .plus::after { display: none; }
+.faq-x .cm-faq[open] .plus { transform: rotate(45deg); top: 27px; }
+.faq-x .cm-faq p { padding: 0 104px 24px 28px; color: var(--muted); font-size: 1.04rem; line-height: 1.75; }
+@media (max-width: 640px) {
+  .faq-x .cm-faq::before { width: 64px; }
+  .faq-x .cm-faq summary { padding: 20px 70px 20px 20px; font-size: 1rem; }
+  .faq-x .cm-faq .plus { right: 24px; }
+  .faq-x .cm-faq p { padding: 0 20px 20px; }
+}
+
+/* Postgraduate: Queen's Building header photo */
+.course-hero.pg-hero { background-position: 70% 40%; }
+
+/* English for nurses: FAQs beside What you'll gain */
+.efn-bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-top: 110px; }
+.efn-bottom .cm-faqs { margin: 0; }
+.course-hero.efn-hero { background-position: 70% center; }
+@media (max-width: 980px) { .efn-bottom { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 72px; } }
+/* English for GPs: What you'll gain beside the overview, FAQs after the units */
+.efn-faqs { margin-top: 110px; }
+.doc-overview .oet-gain-wrap { align-self: center; }
+@media (max-width: 980px) { .efn-faqs { margin-top: 72px; } }
+
+/* English for pandemics: framed photo; study units as two card decks that fan out on hover */
+.doc-photo.framed img { border: 10px solid #fff; outline: 2px solid #cfd8ee; outline-offset: 8px; }
+.efp-stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; padding: 40px 24px; border-radius: 28px; overflow: hidden;
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .08) 1px, transparent 0) 0 0 / 22px 22px, linear-gradient(150deg, #0b2a78 0%, var(--navy-deep) 70%); }
+.efp-deck { --w: 140px; --h: 210px; --dx: 124px; --rot: 7deg; position: relative; height: 400px; outline: none; cursor: pointer; }
+.efp-cards { list-style: none; margin: 0; padding: 0; }
+.efp-cover, .efp-card { position: absolute; left: 50%; top: 50%; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .06) 100%); border: 1px solid rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .35s ease; }
+.efp-cover { width: 240px; height: 320px; margin: -160px 0 0 -120px; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .28) 0%, rgba(79, 130, 247, .18) 100%); }
+.efp-cover p { margin: 0; color: #fff; font-weight: 800; font-size: 1.7rem; line-height: 1.2; }
+.efp-cover::after { content: ""; position: absolute; left: 50%; bottom: 26px; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--peach); }
+.efp-card { z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 18px; color: #fff;
+  transform: rotate(calc(var(--i) * 4deg)) scale(1.12); opacity: .45; }
+.efp-card .n { font-weight: 800; color: var(--peach); font-size: .95rem; letter-spacing: .08em; opacity: 0; transition: opacity .3s ease; }
+.efp-card .t { font-weight: 700; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto; opacity: 0; transition: opacity .3s ease; }
+.efp-deck.open .efp-cover { transform: translateY(24px) scale(.6); opacity: 0; pointer-events: none; }
+.efp-deck.open .efp-card { opacity: 1; transform: translateX(calc(var(--i) * var(--dx))) translateY(calc(max(var(--i), calc(var(--i) * -1)) * 16px)) rotate(calc(var(--i) * var(--rot))); }
+.efp-deck.open .efp-card .t, .efp-deck.open .efp-card .n { opacity: 1; transition-delay: .15s; }
+.efp-deck.open .efp-card:hover { z-index: 7; background: linear-gradient(160deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .12) 100%); }
+.efp-deck:focus-visible .efp-cover { outline: 3px solid var(--peach); outline-offset: 4px; }
+@media (max-width: 1180px) { .efp-deck { --w: 118px; --h: 190px; --dx: 100px; --rot: 6deg; } .efp-card { padding: 18px 14px; } .efp-card .t { font-size: .84rem; } }
+@media (max-width: 860px) {
+  .efp-stage { grid-template-columns: minmax(0, 1fr); padding: 28px 16px; }
+  .efp-deck { height: 380px; }
+  .efp-deck .efp-card { width: min(300px, 100%); height: 58px; margin: -29px 0 0 calc(min(300px, 100%) / -2); flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 0 18px; border-radius: 16px; }
+  .efp-deck.open .efp-card { opacity: 1; transform: translateY(calc(var(--i) * 66px)); }
+  .efp-cover { width: 220px; height: 290px; margin: -145px 0 0 -110px; }
+  .efp-cover p { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .efp-cover, .efp-card, .efp-card .t { transition: none; } }
+
+/* Medical terminology: course content and who it's for as two cards */
+.mt-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; margin-top: 36px; }
+.mt-card { background: #fff; border-radius: 22px; padding: 32px 36px; box-shadow: 0 2px 4px rgba(0, 19, 63, .04), 0 14px 32px -16px rgba(0, 19, 63, .22); }
+.mt-title { margin: 0 0 14px; font-weight: 800; font-size: 1.15rem; color: var(--navy-deep); }
+.mt-card ol, .mt-card ul { list-style: none; margin: 0; padding: 0; }
+.mt-card li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e6ebf6; font-size: 1.06rem; color: var(--navy-deep); }
+.mt-card li:last-child { border-bottom: 0; }
+.mt-card .n { flex: 0 0 26px; font-weight: 800; color: var(--blue); font-size: .95rem; letter-spacing: .05em; }
+.mt-dark { background: linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%); }
+.mt-dark .mt-title { color: var(--peach); }
+.mt-dark li { color: #fff; border-color: rgba(255, 255, 255, .14); align-items: flex-start; }
+.mt-dark li::before { content: ""; flex: 0 0 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--peach); }
+@media (max-width: 980px) { .mt-grid { grid-template-columns: minmax(0, 1fr); } }
+.mt-wide { margin-top: 36px; }
+.mt-wide ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.mt-wide li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+@media (max-width: 760px) { .mt-wide ol { grid-template-columns: minmax(0, 1fr); } .mt-wide li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid #e6ebf6; } }
+
+/* Medical academic writing: six yellow "quote" cards with a faint icon behind the words */
+.maw-grid { list-style: none; margin: 36px 0 0; padding: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; border-radius: 30px;
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 0) 0 0 / 22px 22px, linear-gradient(150deg, #0b2a78 0%, var(--navy-deep) 75%); }
+.maw-card { --bg: #ffd76a; --ink: #6b4b00; position: relative; overflow: hidden; min-height: 220px; padding: 30px 30px 34px; background: var(--bg); color: var(--navy-deep);
+  border-radius: 46px 12px 46px 12px; box-shadow: 0 22px 40px -24px rgba(0, 0, 0, .6); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.maw-card:nth-child(2n) { --bg: #ffe9a6; border-radius: 12px 46px 12px 46px; }
+.maw-card:nth-child(3n) { --bg: #f6c27a; --ink: #7a4a12; }
+.maw-card:nth-child(4) { --bg: #fff3c9; }
+.maw-icon { position: absolute; right: -14px; bottom: -18px; width: 150px; height: 150px; color: #fff; opacity: .45; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s; }
+.maw-icon svg { width: 100%; height: 100%; display: block; }
+.maw-label { position: relative; margin: 0 0 14px; font-size: .82rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.maw-label::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 10px; border-radius: 3px; background: var(--ink); opacity: .45; }
+.maw-text { position: relative; margin: 0; max-width: 15ch; font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.maw-card:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .7); }
+.maw-card:nth-child(2n):hover { transform: translateY(-6px) rotate(1deg); }
+.maw-card:hover .maw-icon { transform: rotate(-10deg) scale(1.08); opacity: .6; }
+@media (max-width: 1100px) { .maw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 32px; } }
+@media (max-width: 620px) { .maw-grid { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 18px; } .maw-card { min-height: 0; } .maw-text { font-size: 1.3rem; max-width: 18ch; } .maw-icon { width: 120px; height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .maw-card, .maw-icon { transition: none; } }
+
+/* IELTS preparation: white card with dots, and the writer in the "Our team" style */
+.mt-desc { margin: 0 0 10px; color: #dfe6fa; font-size: 1.02rem; line-height: 1.7; }
+.mt-dots li { align-items: flex-start; }
+.mt-dots li::before { content: ""; flex: 0 0 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--peach); }
+.ielts-writer { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 80px; align-items: center; margin-top: 120px; }
+.ielts-writer .people { display: block; }
+.ielts-writer .people li { width: 100%; }
+.ielts-writer-photo { background: #e9eef8; }
+.ielts-writer-photo img { transform: scale(1.5); object-position: center; filter: grayscale(1); }
+.ielts-writer p:not(.eyebrow):not(.oet-sub):not(.doc-lead) { font-size: 1.05rem; line-height: 1.8; color: var(--text); }
+@media (max-width: 860px) { .ielts-writer { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 80px; } .ielts-writer .people { max-width: 320px; } }
+
+/* IELTS preparation: the header photo carries a faint IELTS logo on its right */
+.course-hero.ielts-hero { background-position: right center; }
+@media (max-width: 1000px) { .course-hero.ielts-hero { background-position: 85% center; } .course-hero.ielts-hero::before { background: rgba(0, 19, 63, .72); } }
+
+/* IELTS preparation: course options as two playful plan cards joined by a "+" */
+.io-wrap { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; margin-top: 40px; }
+.io-card { position: relative; overflow: hidden; height: 100%; padding: 40px 38px 36px; border-radius: 30px; transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+.io-self { background: linear-gradient(160deg, #fff 0%, #eef3ff 100%); box-shadow: 0 24px 48px -28px rgba(0, 19, 63, .35); }
+.io-tutor { color: #fff; background: linear-gradient(150deg, #1a4fd6 0%, var(--navy) 45%, var(--navy-deep) 100%); box-shadow: 0 30px 60px -28px rgba(0, 19, 63, .6); }
+.io-card:hover { transform: translateY(-6px); }
+.io-blob { position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 184, 120, .55) 0%, rgba(240, 184, 120, 0) 70%); }
+.io-kicker { position: relative; display: inline-block; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--blue-tint); color: var(--navy); }
+.io-tutor .io-kicker { background: rgba(255, 255, 255, .14); color: var(--peach); }
+.io-card h3 { position: relative; margin: 0 0 10px; font-size: 1.55rem; line-height: 1.2; color: var(--navy-deep); }
+.io-tutor h3 { color: #fff; max-width: 16ch; }
+.io-sub { position: relative; margin: 0 0 22px; font-size: 1.02rem; line-height: 1.7; color: var(--text); }
+.io-tutor .io-sub { color: #dfe6fa; }
+.io-list-title { position: relative; margin: 0 0 10px; font-weight: 800; color: var(--navy); }
+.io-feats { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.io-feats li { display: block; padding: 13px 18px; border-radius: 16px; background: #fff; box-shadow: 0 6px 16px -10px rgba(0, 19, 63, .3); font-size: 1rem; line-height: 1.45; color: var(--navy-deep); transition: transform .25s ease; }
+.io-tutor .io-feats li { background: rgba(255, 255, 255, .1); box-shadow: none; color: #fff; border: 1px solid rgba(255, 255, 255, .16); }
+.io-feats li:hover { transform: translateX(6px); }
+.io-sticker { position: absolute; z-index: 2; top: 26px; right: -38px; padding: 8px 48px; transform: rotate(35deg); background: #ffd76a; color: var(--navy-deep); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .4); }
+@media (max-width: 980px) {
+  .io-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .io-self, .io-tutor { transform: none; }
+  .io-card { padding: 34px 24px 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .io-card, .io-feats li { transition: none; } }
+
+/* English level check: "test at a glance" card and the CEFR staircase */
+.elc-num { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1; color: #fff; }
+.elc-lab { display: block; margin-top: 8px; font-size: .95rem; color: #dfe6fa; }
+.elc-scale { margin-top: 44px; }
+.elc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.elc-step { display: flex; flex-direction: column; align-items: stretch; }
+.elc-badge { position: relative; z-index: 1; margin: 0 6px -18px; padding: 18px 14px; border-radius: 22px; text-align: center; color: #fff; box-shadow: 0 14px 26px -14px rgba(0, 19, 63, .55); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.elc-badge b { display: block; font-size: 2rem; line-height: 1; }
+.elc-badge span { display: block; margin-top: 8px; font-size: .95rem; font-weight: 700; line-height: 1.3; }
+.elc-badge small { display: block; margin-top: 4px; font-size: .85rem; opacity: .85; }
+.elc-step:hover .elc-badge { transform: translateY(-6px); }
+.elc-riser { height: calc(40px + var(--i) * 46px); background: linear-gradient(180deg, #e3e9f6 0%, #d3dcef 100%); border-radius: 12px 12px 0 0; }
+.elc-a1 .elc-badge { background: #e2418b; }
+.elc-a2 .elc-badge { background: #f2b632; color: var(--navy-deep); }
+.elc-b1 .elc-badge { background: #e8553e; }
+.elc-b2 .elc-badge { background: #3f7f88; }
+.elc-c1 .elc-badge { background: var(--blue); }
+.elc-bands { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 14px; padding: 14px 0 18px; border-radius: 0 0 18px 18px; background: var(--navy-deep); color: #fff; font-weight: 700; font-size: .95rem; text-align: center; }
+@media (max-width: 860px) {
+  .elc-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .elc-badge { margin: 0; display: grid; grid-template-columns: 64px 1fr; align-items: center; text-align: left; gap: 2px 14px; }
+  .elc-badge b { grid-row: span 2; }
+  .elc-badge span { margin: 0; }
+  .elc-riser { display: none; }
+  .elc-bands { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .elc-badge { transition: none; } }
+.course-hero.elc-hero { background-position: 10% center; }
+.doc-overview.solo { grid-template-columns: minmax(0, 1fr); }
+.doc-overview.solo > div { max-width: 860px; }
