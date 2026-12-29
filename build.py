@@ -939,7 +939,19 @@ def build_home():
 
 
 def build_consultancy():
-    rows = []
+    rows = [f"""<article class="svc-card" id="private-patients">
+  <div class="svc-media"><img src="assets/img/private-patients.jpg" alt="" loading="lazy"></div>
+  <div class="svc-body">
+    <div class="svc-top">
+    <h2><span>Private Patients</span></h2>
+    <p class="svc-desc">Through EASON Private Healthcare, we connect international patients with trusted private hospitals in China, with support from first enquiry to treatment.</p>
+    <p class="small-note"><span class="pill-tag">Ideal for</span> &nbsp;International patients</p>
+    </div>
+    <details class="svc-more"><summary>What we do<span class="plus" aria-hidden="true"></span></summary>
+      <ul class="ticks"><li>Matching patients with approved private hospitals in China</li><li>Online consultations and second opinions</li><li>Written treatment proposals to compare</li><li>Concierge support from booking to treatment</li></ul></details>
+    <p class="svc-cta"><a class="btn svc-btn" href="https://easonhealthcare.com/" target="_blank" rel="noopener">Visit website {ARROW}</a></p>
+  </div>
+</article>"""]
     for s in CONSULTANCY:
         pts = "".join(f"<li>{e(x)}</li>" for x in s["points"])
         img = SERVICE_IMAGES.get(s["slug"])
@@ -948,7 +960,7 @@ def build_consultancy():
   <div class="svc-media">{media}</div>
   <div class="svc-body">
     <div class="svc-top">
-    <h2><span>{e(s['title'])}</span></h2>
+    <h2><span>{e(' '.join(w[:1].upper() + w[1:] for w in s['title'].split()))}</span></h2>
     <p class="svc-desc">{e(s['short'])}</p>
     <p class="small-note"><span class="pill-tag">Ideal for</span> &nbsp;{e(IDEAL_FOR[s['slug']])}</p>
     </div>
