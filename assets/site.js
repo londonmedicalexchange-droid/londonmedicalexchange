@@ -32,6 +32,18 @@ document.querySelectorAll('.nav-toggle').forEach(function (btn) {
 // If the form has a data-endpoint (e.g. a form service or your own server),
 // the enquiry is POSTed there. Until one is set, the form opens the visitor's
 // email app with the enquiry filled in, so no enquiry is lost.
+// Form messages in the page's language (the Chinese, Japanese and Arabic pages are made by i18n.py).
+var MSG = {
+  en: { sending: 'Sending…', thanks: 'Thank you. We have received your enquiry and will reply within two working days.',
+        error: 'Sorry, something went wrong. Please email us at ', mail: 'Your email app should now open with your enquiry ready to send.' },
+  zh: { sending: '正在发送…', thanks: '谢谢！我们已收到您的咨询，将在两个工作日内回复。',
+        error: '抱歉，发送失败。请发送电子邮件至 ', mail: '您的邮件应用即将打开，咨询内容已填好，可直接发送。' },
+  ja: { sending: '送信中…', thanks: 'ありがとうございます。お問い合わせを受け付けました。2営業日以内にご返信いたします。',
+        error: '申し訳ありません。送信できませんでした。次のアドレスまでメールでご連絡ください：', mail: 'メールアプリが開き、お問い合わせ内容が入力された状態になります。そのまま送信してください。' },
+  ar: { sending: 'جارٍ الإرسال…', thanks: 'شكرًا لك. لقد استلمنا استفسارك وسنرد عليك خلال يومي عمل.',
+        error: 'عذرًا، حدث خطأ ما. يرجى مراسلتنا عبر البريد الإلكتروني على ', mail: 'سيفتح تطبيق البريد الإلكتروني الآن وفيه استفسارك جاهز للإرسال.' }
+}[(document.documentElement.lang || 'en').slice(0, 2)] || null;
+if (!MSG) MSG = { sending: 'Sending…', thanks: 'Thank you. We have received your enquiry and will reply within two working days.', error: 'Sorry, something went wrong. Please email us at ', mail: 'Your email app should now open with your enquiry ready to send.' };
 document.querySelectorAll('form.enquiry').forEach(function (form) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -41,15 +53,15 @@ document.querySelectorAll('form.enquiry').forEach(function (form) {
     var endpoint = form.getAttribute('data-endpoint');
 
     if (endpoint) {
-      status.textContent = 'Sending…';
+      status.textContent = MSG.sending;
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error();
           form.reset();
-          status.textContent = 'Thank you. We have received your enquiry and will reply within two working days.';
+          status.textContent = MSG.thanks;
         })
         .catch(function () {
-          status.textContent = 'Sorry, something went wrong. Please email us at ' + form.getAttribute('data-email') + '.';
+          status.textContent = MSG.error + form.getAttribute('data-email');
         });
       return;
     }
@@ -64,11 +76,12 @@ document.querySelectorAll('form.enquiry').forEach(function (form) {
       lines.push(label + ': ' + value);
     });
     var interestSel = form.querySelector('select[name="interest"]');
-    var subject = 'Website enquiry' + (interestSel && interestSel.value ? ': ' + interestSel.options[interestSel.selectedIndex].text : '');
+    var lang = document.documentElement.lang || 'en';
+    var subject = 'Website enquiry' + (lang.indexOf('en') === 0 ? '' : ' [' + lang + ']') + (interestSel && interestSel.value ? ': ' + interestSel.options[interestSel.selectedIndex].text : '');
     location.href = 'mailto:' + form.getAttribute('data-email') +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n'));
-    status.textContent = 'Your email app should now open with your enquiry ready to send.';
+    status.textContent = MSG.mail;
   });
 });
 
@@ -372,5 +385,30 @@ document.querySelectorAll('form.finder').forEach(function (f) {
     d.addEventListener('focus', function () { if (d.matches(':focus-visible')) open(d); });
     d.addEventListener('blur', function () { set(d, false); });
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') set(d, false); });
+  });
+})();
+
+/* <details name="..."> groups: opening one closes the others (fallback for browsers without native support) */
+(function () {
+  document.querySelectorAll('details[name]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      document.querySelectorAll('details[name="' + d.getAttribute('name') + '"]').forEach(function (o) {
+        if (o !== d && o.open) o.open = false;
+      });
+    });
+  });
+})();
+
+/* Leadership cards (modules and About UCL): a click anywhere on the card opens or closes its text */
+(function () {
+  document.querySelectorAll('.ld-ucl-card, .ld-mod').forEach(function (card) {
+    var d = card.querySelector('details');
+    if (!d) return;
+    card.addEventListener('click', function (ev) {
+      if (ev.target.closest('summary') || ev.target.closest('a')) return;   // the summary toggles by itself
+      if (d.open && ev.target.closest('details')) return;                   // let readers select the open text
+      d.open = !d.open;
+    });
   });
 })();

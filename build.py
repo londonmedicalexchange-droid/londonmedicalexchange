@@ -108,8 +108,8 @@ COURSES = [
         title="Medical Observership Programme",
         short="A clinical placement in London where you observe and learn alongside UK doctors and nurses in your specialty.",
         who="Qualified doctors and nurses from outside the UK who want first-hand experience of UK clinical practice.",
-        fmt="In person, London", length="[[4 to 12 weeks — please confirm]]",
-        price=TBC_PRICE, start=TBC_DATES,
+        fmt="In person, United Kingdom", length="4 to 12 weeks",
+        price="Contact us to discuss", start="Contact us to discuss",
         overview=[
             "The NHS is known worldwide for providing care free at the point of need, for its medical research and for its leading medical schools. Our observership programme gives qualified doctors and nurses from other countries the chance to see that work up close.",
             "You are placed with UK clinicians at the same professional level, within your own specialty. You observe medical practice, hospital governance, patient management and leadership, and take part in multidisciplinary team (MDT) meetings.",
@@ -135,7 +135,6 @@ COURSES = [
         ],
         faqs=[
             ("Is this a hands-on placement?", "No. Observers watch and learn; they do not treat patients. This is because a licence from the relevant UK regulator is required for clinical practice."),
-            ("Which specialties are available?", "[[List specialties, or explain how placements are matched.]]"),
             ("What documents will I need?", "[[e.g. proof of qualification, CV, references, vaccination record, English level.]]"),
             ("Do you help with visas?", "Yes. We provide a visa support letter. The visa decision itself is made by UK Visas and Immigration."),
         ],
@@ -298,20 +297,49 @@ COURSES = [
         title="Leadership in healthcare",
         short="An online course with lectures from UCL academics, built around real situations healthcare leaders face.",
         who="Healthcare professionals who lead, or are preparing to lead, teams and services.",
-        fmt="Online lectures", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["This course is designed for healthcare professionals and takes a practical, real-world approach to leadership. Lectures are delivered online by academics from University College London (UCL)."],
-        outcomes=["Leadership approaches suited to healthcare", "Managing teams and change", "[[Further outcomes]]"],
-        faqs=[("Will I receive a certificate?", "[[Answer]]")],
+        fmt="Online, blended", length="8 weeks", price="Contact us to discuss", start="Contact us to discuss",
+        overview=[
+            "London Medical Exchange has developed this leadership course for healthcare professionals with UCL Global Business School for Health, which delivers the programme.",
+            "The course takes a real-world approach to learning, with online lectures delivered by UCL academics. It is supplemented by readings, live online interactive sessions and marked assignments. Much of the learning is directed through real-world case studies and project-based learning from our course lead, a healthcare leadership expert.",
+            "The aim is to prepare you for future leadership roles, where you will need to respond and thrive in a changing healthcare context. Using a balance of theory, self-reflection and interaction, the course guides you through the complexities of leadership and gives you an in-depth understanding of strategic leadership in healthcare settings.",
+        ],
+        outcomes=[
+            "A certificate of participation from UCL Global Business School for Health",
+            "Frameworks and styles for leading and managing in healthcare",
+            "Strategic priorities, a clear vision and action planning",
+            "Stakeholder mapping and engagement",
+            "Your strengths as a leader, and how to build high-performing teams",
+            "A change management strategy, with ways to measure its impact",
+        ],
+        faqs=[
+            ("Will I receive a certificate?", "Yes. On completion you receive a certificate of participation from UCL Global Business School for Health."),
+            ("How much time will I need?", "Each module involves about 10 to 12 hours of content over two weeks, including videos, reading and project assignments, plus a weekly live online session with the course lead."),
+            ("How am I assessed?", "Through multiple choice quizzes and self-reflection exercises, marked assignments for each module, short written assignments and a final project."),
+        ],
     ),
     dict(
         slug="elderly-care-training", cat="professional",
         title="Elderly care training",
         short="Skills and knowledge for the safe, effective care of older people.",
-        who="Doctors, nurses and care workers who work with older people.",
-        fmt="Online", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["This course gives healthcare professionals and care workers the skills and knowledge to care for older people effectively."],
-        outcomes=["Assessing the needs of older people", "Managing common conditions in later life", "[[Further outcomes]]"],
-        faqs=[("Is this suitable for care workers as well as clinicians?", "[[Answer]]")],
+        who="Doctors, nurses, GPs, care workers and care assistants.",
+        fmt="Online, via Zoom", length="8 weeks", price="Contact us to discuss", start="Contact us to discuss",
+        overview=[
+            "This course has been designed by London Medical Exchange and is delivered by registered nurses.",
+            "It equips medical professionals and healthcare workers with the skills and knowledge to care for older people effectively. On completing the 8-week course, participants will be able to deliver the best quality of care to their patients.",
+            "The course is certified by City & Guilds UK.",
+        ],
+        outcomes=[
+            "An Assured Professional Certificate in Caregiving from City & Guilds",
+            "Safe personal care, nutrition, wound and pressure ulcer care",
+            "Safe administration of medication and oxygen therapy",
+            "Skills to care for patients with dementia, stroke and heart attack",
+            "Emergency first aid, CPR and AED skills",
+        ],
+        faqs=[
+            ("Is this suitable for care workers as well as clinicians?", "Yes. The course is designed for doctors, nurses, GPs, care workers and care assistants."),
+            ("How are the lessons delivered?", "Live on Zoom, in English. There are 8 lessons of 2.5 hours each, one a week, with 20 teaching hours in total."),
+            ("What certificate will I receive?", "The Assured Professional Certificate in Caregiving, awarded by City &amp; Guilds (UK)."),
+        ],
     ),
     dict(
         slug="ai-in-healthcare", cat="professional",
@@ -324,6 +352,11 @@ COURSES = [
         faqs=[("Do I need a technical background?", "[[Answer]]")],
     ),
 ]
+
+# Courses kept here but not published yet (no content): no page is built and nothing links to them.
+HIDDEN_COURSES = {"medical-student-camp", "ai-in-healthcare"}
+ALL_COURSES = COURSES
+COURSES = [c for c in COURSES if c["slug"] not in HIDDEN_COURSES]
 
 # ---------------------------------------------------------------------------
 # Consultancy services. Each has its own section on consultancy.html.
@@ -552,8 +585,8 @@ def section_head(eyebrow, line1, line2, text="", button=""):
 CHEVRON = ('<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
            '<path d="M1 1.5l5 5 5-5"/></svg>')
 
-TRAINING_SLUGS = ["medical-observership", "leadership-in-healthcare",
-                  "elderly-care-training", "medical-student-camp", "ai-in-healthcare"]
+TRAINING_SLUGS = ["medical-observership", "leadership-in-healthcare", "elderly-care-training",
+                  "medical-student-camp", "ai-in-healthcare"]   # the last two are listed but not linked yet
 ENGLISH_SLUGS = ["english-for-doctors", "english-for-nurses", "english-for-gps", "english-for-radiography",
                  "english-for-pandemics", "medical-terminology", "medical-academic-writing",
                  "writing-for-publication", "ielts-preparation", "english-level-check"]
@@ -564,7 +597,8 @@ def _course(slug):
 
 
 def mega(p, key, label, intro, links, current=False):
-    items = "".join(f'<a href="{p}{href}"><strong>{e(t)}</strong><span>{e(d)}</span></a>' for t, href, d in links)
+    items = "".join((f'<a href="{p}{href}">' if href else '<a aria-disabled="true">')   # no href: shown, not clickable
+                    + f'<strong>{e(t)}</strong><span>{e(d)}</span></a>' for t, href, d in links)
     cur = ' class="current"' if current else ""
     return f"""<div class="menu" data-menu="{key}">
   <button type="button" aria-expanded="false" aria-controls="mega-{key}"{cur}>{label} {CHEVRON}</button>
@@ -582,7 +616,8 @@ def mega(p, key, label, intro, links, current=False):
 
 def header(p, active):
     cur = lambda href: ' aria-current="page"' if href == active else ""
-    training = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in TRAINING_SLUGS]
+    training = [(plain(c["title"]), None if c["slug"] in HIDDEN_COURSES else course_url(c), c["short"])
+                for c in (next(x for x in ALL_COURSES if x["slug"] == sl) for sl in TRAINING_SLUGS)]
     english = [(plain(_course(s)["title"]), course_url(_course(s)), _course(s)["short"]) for s in ENGLISH_SLUGS]
     # Which menu item to highlight: course pages pass active="courses/<slug>.html"
     slug = active[len("courses/"):-len(".html")] if active.startswith("courses/") else ""
@@ -605,14 +640,10 @@ def header(p, active):
       <img class="short on-light" src="{p}assets/lme-colour.png" width="332" height="196" alt="">
     </a>
     <div class="head-right">
-      <div class="langbar" aria-label="Language">
-        <span class="on" lang="en">English</span>
-        <span lang="zh" aria-disabled="true" title="Coming soon">中文</span>
-        <span lang="ja" aria-disabled="true" title="Coming soon">日本語</span>
-        <span lang="ar" aria-disabled="true" title="Coming soon">العربية</span>
-      </div>
+      <div class="langbar" aria-label="Language"><!--LANGBAR--></div>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Main">{nav}
+        <div class="langbar langbar-m" aria-label="Language"><!--LANGBAR--></div>
       </nav>
     </div>
   </div>
@@ -627,7 +658,6 @@ def footer(p):
     c = CONFIG
     edu = [("Medical Observership", course_url(_course("medical-observership"))),
            ("Medical English", "education.html#english"),
-           ("Medical Student Camp", course_url(_course("medical-student-camp"))),
            ("Leadership in Healthcare", course_url(_course("leadership-in-healthcare"))),
            ("Elderly Care Training", course_url(_course("elderly-care-training"))),
            ("OET Preparation", course_url(_course("oet-preparation")))]
@@ -731,7 +761,7 @@ EDU_CTA = dict(title='Not sure which programme <span class="accent">is right for
 
 
 def page_head(eyebrow, line1, line2, lead, crumbs=""):
-    return f"""<section class="page-head"><div class="wrap">
+    return f"""<section class="course-hero no-photo page-hero"><div class="wrap doc-wrap">
   {crumbs}<p class="eyebrow">{eyebrow}</p>
   <h1>{line1}<span class="accent">{line2}</span></h1>
   {f'<p class="lead">{lead}</p>' if lead else ""}
@@ -1000,22 +1030,62 @@ def build_consultancy():
          body, active="consultancy.html")
 
 
+def edu_card(c, p=""):
+    """Education page card: two soft circles that swap corners on hover; hidden courses show 'Coming soon' and do not link."""
+    soon = c["slug"] in HIDDEN_COURSES
+    inner = f"""<span class="ec-dot ec-dot-a" aria-hidden="true"></span><span class="ec-dot ec-dot-b" aria-hidden="true"></span>
+  {'<span class="ec-ribbon">Coming soon</span>' if soon else ''}
+  <h3>{e(plain(c['title']))}</h3>
+  <p class="ec-text">{e(c['short'])}</p>
+  <div class="ec-foot">
+    {'' if soon else f'<p class="ec-meta"><span>{tbc(e(c["fmt"].split(",")[0]))}</span><span>{tbc(e(c["length"].split(",")[0]))}</span></p>'}
+    {'<span class="ec-go">Details to follow</span>' if soon else f'<span class="ec-go">View programme {CIRCLE_ARROW}</span>'}
+  </div>"""
+    if soon:
+        return f'<div class="ec-card is-soon">{inner}</div>'
+    return f'<a class="ec-card" href="{p}{course_url(c)}">{inner}</a>'
+
+
+EDU_ORDER = ["clinical", "professional", "english", "postgraduate"]
+# Medical English has many courses, so the Education page splits it into smaller rows.
+EDU_SUBGROUPS = {"english": [
+    ("Exams and assessment", ["oet-preparation", "ielts-preparation", "english-level-check"]),
+    ("English for your profession", ["english-for-doctors", "english-for-nurses", "english-for-gps",
+                                     "english-for-radiography", "english-for-pandemics"]),
+    ("Medical language and writing", ["medical-terminology", "medical-academic-writing", "writing-for-publication"]),
+]}
+
+
 def build_education():
     groups = []
-    for key, label, intro in CATEGORIES:
-        cards = "".join(course_card(c) for c in COURSES if c["cat"] == key)
+    cats = {k: (l, i) for k, l, i in CATEGORIES}
+    for key in EDU_ORDER:
+        label, intro = cats[key]
         first, _, rest = label.partition(" ")
-        groups.append(f"""<div class="course-group" id="{key}">
-  {section_head(e(label), e(first) + ' ', e(rest or ''), e(intro))}
-  <div class="grid grid-3">{cards}</div></div>""")
+        if key in EDU_SUBGROUPS:
+            inner = "".join(
+                f'<div class="ec-sub"><h3 class="ec-sub-t">{e(t)}</h3><div class="ec-grid{" ec-grid-5" if len(slugs) == 5 else ""}">'
+                + "".join(edu_card(next(c for c in ALL_COURSES if c["slug"] == sl)) for sl in slugs)
+                + '</div></div>' for t, slugs in EDU_SUBGROUPS[key])
+        else:
+            inner = '<div class="ec-grid">' + "".join(edu_card(c) for c in ALL_COURSES if c["cat"] == key) + '</div>'
+        groups.append(f"""<div class="course-group ec-group" id="{key}">
+  <div class="ec-head"><h2>{e(first)} <span class="accent">{e(rest)}</span></h2><p>{e(intro)}</p></div>
+  {inner}</div>""")
     body = f"""
 {page_head('Education and training', 'Education for ', 'healthcare professionals.',
            'Postgraduate study, clinical experience, medical English and professional development, for individual clinicians and for groups from partner organisations.')}
-<section class="block tint"><div class="wrap">
-  <div class="feature" style="margin:0 0 88px">{icon('workforce')}<div><h3>Training a team?</h3>
-    <p>We design tailored programmes for hospitals and organisations, combining courses, observerships and leadership development.</p>
-    {btn('consultancy.html#workforce', 'Workforce development')}</div></div>
+<section class="block tint"><div class="wrap ec-wrap">
   {''.join(groups)}
+  <div class="ec-team">
+    <div class="ec-team-h"><p class="ec-team-k">For hospitals and organisations</p>
+      <h2>Training <span class="accent">a team?</span></h2></div>
+    <div class="ec-team-b">
+      <p>We design tailored programmes for hospitals and organisations, combining courses, observerships and leadership development.</p>
+      <ul class="ec-team-l"><li>Courses</li><li>Observerships</li><li>Leadership development</li></ul>
+      {btn('consultancy.html#workforce', 'Workforce development')}
+    </div>
+  </div>
 </div></section>
 {cta_band('', **EDU_CTA)}
 """
@@ -1068,7 +1138,7 @@ def build_english_for_doctors(c):
         ("Format", e(c['fmt'])), ("Length", e(c['length'])), ("Level", "B2–C1"),
         ("Price", e(c['price'])), ("Starts", e(c['start']))])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
-    rel = "".join(course_card(x, p) for x in related)
+    rel = "".join(edu_card(x, p) for x in related)
     body = f"""
 <section class="course-hero" style="background-image:url('{p}assets/img/efd-hero.jpg')"><div class="wrap doc-wrap">
   <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#english">Medical English</a></p>
@@ -1106,7 +1176,7 @@ def build_english_for_doctors(c):
 </div></section>
 <section class="block white"><div class="wrap">
   {section_head("Related programmes", "You may also ", "be interested in.")}
-  <div class="grid grid-3">{rel}</div>
+  <div class="ec-grid ec-grid-rel">{rel}</div>
 </div></section>
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
@@ -1133,7 +1203,7 @@ EFN_UNITS = [
 ]
 
 
-def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None):
+def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None, eyebrow="Medical English", crumb=("english", "Medical English"), overview_pre="", after_html="", units_word="units"):
     """English for nurses / GPs: the English for doctors layout (photo header, Key details, overview,
     course units split across two sides). The overview sits beside a photo, or beside What you'll gain
     when gain_first; otherwise FAQs and What you'll gain come after the units."""
@@ -1179,7 +1249,7 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
         bottom = f'<section class="doc-block efn-bottom">\n    {faq_box}\n    {gain}\n  </section>' if show_faqs else ""
     units_html = f"""<section id="content" class="doc-block doc-content">
     <p class="eyebrow doc-label">Online course content</p>
-    <h2>{len(units)} units, <span class="accent">{h2_units}</span></h2>
+    <h2>{len(units)} {units_word}, <span class="accent">{h2_units}</span></h2>
     <div class="units-x">
       <div class="unit-tabs left" role="tablist" aria-label="Course units">{left}</div>
       <div class="unit-stage"><span class="unit-blob" aria-hidden="true"></span>{panels}</div>
@@ -1187,11 +1257,11 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
     </div>
   </section>"""
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
-    rel = "".join(course_card(x, p) for x in related)
+    rel = "".join(edu_card(x, p) for x in related)
     body = f"""
 <section class="course-hero efn-hero{'' if hero else ' no-photo'}{hero_cls}"{f" style=\"background-image:url('{p}assets/img/{hero}')\"" if hero else ''}><div class="wrap doc-wrap">
-  <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#english">Medical English</a></p>
-  <p class="eyebrow">Medical English</p>
+  <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#{crumb[0]}">{crumb[1]}</a></p>
+  <p class="eyebrow">{eyebrow}</p>
   <h1>{h1 or f'Online English <span class="accent">for {who_for}.</span>'}</h1>
   <p class="lead">{e(lead)}</p>{hero_aside}
 </div></section>
@@ -1207,16 +1277,16 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
     <div>
       <p class="eyebrow doc-label">Course overview</p>
       <h2>{h2_overview}</h2>
-      {overview_html}
+      {overview_pre}{overview_html}
     </div>
     {side}
   </section>
-  {content_html or units_html}
+  {content_html or units_html}{after_html}
   {bottom}
 </div></section>
 <section class="block white"><div class="wrap">
   {section_head("Related programmes", "You may also ", "be interested in.")}
-  <div class="grid grid-3">{rel}</div>
+  <div class="ec-grid ec-grid-rel">{rel}</div>
 </div></section>
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
@@ -1317,20 +1387,169 @@ MT_WHO = ["Healthcare professionals and students", "Anyone thinking about a care
           "Anyone with an interest in discovering more about medical language, its etymology and meaning"]
 
 
-def build_medical_terminology(c):
-    items = "".join(f'<li><span class="n">{i:02d}</span>{e(t)}</li>' for i, t in enumerate(MT_CONTENTS, 1))
-    who = "".join(f"<li>{e(t)}</li>" for t in MT_WHO)
-    content = f"""<section id="content" class="doc-block doc-content">
-    <p class="eyebrow doc-label">What's in the course</p>
-    <h2>From root words <span class="accent">to real practice.</span></h2>
-    <div class="mt-grid">
-      <div class="mt-card"><p class="mt-title">Course content</p><ol>{items}</ol></div>
-      <div class="mt-card mt-dark"><p class="mt-title">Who the course is for</p><ul>{who}</ul></div>
+_O = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+MO_ICONS = [   # one per item in "included", same order
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16M2 21h20M12 8v6M9 11h6M10 21v-3h4v3"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M3 16l1.5-5A2 2 0 0 1 6.4 9.5h11.2a2 2 0 0 1 1.9 1.5L21 16v3h-2.5M5.5 19H3v-3h18"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M8 3h6l4 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><rect x="9.5" y="11" width="6" height="6" rx="1"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/></svg>',
+    f'<svg viewBox="0 0 24 24" {_O}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+]
+
+
+def build_medical_observership(c):
+    tick = '<span class="mo-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>'
+    items = "".join(f'<li>{tick}{e(t)}</li>' for t in c["included"])
+    content = f"""<section id="content" class="doc-block doc-content mo-stage">
+    <span class="mo-dots" aria-hidden="true"></span>
+    <div class="mo-panel">
+      <svg class="mo-shape mo-tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M2 2h36L20 34z"/></svg>
+      <span class="mo-shape mo-semi" aria-hidden="true"></span>
+      <span class="mo-shape mo-circ" aria-hidden="true"></span>
+      <span class="mo-shape mo-oval" aria-hidden="true"></span>
+      <span class="mo-shape mo-plus" aria-hidden="true"></span>
+      <div class="mo-panel-text">
+        <p class="eyebrow doc-label">What's included</p>
+        <h2>Everything arranged, <span class="accent">from arrival to certificate.</span></h2>
+        <ul class="mo-list">{items}</ul>
+      </div>
+      <div class="mo-emblem" aria-hidden="true">
+        <span class="mo-ring"></span>
+        <div class="mo-disc">{MO_ICONS[0]}</div>
+      </div>
     </div>
   </section>"""
+    who = (f'<p class="oet-sub">Who it\'s for</p><p class="cm-who">{e(c["who"])}</p>'
+           f'<p class="oet-sub">About the programme</p>')
+    build_english_units_page(c, [], c["overview"], None, "", None,
+                             'See UK healthcare <span class="accent">from the inside.</span>', "",
+                             gain_first=True, content_html=content,
+                             h1='Medical Observership <span class="accent">Programme.</span>', lead=c["short"],
+                             eyebrow="Healthcare Training", crumb=("clinical", "Clinical experience"), overview_pre=who)
+
+
+EC_UNITS = [
+    ("Health assessment", ["Health assessment", "Vital signs taking"]),
+    ("Hygiene and nutrition", ["Hygiene and personal care", "Perineal care", "Diet and nutrition care"]),
+    ("Falls and wound care", ["Prevention of falls", "Pressure ulcer care", "Wound care"]),
+    ("Oxygen and medication", ["Oxygen therapy administration", "Medication administration"]),
+    ("Infection control", ["Food safety", "Infection control"]),
+    ("Dementia, stroke and heart attack", ["Dementia care", "Stroke care", "Heart attack care"]),
+    ("Emergency care", ["First aid", "CPR", "AED skills"]),
+    ("Review and final examination", ["Course review", "Final examination"]),
+]
+_L = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+# (label, title, one-line summary, full description, icon)
+LD_MODULES = [
+    ("Module one", "Technicalities of a leader", "Frameworks, strategy, vision and stakeholders.",
+     "This module introduces different frameworks and styles for leading and managing. You learn critical skills for healthcare leadership, including developing strategic priorities, creating a vision for your initiatives, stakeholder mapping and action planning, and you come to understand the role of leaders and stakeholder engagement.",
+     f'<svg viewBox="0 0 24 24" {_L}><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>'),
+    ("Module two", "Building your leadership skills", "Your strengths, diversity and high-performing teams.",
+     "Against a backdrop of an ageing population and advances in technology and healthcare, this module challenges you to define yourself and your qualities as a leader. You explore your strengths, how others perceive you, embracing diversity, and how to cultivate high performance at team and organisational levels.",
+     f'<svg viewBox="0 0 24 24" {_L}><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>'),
+    ("Module three", "Decision making and management styles", "Leading change and measuring its impact.",
+     "This module focuses on applying organisational change in complex healthcare settings with many stakeholders. You examine the theory of leading and managing change, and learn how to design a change management strategy, including how to measure outcomes and impact meaningfully.",
+     f'<svg viewBox="0 0 24 24" {_L}><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>'),
+]
+LD_UCL = [
+    "UCL is an established world top 10 university and a global leader in research and enterprise across medicine, health and education, making it the ideal home for the world's first business school dedicated to health.",
+    "Health spans all of UCL's faculties, with half of the university's staff working in areas of global health and human wellbeing.",
+    "UCL research is at the forefront of improving health and healthcare through exceptional leadership and strategic innovation.",
+]
+
+
+def build_leadership(c):
+    mods = "".join(f"""<article class="ld-mod">
+      <p class="ld-mod-n">{e(n)}</p>
+      <h3>{e(t)}</h3>
+      <p class="ld-mod-sum">{e(sm)}</p>
+      <details class="ld-more-t" name="ld-modules"><summary><span>Read more</span></summary><p>{e(d)}</p></details>
+    </article>""" for n, t, sm, d, ic in LD_MODULES)
+    ucl = "".join(f"<p>{e(t)}</p>" for t in LD_UCL)
+    faqs = "".join(f'<details class="cm-faq" name="faq-{c["slug"]}"><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>'
+                   for q, a in c["faqs"])
+    content = f"""<section id="content" class="doc-block doc-content">
+    <p class="eyebrow doc-label">Course structure</p>
+    <h2>Three modules, <span class="accent">eight weeks.</span></h2>
+    <div class="ld-mods">{mods}</div>
+  </section>
+  <section class="doc-block ld-bottom">
+    <div class="ld-ucl-col">
+      <figure class="ld-ucl-photo"><img src="../assets/img/ucl-building.jpg" alt="The UCL Portico building in London" loading="lazy"></figure>
+      <div class="ld-ucl-card">
+        <h3>About UCL Global Business School for Health</h3>
+        <p class="ld-ucl-sub">World top 10 university</p>
+        <details class="ld-more-t"><summary><span>More info</span></summary>{ucl}</details>
+      </div>
+    </div>
+    <div class="cm-faqs faq-x">
+      <p class="eyebrow doc-label">Frequently asked questions</p>
+      {faqs}
+    </div>
+  </section>"""
+    who = (f'<p class="oet-sub">Who it\'s for</p><p class="cm-who">{e(c["who"])}</p>'
+           f'<p class="oet-sub">About the course</p>')
+    build_english_units_page(c, [], c["overview"], "leadership-hero.jpg", "", "Certificate of participation",
+                             'Prepare for <span class="accent">future leadership roles.</span>', "",
+                             gain_first=True, show_faqs=False, level_label="Certificate", content_html=content,
+                             h1='Leadership in <span class="accent">healthcare.</span>',
+                             lead="An 8-week online course with UCL Global Business School for Health, for healthcare professionals preparing to lead.",
+                             eyebrow="Healthcare Training", crumb=("professional", "Professional development"),
+                             overview_pre=who)
+
+
+def build_elderly_care(c):
+    who = (f'<p class="oet-sub">Who it\'s for</p><p class="cm-who">{e(c["who"])}</p>'
+           f'<p class="oet-sub">About the course</p>')
+    build_english_units_page(c, EC_UNITS, c["overview"], "elderly-care-hero.jpg", "", "City &amp; Guilds",
+                             'Skilled, compassionate <span class="accent">care for older people.</span>',
+                             "taught live by registered nurses.",
+                             gain_first=True, level_label="Certificate",
+                             h1='Online Elderly Care <span class="accent">training.</span>', lead="An 8-week online course, taught live by registered nurses, in the safe and effective care of older people.",
+                             eyebrow="Healthcare Training", crumb=("professional", "Professional development"),
+                             overview_pre=who, units_word="lessons")
+
+
+# A hand-drawn style tick box: a slightly uneven square, pencil hatching and a tick
+SKETCH_TICK = ('<span class="sk-check" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+               '<path class="sk-hatch" d="M6.5 13.5l7-7M6.5 18.5l12-12M8 22l14-14M13 22.5l9.5-9.5"/>'
+               '<path class="sk-box" d="M4.6 5.3c4.6-.7 13.4-1 19-.4.4 5.2.5 12.1-.2 18.3-6.4.6-13.4.4-18.6.1-.5-6.2-.6-13.1-.2-18z"/>'
+               '<path class="sk-tick" d="M7.8 14.6l4.4 4.6 9.6-12"/></svg></span>')
+MT_EMBLEM = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+             '<path d="M2 5.5c3-1.2 6.5-1.2 10 1v13c-3.5-2.2-7-2.2-10-1z"/><path d="M22 5.5c-3-1.2-6.5-1.2-10 1v13c3.5-2.2 7-2.2 10-1z"/>'
+             '<path d="M5 10h4M5 13h3M15 10h4M15 13h3"/></svg>')
+
+
+def build_medical_terminology(c):
+    items = "".join(f'<li>{SKETCH_TICK}{e(t)}</li>' for t in MT_CONTENTS)
+    content = f"""<section id="content" class="doc-block doc-content mo-stage mt-stage">
+    <span class="mo-dots" aria-hidden="true"></span>
+    <div class="mo-panel">
+      <svg class="mo-shape mo-tri" viewBox="0 0 40 36" aria-hidden="true"><path d="M2 2h36L20 34z"/></svg>
+      <span class="mo-shape mo-semi" aria-hidden="true"></span>
+      <span class="mo-shape mo-circ" aria-hidden="true"></span>
+      <span class="mo-shape mo-oval" aria-hidden="true"></span>
+      <span class="mo-shape mo-plus" aria-hidden="true"></span>
+      <div class="mo-panel-text">
+        <p class="eyebrow doc-label">What's in the course</p>
+        <h2>From root words <span class="accent">to real practice.</span></h2>
+        <ul class="mo-list mt-list">{items}</ul>
+      </div>
+      <div class="mo-emblem" aria-hidden="true">
+        <span class="mo-ring"></span>
+        <div class="mo-disc">{MT_EMBLEM}</div>
+      </div>
+    </div>
+  </section>"""
+    who = ('<p class="oet-sub">Who it\'s for</p><ul class="mt-who">'
+           + "".join(f"<li>{e(t)}</li>" for t in MT_WHO) + '</ul><p class="oet-sub">About the course</p>')
     build_english_units_page(c, [], MT_OVERVIEW, "terminology-hero.jpg", "medical terminology", "Electronic certificate",
                              'The language of <span class="accent">medicine.</span>', "",
-                             gain_first=True, show_faqs=False, content_html=content, level_label="Certificate")
+                             gain_first=True, show_faqs=False, content_html=content, level_label="Certificate",
+                             overview_pre=who)
 
 MAW_OVERVIEW = [
     "This course enables medical professionals and students to engage internationally.",
@@ -1794,7 +2013,7 @@ def build_course_modern(c, hero_img=None, extra="", show_faqs=True, show_related
     faqs = "".join(f'<details class="cm-faq"{group}><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{e(a)}</p></details>'
                    for q, a in c["faqs"])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
-    rel = "".join(course_card(x, p) for x in related)
+    rel = "".join(edu_card(x, p) for x in related)
     style = f' style="background-image:url(\'{p}assets/img/{hero_img}\')"' if hero_img else ""
     hero_cls = "course-hero" + ("" if hero_img else " no-photo") + (f" {hero_cls}" if hero_cls else "")
     body = f"""
@@ -1831,7 +2050,7 @@ def build_course_modern(c, hero_img=None, extra="", show_faqs=True, show_related
 </div></section>
 {f"""<section class="block white"><div class="wrap">
   {section_head("Related programmes", "You may also ", "be interested in.")}
-  <div class="grid grid-3">{rel}</div>
+  <div class="ec-grid ec-grid-rel">{rel}</div>
 </div></section>""" if show_related else ""}
 """
     page(f"courses/{c['slug']}.html", plain(c["title"]), c["short"] + " " + plain(c["who"]), body,
@@ -1859,6 +2078,12 @@ def build_course(c):
         return build_ielts_preparation(c)
     if c["slug"] == "english-level-check":
         return build_english_level_check(c)
+    if c["slug"] == "medical-observership":
+        return build_medical_observership(c)
+    if c["slug"] == "leadership-in-healthcare":
+        return build_leadership(c)
+    if c["slug"] == "elderly-care-training":
+        return build_elderly_care(c)
     if c["slug"] == "oet-preparation":
         return build_course_modern(c, extra=oet_sections(c, "../"), show_faqs=False)   # FAQs hidden for now
     if c["slug"] == "postgraduate-courses":
@@ -1873,14 +2098,14 @@ def build_course(c):
         included = f'<div class="course-section"><h2>What\'s included</h2><ul class="ticks cols-2">{items}</ul></div>'
     faqs = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c["faqs"])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
-    rel = "".join(course_card(x, p) for x in related)
+    rel = "".join(edu_card(x, p) for x in related)
     rel_html = (f'<section class="block white"><div class="wrap">'
                 f'{section_head("Related programmes", "You may also ", "be interested in.")}'
-                f'<div class="grid grid-3">{rel}</div></div></section>') if related else ""
+                f'<div class="ec-grid ec-grid-rel">{rel}</div></div></section>') if related else ""
     crumbs = (f'<p class="crumbs"><a href="{p}education.html">Education and training</a> › '
               f'<a href="{p}education.html#{c["cat"]}">{e(cat_label)}</a></p>')
     body = f"""
-<section class="page-head"><div class="wrap">
+<section class="course-hero no-photo page-hero"><div class="wrap doc-wrap">
   {crumbs}<p class="eyebrow">{e(cat_label)}</p>
   <h1>{e(c['title'])}</h1>
   <p class="lead">{e(c['short'])}</p>
@@ -2038,7 +2263,7 @@ def build_privacy():
     secs = "".join(f'<section class="policy-sec" id="{slug(t)}"><h2><span class="n">{i}.</span> {e(t)}</h2>{b}</section>'
                    for i, (t, b) in enumerate(sections, 1))
     body = f"""
-<section class="page-head"><div class="wrap wide"><h1>Privacy policy</h1>
+<section class="course-hero no-photo page-hero"><div class="wrap doc-wrap"><h1>Privacy policy</h1>
 <p class="lead">How we collect, use and protect your personal information.</p></div></section>
 <section class="block"><div class="wrap wide policy">
 <article class="policy-doc">
@@ -2053,7 +2278,7 @@ def build_privacy():
 def build_terms():
     c = CONFIG
     body = f"""
-<section class="page-head"><div class="wrap"><h1>Terms and conditions</h1>
+<section class="course-hero no-photo page-hero"><div class="wrap doc-wrap"><h1>Terms and conditions</h1>
 <p class="lead">Terms for using this website and booking our courses and programmes.</p></div></section>
 <section class="block"><div class="wrap prose">
 {LEGAL_NOTICE}
@@ -2082,7 +2307,7 @@ def build_terms():
 
 def build_404():
     body = """
-<section class="page-head"><div class="wrap"><h1>Page not found</h1>
+<section class="course-hero no-photo page-hero"><div class="wrap doc-wrap"><h1>Page not found</h1>
 <p class="lead">Sorry, we couldn't find that page. It may have moved as part of our new website.</p></div></section>
 <section class="block"><div class="wrap"><p><a class="btn btn-primary" href="/index.html">Go to the home page</a> <a class="btn btn-ghost" href="/education.html">Education and training</a></p></div></section>"""
     page("404.html", "Page not found", "This page could not be found.", body)
@@ -2092,7 +2317,8 @@ def build_sitemap():
     pages = ["", "consultancy.html", "education.html", "about.html",
              "contact.html", "privacy.html", "terms.html"]
     pages += [course_url(c) for c in COURSES]
-    urls = "".join(f"<url><loc>{CONFIG['site_url']}/{p}</loc></url>" for p in pages)
+    urls = "".join(f"<url><loc>{CONFIG['site_url']}/{lang}{p}</loc></url>"
+                   for lang in ("", "zh/", "ja/", "ar/") for p in pages)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n")
@@ -2129,8 +2355,10 @@ def main():
     for c in COURSES:
         build_course(c)
     build_sitemap()
+    import i18n
+    report = i18n.build(OUT, ROOT, CONFIG["site_url"])
     n = len(list(OUT.rglob("*.html")))
-    print(f"Built {n} pages into {OUT}")
+    print(f"Built {n} pages into {OUT} (" + "; ".join(report) + ")")
 
 
 if __name__ == "__main__":
