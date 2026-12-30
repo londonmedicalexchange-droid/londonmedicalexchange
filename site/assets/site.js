@@ -402,7 +402,7 @@ document.querySelectorAll('form.finder').forEach(function (f) {
 
 /* Leadership cards (modules and About UCL): a click anywhere on the card opens or closes its text */
 (function () {
-  document.querySelectorAll('.ld-ucl-card, .ld-mod').forEach(function (card) {
+  document.querySelectorAll('.ld-ucl-card, .ld-mod, .sc-award').forEach(function (card) {
     var d = card.querySelector('details');
     if (!d) return;
     card.addEventListener('click', function (ev) {

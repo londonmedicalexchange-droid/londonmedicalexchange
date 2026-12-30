@@ -142,12 +142,37 @@ COURSES = [
     dict(
         slug="medical-student-camp", cat="clinical",
         title="Medical Student Camp",
-        short="A short programme in London that introduces medical students to UK healthcare and medical education.",
-        who="Medical students who want to experience UK healthcare and medical education.",
-        fmt="In person, London", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the camp: activities, visits, teaching, and accommodation.]]"],
-        outcomes=["[[Outcome]]", "[[Outcome]]"],
-        faqs=[("Is there a minimum age?", "[[Answer]]")],
+        short="A summer study camp in London or Liverpool where medical students learn alongside NHS clinicians and experience UK clinical training.",
+        who="International medical students in their pre-clinical or clinical years.",
+        fmt="In person, London and Liverpool", length="2 to 4 weeks",
+        price="Contact us to discuss", start="Contact us to discuss",
+        overview=[
+            "The UK's National Health Service (NHS) is known worldwide for care that is free at the point of need, for its medical research and for its links with some of the world's leading medical schools.",
+            "Our summer study camps give medical students real clinical experience in a UK hospital setting. You learn directly from experienced NHS clinicians and educators, observe real doctor–patient consultations, and see how multidisciplinary teams work, how patient care is managed and how complex clinical decisions are made.",
+            "The experience builds your medical knowledge, practical skills and international outlook, and gives you valuable connections with UK doctors and fellow medical students from around the world, adding strength to your future medical applications and career.",
+        ],
+        outcomes=[
+            "Clinical observation alongside NHS doctors and healthcare professionals",
+            "Hands-on clinical skills and simulation training",
+            "Insight into the NHS and UK medical training pathways",
+            "Connections with UK doctors and international medical students",
+            "A certificate on completion",
+        ],
+        included=[
+            "Private room with its own bathroom",
+            "Accommodation managed for you, with Wi-Fi, bills and cleaning included",
+            "Help with hospital HR documents",
+            "Visa invitation letter",
+            "Airport transfers in the UK",
+            "24/7 emergency contact",
+        ],
+        faqs=[
+            ("Who can apply?", "International medical students in their pre-clinical or clinical years."),
+            ("Will I treat patients?", "No. Students observe clinical practice and take part in teaching and simulation; they do not treat patients."),
+            ("Where will I stay?", "Each student has a private room with their own bathroom, a shared kitchen and laundry facilities, with all bills, Wi-Fi and 24-hour security included. Accommodation is within about 90 minutes of the main study sites by public transport."),
+            ("What certificate will I receive?", "Every student receives a certificate on completion. On the Liverpool camp, the certificate of participation is issued by the University of Liverpool."),
+            ("Do you help with visas?", "Yes. We provide a visa invitation letter. The visa decision itself is made by UK Visas and Immigration."),
+        ],
     ),
     # --- Medical English --------------------------------------------------
     dict(
@@ -341,20 +366,10 @@ COURSES = [
             ("What certificate will I receive?", "The Assured Professional Certificate in Caregiving, awarded by City &amp; Guilds (UK)."),
         ],
     ),
-    dict(
-        slug="ai-in-healthcare", cat="professional",
-        title="AI in healthcare",
-        short="Understand how artificial intelligence is used in healthcare today, and how to use it safely.",
-        who="Clinicians and healthcare managers who want to understand and evaluate AI tools.",
-        fmt="[[Format]]", length="[[Length]]", price=TBC_PRICE, start=TBC_DATES,
-        overview=["[[Describe the course content.]]"],
-        outcomes=["[[Outcome]]", "[[Outcome]]"],
-        faqs=[("Do I need a technical background?", "[[Answer]]")],
-    ),
 ]
 
 # Courses kept here but not published yet (no content): no page is built and nothing links to them.
-HIDDEN_COURSES = {"medical-student-camp", "ai-in-healthcare"}
+HIDDEN_COURSES = set()
 ALL_COURSES = COURSES
 COURSES = [c for c in COURSES if c["slug"] not in HIDDEN_COURSES]
 
@@ -585,8 +600,7 @@ def section_head(eyebrow, line1, line2, text="", button=""):
 CHEVRON = ('<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
            '<path d="M1 1.5l5 5 5-5"/></svg>')
 
-TRAINING_SLUGS = ["medical-observership", "leadership-in-healthcare", "elderly-care-training",
-                  "medical-student-camp", "ai-in-healthcare"]   # the last two are listed but not linked yet
+TRAINING_SLUGS = ["medical-observership", "medical-student-camp", "leadership-in-healthcare", "elderly-care-training"]
 ENGLISH_SLUGS = ["english-for-doctors", "english-for-nurses", "english-for-gps", "english-for-radiography",
                  "english-for-pandemics", "medical-terminology", "medical-academic-writing",
                  "writing-for-publication", "ielts-preparation", "english-level-check"]
@@ -1203,7 +1217,7 @@ EFN_UNITS = [
 ]
 
 
-def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None, eyebrow="Medical English", crumb=("english", "Medical English"), overview_pre="", after_html="", units_word="units"):
+def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None, eyebrow="Medical English", crumb=("english", "Medical English"), overview_pre="", after_html="", units_word="units", content_label="Online course content", before_html=""):
     """English for nurses / GPs: the English for doctors layout (photo header, Key details, overview,
     course units split across two sides). The overview sits beside a photo, or beside What you'll gain
     when gain_first; otherwise FAQs and What you'll gain come after the units."""
@@ -1248,7 +1262,7 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
         side = f'<div class="doc-photo{photo_cls}"><img src="../assets/img/{photo[0]}" alt="{photo[1]}" loading="lazy"></div>'
         bottom = f'<section class="doc-block efn-bottom">\n    {faq_box}\n    {gain}\n  </section>' if show_faqs else ""
     units_html = f"""<section id="content" class="doc-block doc-content">
-    <p class="eyebrow doc-label">Online course content</p>
+    <p class="eyebrow doc-label">{content_label}</p>
     <h2>{len(units)} {units_word}, <span class="accent">{h2_units}</span></h2>
     <div class="units-x">
       <div class="unit-tabs left" role="tablist" aria-label="Course units">{left}</div>
@@ -1281,7 +1295,7 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
     </div>
     {side}
   </section>
-  {content_html or units_html}{after_html}
+  {before_html}{content_html or units_html}{after_html}
   {bottom}
 </div></section>
 <section class="block white"><div class="wrap">
@@ -1499,6 +1513,101 @@ def build_leadership(c):
                              lead="An 8-week online course with UCL Global Business School for Health, for healthcare professionals preparing to lead.",
                              eyebrow="Healthcare Training", crumb=("professional", "Professional development"),
                              overview_pre=who)
+
+
+CAMP_THEMES = [
+    ("UK healthcare and careers", ["The NHS and the General Medical Council (GMC)", "UK medical training pathways", "Human factors: communication and leadership in paediatrics"]),
+    ("Foundations of paediatrics", ["Common paediatric conditions and infections", "Children's vital signs: normal and abnormal", "Growth and development", "Developmental assessment tools and red flags"]),
+    ("Paediatric cardiology", ["Introduction to paediatric cardiology", "Simulation: heart sounds, ECG basics and murmurs", "MDT case discussion"]),
+    ("Clinical skills", ["Core paediatric clinical skills at the University of Liverpool", "Skills lab simulation with guided feedback", "Clinical shadowing on the wards"]),
+    ("Children and families", ["Communicating with young children and families", "MDT meeting: child protection and psychosocial care"]),
+    ("Emergency medicine and trauma", ["Principles of acute care", "Recognising the sick child", "Simulation: paediatric assessment and trauma scenarios"]),
+    ("The future of medicine", ["Innovation, digital health and AI in medicine", "Group discussion: the future of clinical practice", "Student presentations: a clinical case or innovation idea", "Reflection, feedback and certificate ceremony"]),
+]
+CAMP_ALDER = [
+    "Founded in 1914, Alder Hey Children's Hospital NHS Foundation Trust in Liverpool is one of the largest children's hospitals in the world. It cares for newborns, children and young people, from routine treatment to complex surgery, paediatric cardiology, neurosurgery, oncology and intensive care.",
+    "The hospital has an outstanding reputation for clinical research and education, including early diagnosis of childhood disease, gene therapy, organ transplantation and innovative treatments. It works with leading universities and research institutions in the UK and abroad, and offers training for doctors, nurses and researchers.",
+]
+CAMP_RANKS = [("1st", "in the UK", "Paediatric emergency care"), ("2nd", "in the UK", "Paediatrics"), ("17th", "in the world", "Paediatrics")]
+CAMP_SPECIALTIES = [
+    ("Paediatric cardiology", "Internationally recognised care for congenital and acquired heart disease, including complex heart surgery and interventional treatment."),
+    ("Paediatric emergency medicine", "One of the leading children's emergency departments in the UK and Europe, experienced in high-risk, complex and rare emergencies."),
+    ("Paediatric oncology", "A modern children's cancer centre offering chemotherapy, radiotherapy, surgery and targeted therapy, with strengths in clinical trials."),
+    ("Intensive and neonatal care", "A specialist neonatal unit caring for premature and low-birth-weight babies, with family-centred care."),
+    ("Surgery and plastic surgery", "Complex paediatric surgery, including congenital repair, minimally invasive surgery and reconstruction."),
+]
+
+
+def build_medical_student_camp(c):
+    ranks = "".join(f'<li><span class="sc-aw-n">{n}</span><span class="sc-aw-w">{w}</span><span class="sc-aw-t">{e(t)}</span></li>'
+                    for n, w, t in CAMP_RANKS)
+    specs = "".join(f'<li><h4>{e(t)}</h4><p>{e(d)}</p></li>' for t, d in CAMP_SPECIALTIES)
+    before = f"""<section class="doc-block sc-sites">
+    <p class="eyebrow doc-label">Two locations</p>
+    <h2>Choose London <span class="accent">or Liverpool.</span></h2>
+    <!-- Card effect from Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/spicy-rat-83
+         MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati) -->
+    <div class="sc-site-grid">
+      <article class="sc-uv" tabindex="0">
+        <span class="sc-uv-border" aria-hidden="true"></span>
+        <div class="sc-uv-content">
+          <h3 class="sc-uv-city"><span class="sc-uv-word">London</span><span class="sc-uv-trail" aria-hidden="true"></span></h3>
+          <p class="sc-uv-name">UK China Medical Student Study Camp</p>
+          <p class="sc-uv-hint" aria-hidden="true"><span>Read more</span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1.5l5 5 5-5"/></svg></p>
+          <p class="sc-uv-desc">Medical English terminology teaching and clinical diagnostic training inside a London medical centre, where students observe real doctor–patient consultations.</p>
+        </div>
+        <span class="sc-uv-bottom" aria-hidden="true">Summer study camp</span>
+      </article>
+      <article class="sc-uv sc-uv-alt" tabindex="0">
+        <span class="sc-uv-border" aria-hidden="true"></span>
+        <div class="sc-uv-content">
+          <h3 class="sc-uv-city"><span class="sc-uv-word">Liverpool</span><span class="sc-uv-trail" aria-hidden="true"></span></h3>
+          <p class="sc-uv-name">Alder Hey Hospital Camp</p>
+          <p class="sc-uv-hint" aria-hidden="true"><span>Read more</span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1.5l5 5 5-5"/></svg></p>
+          <p class="sc-uv-desc">Two weeks of paediatric clinical teaching, simulation and ward shadowing at Alder Hey Children's Hospital, with a certificate of participation from the University of Liverpool.</p>
+        </div>
+        <span class="sc-uv-bottom" aria-hidden="true">Summer study camp</span>
+      </article>
+    </div>
+  </section>
+  <section class="doc-block sc-alder">
+    <p class="eyebrow doc-label">Liverpool camp</p>
+    <h2>Alder Hey <span class="accent">Children's Hospital.</span></h2>
+    <div class="sc-alder-top">
+      <div class="sc-photos">
+        <figure class="sc-photo sc-photo-a"><img src="../assets/img/alder-hey-entrance.jpg" alt="The main entrance of Alder Hey Children's Hospital in Liverpool" loading="lazy"></figure>
+        <figure class="sc-photo sc-photo-b"><img src="../assets/img/alder-hey-emergency.jpg" alt="Alder Hey Children's Emergency department building" loading="lazy"></figure>
+      </div>
+      <!-- Card effect from Uiverse.io by Javierrocadev - https://uiverse.io/Javierrocadev/angry-dolphin-32
+           MIT License, Copyright (c) Javierrocadev (Javier Roca), Javierrocadev (Javier Roca) -->
+      <div class="sc-award">
+        <span class="sc-aw-deco" aria-hidden="true">
+          <span class="aw-ring"></span><span class="aw-dot"></span><span class="aw-grid"></span>
+          <svg class="aw-squig" viewBox="0 0 120 24"><path d="M2 12c10-10 20-10 29 0s19 10 29 0 19-10 29 0 19 10 29 0"/></svg>
+          <svg class="aw-star" viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+          <svg class="aw-tri" viewBox="0 0 40 36"><path d="M20 3l17 30H3z"/></svg>
+        </span>
+        <ul class="sc-aw-box" aria-label="Rankings">{ranks}</ul>
+        <div class="sc-aw-text">
+          <h3>About Alder Hey Children's Hospital</h3>
+          <p class="sc-aw-sub">One of the largest children's hospitals in the world</p>
+          <details class="sc-aw-more"><summary><span>More info</span></summary>{"".join(f"<p>{e(t)}</p>" for t in CAMP_ALDER)}</details>
+        </div>
+      </div>
+    </div>
+    <p class="sc-spec-k">Specialty strengths</p>
+    <ul class="sc-specs">{specs}</ul>
+  </section>"""
+    who = (f'<p class="oet-sub">Who it\'s for</p><p class="cm-who">{e(c["who"])}</p>'
+           f'<p class="oet-sub">About the camp</p>')
+    build_english_units_page(c, CAMP_THEMES, c["overview"], None, "", None,
+                             'Learn medicine <span class="accent">inside the NHS.</span>',
+                             "from the NHS to the future of medicine.",
+                             gain_first=True,
+                             h1='Medical Student <span class="accent">Study Camp.</span>', lead=c["short"],
+                             eyebrow="Healthcare Training", crumb=("clinical", "Clinical experience"),
+                             overview_pre=who, units_word="themes", content_label="What you'll study",
+                             before_html=before)
 
 
 def build_elderly_care(c):
@@ -2084,6 +2193,8 @@ def build_course(c):
         return build_leadership(c)
     if c["slug"] == "elderly-care-training":
         return build_elderly_care(c)
+    if c["slug"] == "medical-student-camp":
+        return build_medical_student_camp(c)
     if c["slug"] == "oet-preparation":
         return build_course_modern(c, extra=oet_sections(c, "../"), show_faqs=False)   # FAQs hidden for now
     if c["slug"] == "postgraduate-courses":
