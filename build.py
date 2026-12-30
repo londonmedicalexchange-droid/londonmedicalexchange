@@ -1060,6 +1060,19 @@ def edu_card(c, p=""):
     return f'<a class="ec-card" href="{p}{course_url(c)}">{inner}</a>'
 
 
+def neo_card(c, tag):
+    """Education page card, bold outlined style (Uiverse.io by elijahgummer, adapted)."""
+    return f"""<a class="nb-card" href="{course_url(c)}">
+  <span class="nb-tag">{e(tag)}</span>
+  <h3>{e(plain(c['title']))}</h3>
+  <p class="nb-text">{e(c['short'])}</p>
+  <div class="nb-foot">
+    <p class="nb-meta"><span>{tbc(e(c["fmt"].split(",")[0]))}</span><span>{tbc(e(c["length"].split(",")[0]))}</span></p>
+    <span class="nb-go">View programme {CIRCLE_ARROW}</span>
+  </div>
+</a>"""
+
+
 EDU_ORDER = ["clinical", "professional", "english", "postgraduate"]
 # Medical English has many courses, so the Education page splits it into smaller rows.
 EDU_SUBGROUPS = {"english": [
@@ -1078,11 +1091,11 @@ def build_education():
         first, _, rest = label.partition(" ")
         if key in EDU_SUBGROUPS:
             inner = "".join(
-                f'<div class="ec-sub"><h3 class="ec-sub-t">{e(t)}</h3><div class="ec-grid{" ec-grid-5" if len(slugs) == 5 else ""}">'
-                + "".join(edu_card(next(c for c in ALL_COURSES if c["slug"] == sl)) for sl in slugs)
+                f'<div class="ec-sub"><h3 class="ec-sub-t">{e(t)}</h3><div class="ec-grid nb-grid{" ec-grid-5" if len(slugs) == 5 else ""}">'
+                + "".join(neo_card(next(c for c in ALL_COURSES if c["slug"] == sl), t) for sl in slugs)
                 + '</div></div>' for t, slugs in EDU_SUBGROUPS[key])
         else:
-            inner = '<div class="ec-grid">' + "".join(edu_card(c) for c in ALL_COURSES if c["cat"] == key) + '</div>'
+            inner = '<div class="ec-grid nb-grid">' + "".join(neo_card(c, label) for c in ALL_COURSES if c["cat"] == key) + '</div>'
         groups.append(f"""<div class="course-group ec-group" id="{key}">
   <div class="ec-head"><h2>{e(first)} <span class="accent">{e(rest)}</span></h2><p>{e(intro)}</p></div>
   {inner}</div>""")
@@ -1090,6 +1103,8 @@ def build_education():
 {page_head('Education and training', 'Education for ', 'healthcare professionals.',
            'Postgraduate study, clinical experience, medical English and professional development, for individual clinicians and for groups from partner organisations.')}
 <section class="block tint"><div class="wrap ec-wrap">
+  <!-- Card style from Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/giant-snail-21
+       MIT License, Copyright (c) elijahgummer (Elijah W Gummer) -->
   {''.join(groups)}
   <div class="ec-team">
     <div class="ec-team-h"><p class="ec-team-k">For hospitals and organisations</p>

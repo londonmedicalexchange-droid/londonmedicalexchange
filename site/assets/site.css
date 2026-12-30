@@ -1697,3 +1697,37 @@ html[dir="rtl"] .mt-who li::before { left: auto; right: 0; }
 .aw-squig { top: auto; left: 150px; bottom: 82px; }
 .aw-star { left: auto; bottom: auto; right: 64px; top: 158px; }
 .aw-dot { left: 34%; bottom: 150px; width: 14px; height: 14px; }
+
+/* Education page programme cards: bold outline and offset shadow.
+   From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/giant-snail-21
+   MIT License, Copyright (c) elijahgummer (Elijah W Gummer)
+   Adapted: site navy, peach and blue instead of black and red; format and length sit above View programme. */
+.nb-grid { gap: 30px; }
+.nb-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 24px; border: 4px solid var(--navy-deep); background: linear-gradient(to bottom, #fff, #f6f8fd 55%, #e9effd); box-shadow: 8px 8px 0 0 var(--navy-deep); color: var(--ink); text-decoration: none; transition: transform .5s ease-in-out, box-shadow .5s ease-in-out, background .5s ease-in-out; }
+.nb-card:hover, .nb-card:focus-visible { transform: scale(1.05); box-shadow: 12px 12px 0 0 var(--navy-deep); background: linear-gradient(to bottom, #e9effd, #fff); }
+.nb-card:focus-visible { outline: 3px solid var(--blue-logo); outline-offset: 4px; }
+.nb-tag { margin-bottom: 8px; padding: 4px 12px; border: 2px solid var(--navy-deep); background: var(--peach); color: var(--navy-deep); font-size: .72rem; font-weight: 800; line-height: 1.4; transition: transform .5s ease-in-out; }
+.nb-card:hover .nb-tag { transform: scale(1.06); }
+.nb-card h3 { margin: 12px 0 0; font-size: 1.2rem; font-weight: 900; line-height: 1.3; text-transform: uppercase; letter-spacing: .01em; color: var(--navy-deep); transition: color .5s ease-in-out; }
+.nb-card:hover h3 { color: var(--blue); }
+.nb-text { flex: 1; margin: 18px 0 0; padding-left: 14px; border-left: 4px solid var(--peach); font-size: .95rem; line-height: 1.6; color: var(--text); transition: border-color .5s ease-in-out, color .5s ease-in-out; }
+.nb-card:hover .nb-text { border-color: var(--blue-logo); }
+.nb-foot { margin-top: 26px; width: 100%; }
+.nb-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.nb-meta span { padding: 3px 10px; border: 2px solid var(--navy-deep); background: var(--navy-deep); color: #fff; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.nb-meta span + span { background: #fff; color: var(--navy-deep); }
+.nb-go { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 900; color: var(--navy-deep); white-space: nowrap; }
+.nb-go svg { width: 22px; height: 22px; transition: transform .4s ease; }
+.nb-card:hover .nb-go { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.nb-card:hover .nb-go svg { transform: translateX(4px); }
+@media (min-width: 1300px) { .ec-grid-5.nb-grid { gap: 26px; } .ec-grid-5 .nb-card { padding: 22px 20px; } .ec-grid-5 .nb-card h3 { font-size: 1.08rem; } }
+@media (prefers-reduced-motion: reduce) { .nb-card, .nb-card * { transition: none; } }
+/* Education cards: same wide rectangle everywhere, two per row, wider gaps */
+.ec-grid.nb-grid, .ec-grid.nb-grid.ec-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 48px; }
+.nb-card, .ec-grid-5 .nb-card { min-height: 290px; padding: 28px 32px; }
+.ec-grid-5 .nb-card h3 { font-size: 1.2rem; }
+.nb-text { max-width: 58ch; }
+.nb-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.nb-meta { margin: 0; }
+@media (max-width: 760px) { .ec-grid.nb-grid, .ec-grid.nb-grid.ec-grid-5 { grid-template-columns: 1fr; gap: 36px; } .nb-card, .ec-grid-5 .nb-card { min-height: 0; padding: 24px; } }
+.nb-meta span { padding: 6px 14px; font-size: .9rem; }
