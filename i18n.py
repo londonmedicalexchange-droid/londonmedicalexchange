@@ -308,7 +308,31 @@ def alternates(rel, site_url):
     return "\n".join(links)
 
 
+AUTO = """<script>
+/* First visit from outside the site: open the page in the browser's language (zh, ja or ar).
+   Not when moving around the site (so choosing English sticks), not for search engines,
+   and not with ?lang=en in the address. No cookies are used. */
+(function () {
+  try {
+    var r = document.referrer, t = %s;
+    if (r && r.split('/')[2] === location.host) return;
+    if (/[?&]lang=en\\b/.test(location.search) || /bot|crawl|spider|slurp|baidu|yandex|bing|google/i.test(navigator.userAgent)) return;
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+    if (t[l]) location.replace(t[l] + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>"""
+
+
+def auto_redirect(rel):
+    here = os.path.dirname(rel) or "."
+    t = {f: os.path.relpath(os.path.join(f, rel), here).replace(os.sep, "/") for f, _, _ in LANGS[1:]}
+    return AUTO % json.dumps(t)
+
+
 def finish(src, rel, lang, site_url):
+    if not lang and rel != "404.html":
+        src = src.replace('<meta name="viewport"', auto_redirect(rel) + '\n<meta name="viewport"', 1)
     src = src.replace("<!--LANGBAR-->", langbar(rel, lang))
     if rel != "404.html":
         src = src.replace("</head>", alternates(rel, site_url) + "\n</head>", 1)

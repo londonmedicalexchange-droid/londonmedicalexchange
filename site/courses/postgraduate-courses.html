@@ -2,6 +2,20 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>
+/* First visit from outside the site: open the page in the browser's language (zh, ja or ar).
+   Not when moving around the site (so choosing English sticks), not for search engines,
+   and not with ?lang=en in the address. No cookies are used. */
+(function () {
+  try {
+    var r = document.referrer, t = {"zh": "../zh/courses/postgraduate-courses.html", "ja": "../ja/courses/postgraduate-courses.html", "ar": "../ar/courses/postgraduate-courses.html"};
+    if (r && r.split('/')[2] === location.host) return;
+    if (/[?&]lang=en\b/.test(location.search) || /bot|crawl|spider|slurp|baidu|yandex|bing|google/i.test(navigator.userAgent)) return;
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+    if (t[l]) location.replace(t[l] + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online postgraduate courses (MSc, PGDip, PGCert) | London Medical Exchange</title>
 <meta name="description" content="Online MSc, PGDip and PGCert programmes delivered with Queen Mary University of London. Doctors, nurses and allied health professionals with a first degree who want a UK postgraduate qualification without relocating.">

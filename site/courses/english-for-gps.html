@@ -2,6 +2,20 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>
+/* First visit from outside the site: open the page in the browser's language (zh, ja or ar).
+   Not when moving around the site (so choosing English sticks), not for search engines,
+   and not with ?lang=en in the address. No cookies are used. */
+(function () {
+  try {
+    var r = document.referrer, t = {"zh": "../zh/courses/english-for-gps.html", "ja": "../ja/courses/english-for-gps.html", "ar": "../ar/courses/english-for-gps.html"};
+    if (r && r.split('/')[2] === location.host) return;
+    if (/[?&]lang=en\b/.test(location.search) || /bot|crawl|spider|slurp|baidu|yandex|bing|google/i.test(navigator.userAgent)) return;
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+    if (t[l]) location.replace(t[l] + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English for GPs | London Medical Exchange</title>
 <meta name="description" content="English for primary care: consultations, telephone triage, referrals and patient education. General practitioners whose first language is not English.">
