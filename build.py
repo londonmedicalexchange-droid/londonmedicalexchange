@@ -61,7 +61,7 @@ NAV = [
 
 # ---------------------------------------------------------------------------
 # Courses. Every course page uses the same layout:
-# who it's for, length, format, price, start dates, outcomes, FAQs, apply.
+# who it's for, length, format, start dates, outcomes, FAQs, apply.
 # ---------------------------------------------------------------------------
 CATEGORIES = [
     ("postgraduate", "Postgraduate study",
@@ -74,7 +74,6 @@ CATEGORIES = [
      "Short courses that build the leadership, clinical and digital skills modern healthcare needs."),
 ]
 
-TBC_PRICE = "[[Price]]"
 TBC_DATES = "[[Start dates]]"
 
 COURSES = [
@@ -85,7 +84,7 @@ COURSES = [
         short="Online MSc, PGDip and PGCert programmes delivered with Queen Mary University of London.",
         who="Doctors, nurses and allied health professionals with a first degree who want a UK postgraduate qualification without relocating.",
         fmt="Online, part-time", length="9 months to 3 years, depending on the programme",
-        price="Contact us for enrolment", start="Contact us to discuss",
+        start="Enrolment in September and January",
         overview=[
             "We work with Queen Mary University of London (QMUL) to widen access to its online postgraduate programmes. You study online and part-time, so you can keep working while you gain a UK qualification.",
             "Our team helps you choose the right programme, prepare your application and enrol, and supports you while you study.",
@@ -108,8 +107,8 @@ COURSES = [
         title="Medical Observership Programme",
         short="A clinical placement in London where you observe and learn alongside UK doctors and nurses in your specialty.",
         who="Qualified doctors and nurses from outside the UK who want first-hand experience of UK clinical practice.",
-        fmt="In person, United Kingdom", length="4 to 12 weeks",
-        price="Contact us to discuss", start="Contact us to discuss",
+        fmt="In person, United Kingdom", length="4 to 24 weeks",
+        start="Available throughout this year",
         overview=[
             "The NHS is known worldwide for providing care free at the point of need, for its medical research and for its leading medical schools. Our observership programme gives qualified doctors and nurses from other countries the chance to see that work up close.",
             "You are placed with UK clinicians at the same professional level, within your own specialty. You observe medical practice, hospital governance, patient management and leadership, and take part in multidisciplinary team (MDT) meetings.",
@@ -135,20 +134,20 @@ COURSES = [
         ],
         faqs=[
             ("Is this a hands-on placement?", "No. Observers watch and learn; they do not treat patients. This is because a licence from the relevant UK regulator is required for clinical practice."),
-            ("What documents will I need?", "[[e.g. proof of qualification, CV, references, vaccination record, English level.]]"),
+            ("What documents will I need?", "<ul><li>Proof of qualification</li><li>CV</li><li>Professional references</li><li>Vaccination record</li><li>Proof of English level</li></ul>"),
             ("Do you help with visas?", "Yes. We provide a visa support letter. The visa decision itself is made by UK Visas and Immigration."),
         ],
     ),
     dict(
         slug="medical-student-camp", cat="clinical",
         title="Medical Student Camp",
-        short="A summer study camp in London or Liverpool where medical students learn alongside NHS clinicians and experience UK clinical training.",
+        short="A summer or winter study camp in London or Liverpool where medical students learn alongside NHS clinicians and experience UK clinical training.",
         who="International medical students in their pre-clinical or clinical years.",
-        fmt="In person, London and Liverpool", length="2 to 4 weeks",
-        price="Contact us to discuss", start="Contact us to discuss",
+        fmt="In person, London and Liverpool", length="2 weeks",
+        start="Summer and winter",
         overview=[
             "The UK's National Health Service (NHS) is known worldwide for care that is free at the point of need, for its medical research and for its links with some of the world's leading medical schools.",
-            "Our summer study camps give medical students real clinical experience in a UK hospital setting. You learn directly from experienced NHS clinicians and educators, observe real doctor–patient consultations, and see how multidisciplinary teams work, how patient care is managed and how complex clinical decisions are made.",
+            "Our summer and winter study camps give medical students real clinical experience in a UK hospital setting. You learn directly from experienced NHS clinicians and educators, observe real doctor–patient consultations, and see how multidisciplinary teams work, how patient care is managed and how complex clinical decisions are made.",
             "The experience builds your medical knowledge, practical skills and international outlook, and gives you valuable connections with UK doctors and fellow medical students from around the world, adding strength to your future medical applications and career.",
         ],
         outcomes=[
@@ -180,7 +179,7 @@ COURSES = [
         title="OET preparation",
         short="Prepare for the Occupational English Test, the English exam designed for healthcare professionals.",
         who="Doctors and nurses who need an OET result to register or work in an English-speaking country.",
-        fmt="Online", length="20 weeks", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="20 weeks", start="Contact us to discuss",
         overview=[
             "The Occupational English Test (OET) is an English language test designed for healthcare professionals. Many regulators and employers in English-speaking countries accept it as proof of English for registration and employment.",
             "Our course covers all four parts of the test (listening, reading, writing and speaking) using real healthcare scenarios, with practice tests and feedback from experienced tutors.",
@@ -193,7 +192,7 @@ COURSES = [
         title="IELTS preparation",
         short="Structured preparation for the IELTS Academic test, with a focus on healthcare professionals.",
         who="Healthcare professionals who need an IELTS score for study, registration or work.",
-        fmt="Online", length="50 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="50 hours", start="Contact us to discuss",
         overview=["Our online IELTS course teaches the language, techniques and strategies you need to maximise your score, with two complete, timed practice tests."],
         outcomes=["The language, techniques and strategies you need to maximise your score",
                   "Two complete IELTS practice tests, timed so you see how you will perform",
@@ -206,7 +205,7 @@ COURSES = [
         title="English for doctors",
         short="The English doctors need for consultations, history taking, handovers and clinical writing.",
         who="Doctors whose first language is not English.",
-        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="100 hours", start="Contact us to discuss",
         overview=["Communicating accurately and effectively is critical to patients' safety, care and wellbeing. This course teaches the English doctors use every day, from taking a history and explaining a diagnosis to handing over to colleagues and writing clinical notes."],
         outcomes=["Confident history taking and patient explanations", "Clear handovers and case presentations", "Accurate clinical notes and letters", "[[Further outcomes]]"],
         faqs=[("What level of English do I need to start?", "[[e.g. CEFR B1 or above. You can check your level with our free English level check.]]")],
@@ -216,7 +215,7 @@ COURSES = [
         title="English for nurses",
         short="Practical English for patient care, handovers, care plans and working in a nursing team.",
         who="Nurses whose first language is not English.",
-        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="100 hours", start="Contact us to discuss",
         overview=["This course teaches the English nurses use on the ward: talking with patients and families, handing over, writing care plans and working with the wider team."],
         outcomes=["Clear communication with patients and families", "Accurate handovers and nursing notes",
                   "Safe drug calculations and medication checks", "Confident use of hospital charts and SBAR"],
@@ -232,7 +231,7 @@ COURSES = [
         title="English for GPs",
         short="English for primary care: consultations, telephone triage, referrals and patient education.",
         who="General practitioners whose first language is not English.",
-        fmt="Online", length="100 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="100 hours", start="Contact us to discuss",
         overview=["This course focuses on the language of primary care, including face-to-face and telephone consultations, referral letters and explaining treatment to patients."],
         outcomes=["Structured, patient-centred consultations", "Clear explanations of tests, diagnoses and treatment",
                   "Confident conversations about medication and side effects", "Clear letters to family doctors and GPs"],
@@ -248,7 +247,7 @@ COURSES = [
         title="English for radiography",
         short="The English radiographers need to explain procedures, reassure patients and report clearly.",
         who="Radiographers and imaging professionals whose first language is not English.",
-        fmt="Online", length="30 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="30 hours", start="Contact us to discuss",
         overview=["This 30-hour, online course teaches the English that enables radiographers to enhance their professional communication internationally."],
         outcomes=["Clear patient communication, from taking a history to instructing patients",
                   "Confident English for MRI, CT scans and chest X-rays",
@@ -261,7 +260,7 @@ COURSES = [
         title="English for pandemics",
         short="The vocabulary and communication skills needed for infectious disease and public health emergencies.",
         who="Healthcare professionals working in infection control, emergency care or public health.",
-        fmt="Online", length="10 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="10 hours", start="Contact us to discuss",
         overview=["This 10-hour, online course teaches the English you need to discuss pandemic terminology. It is accredited and certificated by the CPD Standards Office in the UK."],
         outcomes=["The English you need to discuss pandemic terminology"],
         faqs=[],
@@ -271,7 +270,7 @@ COURSES = [
         title="Medical terminology",
         short="Build a solid foundation in English medical vocabulary across body systems and specialties.",
         who="Healthcare professionals and students who want to strengthen their medical vocabulary in English.",
-        fmt="Online", length="2 months", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="2 months", start="Contact us to discuss",
         overview=["Learn how medical terms are built from roots, prefixes and suffixes, how they are pronounced and how they translate into everyday English."],
         outcomes=["Hundreds of medical terms covering body parts, symptoms, conditions, treatments and procedures",
                   "How medical terms are formed and the key patterns they use",
@@ -284,7 +283,7 @@ COURSES = [
         title="Medical academic writing",
         short="Write clear, well-structured essays, reports and dissertations in English for postgraduate study.",
         who="Healthcare professionals preparing for, or already on, an English-language postgraduate course.",
-        fmt="Online", length="50 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="50 hours", start="Contact us to discuss",
         overview=["The language skills you need to study and work effectively with English language materials at a high level: writing articles, giving presentations, listening to lectures and reading research papers."],
         outcomes=["Skills and strategies to listen to academic talks, give presentations and read academic texts",
                   "The key features of academic writing, so you can write abstracts, articles and research papers clearly",
@@ -298,7 +297,7 @@ COURSES = [
         title="Writing for publication",
         short="Prepare research papers and case reports for submission to English-language medical journals.",
         who="Healthcare researchers, professionals and students who want to publish in international journals.",
-        fmt="Online", length="30 hours", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online", length="30 hours", start="Contact us to discuss",
         overview=["A 30-hour course in the structure and language of research articles written in English for international journals."],
         outcomes=["The structure and language of a research article, using the IMRAD convention",
                   "How to write each section: Introduction, Methods, Results and Discussion",
@@ -311,7 +310,7 @@ COURSES = [
         title="English level check",
         short="Find out your current level of English so you can choose the right course.",
         who="Anyone who is unsure which of our English courses suits them.",
-        fmt="Online", length="About 20 minutes", price=None, start="Any time",
+        fmt="Online", length="About 20 minutes", start="Any time",
         overview=["A 60-question online test that shows your current level of English on the CEFR scale. Your results are sent to you by email."],
         outcomes=["Your current English level", "A recommended course"],
         faqs=[],
@@ -322,7 +321,7 @@ COURSES = [
         title="Leadership in healthcare",
         short="An online course with lectures from UCL academics, built around real situations healthcare leaders face.",
         who="Healthcare professionals who lead, or are preparing to lead, teams and services.",
-        fmt="Online, blended", length="8 weeks", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online, blended", length="8 weeks", start="Contact us to discuss",
         overview=[
             "London Medical Exchange has developed this leadership course for healthcare professionals with UCL Global Business School for Health, which delivers the programme.",
             "The course takes a real-world approach to learning, with online lectures delivered by UCL academics. It is supplemented by readings, live online interactive sessions and marked assignments. Much of the learning is directed through real-world case studies and project-based learning from our course lead, a healthcare leadership expert.",
@@ -347,7 +346,7 @@ COURSES = [
         title="Elderly care training",
         short="Skills and knowledge for the safe, effective care of older people.",
         who="Doctors, nurses, GPs, care workers and care assistants.",
-        fmt="Online, via Zoom", length="8 weeks", price="Contact us to discuss", start="Contact us to discuss",
+        fmt="Online, via Zoom", length="8 weeks", start="Contact us to discuss",
         overview=[
             "This course has been designed by London Medical Exchange and is delivered by registered nurses.",
             "It equips medical professionals and healthcare workers with the skills and knowledge to care for older people effectively. On completing the 8-week course, participants will be able to deliver the best quality of care to their patients.",
@@ -958,21 +957,21 @@ def build_home():
 <div class="fc-stage" tabindex="0" aria-label="Photos of partnerships and events. Drag, or use the arrow keys, to move.">
   <div class="fc-track">{gal}</div>
 </div>
-<div class="gallery-nav fc-nav"><button type="button" data-dir="-1" aria-label="Move photos left">&#8592;</button><button type="button" data-dir="1" aria-label="Move photos right">&#8594;</button></div>
+<div class="gallery-nav fc-nav"><button type="button" class="fc-arrow" data-dir="-1" aria-label="Move photos left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fc-dots" aria-label="Pause the slideshow" aria-pressed="false"><i></i><i></i><i></i></button><button type="button" class="fc-arrow" data-dir="1" aria-label="Move photos right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section class="block tint home-progs"><div class="wrap prog-wrap">
-  <div class="prog-orbit">
-    <div class="po po-a">{prog_card('english-for-doctors', 'Medical English training courses', 'Communicating accurately and effectively is critical to patients’ safety, care and wellbeing.', 'book', 'medical-english.jpg')}</div>
-    <div class="po po-b">{prog_card('elderly-care-training', 'Elderly care training for healthcare professionals', 'Equips doctors, nurses and care workers with the skills and knowledge to care for older people safely and effectively.', 'workforce', 'elderly-care.jpg')}</div>
-    <div class="prog-center">
-      <p class="eyebrow">Education and training</p>
-      <h2>Programmes for <span class="accent">healthcare professionals.</span></h2>
-      {btn('education.html', f'See All {len(COURSES)} Programmes', 'btn-primary consult-btn')}
-    </div>
-    <div class="po po-c">{prog_card('medical-observership', 'Medical Observership Programme', 'A clinical placement where doctors and nurses observe and learn alongside UK clinicians in their own specialty.', 'stethoscope', 'clinical-training.jpg')}</div>
-    <div class="po po-d">{prog_card('leadership-in-healthcare', 'Leadership for healthcare professionals', 'A practical, real-world course for healthcare leaders, with online lectures from UCL academics.', 'chart', 'leadership-ucl.webp')}</div>
+  <div class="prog-head">
+    <p class="eyebrow">Education and training</p>
+    <h2>Programmes for <span class="accent">healthcare professionals.</span></h2>
   </div>
+  <div class="prog-row">
+    {prog_card('english-for-doctors', 'Medical English training courses', 'Communicating accurately and effectively is critical to patients’ safety, care and wellbeing.', 'book', 'medical-english.jpg')}
+    {prog_card('elderly-care-training', 'Elderly care training for healthcare professionals', 'Equips doctors, nurses and care workers with the skills and knowledge to care for older people safely and effectively.', 'workforce', 'elderly-care.jpg')}
+    {prog_card('medical-observership', 'Medical Observership Programme', 'A clinical placement where doctors and nurses observe and learn alongside UK clinicians in their own specialty.', 'stethoscope', 'clinical-training.jpg')}
+    {prog_card('leadership-in-healthcare', 'Leadership for healthcare professionals', 'A practical, real-world course for healthcare leaders, with online lectures from UCL academics.', 'chart', 'leadership-home.jpg')}
+  </div>
+  <p class="prog-all">{btn('education.html', f'See All {len(COURSES)} Programmes', 'btn-primary consult-btn')}</p>
 </div></section>
 
 {cta_band('', text='', big=True)}
@@ -1060,16 +1059,48 @@ def edu_card(c, p=""):
     return f'<a class="ec-card" href="{p}{course_url(c)}">{inner}</a>'
 
 
-def neo_card(c, tag):
-    """Education page card, bold outlined style (Uiverse.io by elijahgummer, adapted)."""
-    return f"""<a class="nb-card" href="{course_url(c)}">
-  <span class="nb-tag">{e(tag)}</span>
-  <h3>{e(plain(c['title']))}</h3>
-  <p class="nb-text">{e(c['short'])}</p>
-  <div class="nb-foot">
-    <p class="nb-meta"><span>{tbc(e(c["fmt"].split(",")[0]))}</span><span>{tbc(e(c["length"].split(",")[0]))}</span></p>
-    <span class="nb-go">View programme {CIRCLE_ARROW}</span>
-  </div>
+def english_group_card(p=""):
+    """A Related programmes card for the whole Medical English group: opens that section of the Education page."""
+    n = sum(1 for c in ALL_COURSES if c["cat"] == "english")
+    return f"""<a class="ec-card" href="{p}education.html#english"><span class="ec-dot ec-dot-a" aria-hidden="true"></span><span class="ec-dot ec-dot-b" aria-hidden="true"></span>
+  <h3>Medical English training</h3>
+  <p class="ec-text">Online English courses for doctors, nurses and other healthcare professionals, from medical terminology to OET and IELTS preparation.</p>
+  <div class="ec-foot">
+    <p class="ec-meta"><span>Online</span><span>{n} courses</span></p>
+    <span class="ec-go">View courses {CIRCLE_ARROW}</span>
+  </div></a>"""
+
+
+# Photo for each programme card on the Education page: the course page's own cover where it has one
+EDU_CARD_IMG = {
+    "postgraduate-courses": "queens-building.jpg", "medical-observership": "edu-observership.jpg",
+    "medical-student-camp": "alder-hey-entrance.jpg", "oet-preparation": "edu-oet.jpg",
+    "ielts-preparation": "ielts-hero.jpg", "english-level-check": "edu-level-check.jpg",
+    "english-for-doctors": "efd-hero.jpg", "english-for-nurses": "nurses-hero.jpg", "english-for-gps": "edu-gps.jpg",
+    "english-for-radiography": "edu-radiography.jpg", "english-for-pandemics": "edu-pandemics.jpg",
+    "medical-terminology": "edu-terminology.jpg", "medical-academic-writing": "academic-writing-hero.jpg",
+    "writing-for-publication": "publication-hero.png", "leadership-in-healthcare": "edu-leadership.jpg",
+    "elderly-care-training": "elderly-care-hero.jpg",
+}
+
+
+EDU_CARD_POS = {"oet-preparation": "left center"}   # keep the people in view on wide photos
+
+
+def img_card(c):
+    """Education page card: photo on top, then title, description, format and length, and a button
+    (Uiverse.io by Yaya12085, adapted). The whole card is one link."""
+    img = EDU_CARD_IMG.get(c["slug"])
+    pos = EDU_CARD_POS.get(c["slug"])
+    media = (f'<img src="assets/img/{img}" alt="" loading="lazy"{f' style="object-position:{pos}"' if pos else ""}>' if img else "")
+    return f"""<a class="ic-card" href="{course_url(c)}">
+  <span class="ic-image">{media}</span>
+  <span class="ic-content">
+    <span class="ic-title">{e(plain(c['title']))}</span>
+    <span class="ic-desc">{e(c['short'])}</span>
+    <span class="ic-meta"><span>{tbc(e(c["fmt"].split(",")[0]))}</span><span>{tbc(e(c["length"].split(",")[0]))}</span></span>
+    <span class="ic-action">View programme <span aria-hidden="true">→</span></span>
+  </span>
 </a>"""
 
 
@@ -1091,11 +1122,11 @@ def build_education():
         first, _, rest = label.partition(" ")
         if key in EDU_SUBGROUPS:
             inner = "".join(
-                f'<div class="ec-sub"><h3 class="ec-sub-t">{e(t)}</h3><div class="ec-grid nb-grid{" ec-grid-5" if len(slugs) == 5 else ""}">'
-                + "".join(neo_card(next(c for c in ALL_COURSES if c["slug"] == sl), t) for sl in slugs)
+                f'<div class="ec-sub"><h3 class="ec-sub-t">{e(t)}</h3><div class="ic-grid">'
+                + "".join(img_card(next(c for c in ALL_COURSES if c["slug"] == sl)) for sl in slugs)
                 + '</div></div>' for t, slugs in EDU_SUBGROUPS[key])
         else:
-            inner = '<div class="ec-grid nb-grid">' + "".join(neo_card(c, label) for c in ALL_COURSES if c["cat"] == key) + '</div>'
+            inner = '<div class="ic-grid">' + "".join(img_card(c) for c in ALL_COURSES if c["cat"] == key) + '</div>'
         groups.append(f"""<div class="course-group ec-group" id="{key}">
   <div class="ec-head"><h2>{e(first)} <span class="accent">{e(rest)}</span></h2><p>{e(intro)}</p></div>
   {inner}</div>""")
@@ -1103,8 +1134,8 @@ def build_education():
 {page_head('Education and training', 'Education for ', 'healthcare professionals.',
            'Postgraduate study, clinical experience, medical English and professional development, for individual clinicians and for groups from partner organisations.')}
 <section class="block tint"><div class="wrap ec-wrap">
-  <!-- Card style from Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/giant-snail-21
-       MIT License, Copyright (c) elijahgummer (Elijah W Gummer) -->
+  <!-- Card style from Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/little-puma-29
+       MIT License, Copyright (c) Yaya12085 (Yaya Mohamed) -->
   {''.join(groups)}
   <div class="ec-team">
     <div class="ec-team-h"><p class="ec-team-k">For hospitals and organisations</p>
@@ -1165,7 +1196,7 @@ def build_english_for_doctors(c):
         for i, (t, items) in enumerate(EFD_UNITS))
     details = "".join(f'<div class="kd-item"><dt>{l}</dt><dd>{v}</dd></div>' for l, v in [
         ("Format", e(c['fmt'])), ("Length", e(c['length'])), ("Level", "B2–C1"),
-        ("Price", e(c['price'])), ("Starts", e(c['start']))])
+        ("Starts", e(c['start']))])
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
     rel = "".join(edu_card(x, p) for x in related)
     body = f"""
@@ -1232,7 +1263,7 @@ EFN_UNITS = [
 ]
 
 
-def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None, eyebrow="Medical English", crumb=("english", "Medical English"), overview_pre="", after_html="", units_word="units", content_label="Online course content", before_html=""):
+def build_english_units_page(c, units, overview, hero, who_for, level, h2_overview, h2_units, photo=None, gain_first=False, show_faqs=True, content_html=None, photo_cls="", level_label="Level", h1=None, lead="Helping healthcare professionals improve their medical English.", hero_aside="", hero_cls="", side_html=None, eyebrow="Medical English", crumb=("english", "Medical English"), overview_pre="", after_html="", units_word="units", content_label="Online course content", before_html="", extra_rel="", top_html=""):
     """English for nurses / GPs: the English for doctors layout (photo header, Key details, overview,
     course units split across two sides). The overview sits beside a photo, or beside What you'll gain
     when gain_first; otherwise FAQs and What you'll gain come after the units."""
@@ -1251,9 +1282,9 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
         for i, (t, items) in enumerate(units))
     details = "".join(f'<div class="kd-item"><dt>{l}</dt><dd>{v}</dd></div>' for l, v in [
         ("Format", e(c['fmt'])), ("Length", e(c['length'])), (level_label, level),
-        ("Price", e(c['price']) if c['price'] else None), ("Starts", e(c['start']))] if v is not None)
-    faqs = "".join(f'<details class="cm-faq" name="faq-{c["slug"]}"><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>'
-                   for q, a in c["faqs"])   # answers are trusted HTML (they hold links)
+        ("Starts", e(c['start']))] if v is not None)
+    faqs = "".join(f'<details class="cm-faq" name="faq-{c["slug"]}"><summary>{e(q)}<span class="plus" aria-hidden="true"></span></summary>{a if a.startswith("<ul") else f"<p>{a}</p>"}</details>'
+                   for q, a in c["faqs"])   # answers are trusted HTML (they hold links or a list)
     outcomes = "".join(f"<li>{e(t)}</li>" for t in c["outcomes"])
     gain = f"""<div class="oet-gain-wrap">
       <div class="cm-gain oet-gain">
@@ -1286,7 +1317,7 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
     </div>
   </section>"""
     related = [x for x in COURSES if x["cat"] == c["cat"] and x["slug"] != c["slug"]][:3]
-    rel = "".join(edu_card(x, p) for x in related)
+    rel = "".join(edu_card(x, p) for x in related) + extra_rel
     body = f"""
 <section class="course-hero efn-hero{'' if hero else ' no-photo'}{hero_cls}"{f" style=\"background-image:url('{p}assets/img/{hero}')\"" if hero else ''}><div class="wrap doc-wrap">
   <p class="crumbs"><a href="{p}education.html">Education and training</a> › <a href="{p}education.html#{crumb[0]}">{crumb[1]}</a></p>
@@ -1302,7 +1333,7 @@ def build_english_units_page(c, units, overview, hero, who_for, level, h2_overvi
   </div>
 </div>
 <section class="block tint doc-section"><div class="wrap doc-wrap">
-  <section id="overview" class="doc-block doc-overview{'' if side else ' solo'}">
+  {top_html}<section id="overview" class="doc-block doc-overview{'' if side else ' solo'}">
     <div>
       <p class="eyebrow doc-label">Course overview</p>
       <h2>{h2_overview}</h2>
@@ -1457,7 +1488,8 @@ def build_medical_observership(c):
                              'See UK healthcare <span class="accent">from the inside.</span>', "",
                              gain_first=True, content_html=content,
                              h1='Medical Observership <span class="accent">Programme.</span>', lead=c["short"],
-                             eyebrow="Healthcare Training", crumb=("clinical", "Clinical experience"), overview_pre=who)
+                             eyebrow="Healthcare Training", crumb=("clinical", "Clinical experience"), overview_pre=who,
+                             extra_rel=edu_card(_course("oet-preparation"), "../") + english_group_card("../"))
 
 
 EC_UNITS = [
@@ -1507,8 +1539,9 @@ def build_leadership(c):
   </section>
   <section class="doc-block ld-bottom">
     <div class="ld-ucl-col">
-      <figure class="ld-ucl-photo"><img src="../assets/img/ucl-building.jpg" alt="The UCL Portico building in London" loading="lazy"></figure>
-      <div class="ld-ucl-card">
+      <!-- From Uiverse.io by Uncannypotato69 - https://uiverse.io/Uncannypotato69/angry-rattlesnake-53
+           MIT License, Copyright (c) Uncannypotato69 -->
+      <div class="ld-ucl-card ld-ucl-stone">
         <h3>About UCL Global Business School for Health</h3>
         <p class="ld-ucl-sub">World top 10 university</p>
         <details class="ld-more-t"><summary><span>More info</span></summary>{ucl}</details>
@@ -1571,7 +1604,7 @@ def build_medical_student_camp(c):
           <p class="sc-uv-hint" aria-hidden="true"><span>Read more</span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1.5l5 5 5-5"/></svg></p>
           <p class="sc-uv-desc">Medical English terminology teaching and clinical diagnostic training inside a London medical centre, where students observe real doctor–patient consultations.</p>
         </div>
-        <span class="sc-uv-bottom" aria-hidden="true">Summer study camp</span>
+        <span class="sc-uv-bottom" aria-hidden="true">Summer and winter camps</span>
       </article>
       <article class="sc-uv sc-uv-alt" tabindex="0">
         <span class="sc-uv-border" aria-hidden="true"></span>
@@ -1581,13 +1614,21 @@ def build_medical_student_camp(c):
           <p class="sc-uv-hint" aria-hidden="true"><span>Read more</span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1.5l5 5 5-5"/></svg></p>
           <p class="sc-uv-desc">Two weeks of paediatric clinical teaching, simulation and ward shadowing at Alder Hey Children's Hospital, with a certificate of participation from the University of Liverpool.</p>
         </div>
-        <span class="sc-uv-bottom" aria-hidden="true">Summer study camp</span>
+        <span class="sc-uv-bottom" aria-hidden="true">Summer and winter camps</span>
       </article>
     </div>
-  </section>
-  <section class="doc-block sc-alder">
+  </section>"""
+
+    top = f"""  <section class="doc-block sc-alder">
     <p class="eyebrow doc-label">Liverpool camp</p>
     <h2>Alder Hey <span class="accent">Children's Hospital.</span></h2>
+    <div class="sc-uol">
+      <img src="../assets/img/uol-logo-white.png" width="720" height="205" alt="University of Liverpool" loading="lazy">
+      <div class="sc-uol-text">
+        <p class="sc-uol-k">Certificate of participation</p>
+        <p>Students on the Liverpool camp receive a certificate of participation issued by the University of Liverpool.</p>
+      </div>
+    </div>
     <div class="sc-alder-top">
       <div class="sc-photos">
         <figure class="sc-photo sc-photo-a"><img src="../assets/img/alder-hey-entrance.jpg" alt="The main entrance of Alder Hey Children's Hospital in Liverpool" loading="lazy"></figure>
@@ -1615,14 +1656,14 @@ def build_medical_student_camp(c):
   </section>"""
     who = (f'<p class="oet-sub">Who it\'s for</p><p class="cm-who">{e(c["who"])}</p>'
            f'<p class="oet-sub">About the camp</p>')
-    build_english_units_page(c, CAMP_THEMES, c["overview"], None, "", None,
+    build_english_units_page(c, CAMP_THEMES, c["overview"], None, "", "University of Liverpool (Liverpool camp)",
                              'Learn medicine <span class="accent">inside the NHS.</span>',
                              "from the NHS to the future of medicine.",
                              gain_first=True,
                              h1='Medical Student <span class="accent">Study Camp.</span>', lead=c["short"],
                              eyebrow="Healthcare Training", crumb=("clinical", "Clinical experience"),
                              overview_pre=who, units_word="themes", content_label="What you'll study",
-                             before_html=before)
+                             before_html=before, top_html=top, level_label="Certificate")
 
 
 def build_elderly_care(c):
@@ -2130,7 +2171,7 @@ def build_course_modern(c, hero_img=None, extra="", show_faqs=True, show_related
     apply = f"{p}contact.html?type=individual&amp;course={c['slug']}"
     cat_label = next(l for k, l, _ in CATEGORIES if k == c["cat"])
     details = "".join(f'<div class="kd-item"><dt>{l}</dt><dd>{v}</dd></div>' for l, v in [
-        ("Format", e(c['fmt'])), ("Length", e(c['length'])), ("Price", e(c['price'])), ("Starts", e(c['start']))])
+        ("Format", e(c['fmt'])), ("Length", e(c['length'])), ("Starts", e(c['start']))])
     overview = "".join(f"<p>{e(t)}</p>" for t in c["overview"])
     outcomes = "".join(f"<li>{e(t)}</li>" for t in c["outcomes"])
     group = f' name="faq-{c["slug"]}"' if faq_cls else ""   # one answer open at a time
@@ -2252,7 +2293,6 @@ def build_course(c):
     <dl>
       <dt>Format</dt><dd>{e(c['fmt'])}</dd>
       <dt>Length</dt><dd>{e(c['length'])}</dd>
-      <dt>Price</dt><dd>{e(c['price'])}</dd>
       <dt>Starts</dt><dd>{e(c['start'])}</dd>
     </dl>
     <a class="btn btn-primary" href="#enquire">Apply or enquire {ARROW}</a>
@@ -2302,28 +2342,29 @@ def build_about():
 def build_contact():
     c = CONFIG
     body = f"""
-{page_head('Contact', 'Book a ', 'consultation.', '')}
-<section class="block tint ct-section"><div class="wrap">
-  <h2 class="ct-title">Let's Get In Touch!</h2>
-  <div class="ct-card">
-    <div class="ct-left">
-      {enquiry_form('', heading='How can we help?', reply_note=False, submit_label='Submit')}
-    </div>
-    <aside class="ct-info">
-      <img class="ct-globe" src="assets/img/contact-globe.png" width="720" height="762" alt="" loading="lazy">
-      <div class="ct-info-in">
-        <h3>London</h3>
-        <address><span class="addr">One Ariel Way, White City<br>London W12 7SL, United Kingdom</span><br>
-          <a href="mailto:{c['email']}">{c['email']}</a><br>
-          <a href="tel:{c['phone_link']}">{c['phone']}</a><br>
-          Monday - Friday: 9am - 5pm</address>
-        <h3>Shanghai</h3>
-        <address><span class="addr">3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District, Shanghai, China</span><br>
+<section class="ct2-section">
+  <div class="ct2">
+    <aside class="ct2-side">
+      <img class="ct2-logo" src="assets/lme-white.png" alt="London Medical Exchange" loading="lazy">
+      <div class="ct2-office">
+        <h2>London</h2>
+        <address><span class="addr">One Ariel Way, White City<br>London W12 7SL, United Kingdom</span>
+          <a href="mailto:{c['email']}">{c['email']}</a>
+          <a href="tel:{c['phone_link']}">{c['phone']}</a>
+          <span class="ct2-hours">Monday - Friday: 9am - 5pm</span></address>
+      </div>
+      <div class="ct2-office">
+        <h2>Shanghai</h2>
+        <address><span class="addr">3288, Building 5, No. 59 Xi North Road<br>Luxiang, Jinshan District, Shanghai, China</span>
           <a href="mailto:{c['china_email']}">{c['china_email']}</a></address>
       </div>
     </aside>
+    <div class="ct2-main">
+      <h1 class="ct2-title">Let's Get In Touch!</h1>
+      {enquiry_form('', heading='How can we help?', reply_note=False, submit_label='Submit')}
+    </div>
   </div>
-</div></section>
+</section>
 """
     page("contact.html", "Book a consultation",
          "Contact London Medical Exchange in London or Shanghai to book a consultation, or enquire about our education programmes, by form, phone, email, WhatsApp or WeChat.",

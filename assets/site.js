@@ -143,7 +143,7 @@ document.querySelectorAll('form.finder').forEach(function (f) {
   var stage = document.querySelector('.fc-stage');
   if (!stage) return;
   var items = [].slice.call(stage.querySelectorAll('.fc-item'));
-  var n = items.length, pos = 0, target = 0, gap = 0, raf = 0;
+  var n = items.length, pos = 0, target = 0, gap = 0, raf = 0, ease = 0.09;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function size() { gap = items[0].offsetWidth * 0.98; draw(); }
@@ -163,9 +163,9 @@ document.querySelectorAll('form.finder').forEach(function (f) {
   function tick() {
     var d = target - pos;
     if (still || Math.abs(d) < 0.002) { pos = target; draw(); raf = 0; return; }
-    pos += d * 0.09; draw(); raf = requestAnimationFrame(tick);
+    pos += d * ease; draw(); raf = requestAnimationFrame(tick);
   }
-  function go(t) { target = t; if (!raf) raf = requestAnimationFrame(tick); }
+  function go(t, e) { ease = e || 0.09; target = t; if (!raf) raf = requestAnimationFrame(tick); }
 
   stage.classList.add('ready');
   size();
@@ -200,13 +200,24 @@ document.querySelectorAll('form.finder').forEach(function (f) {
   stage.addEventListener('pointercancel', up);
 
   // Buttons: > moves the photos to the right, < to the left
-  document.querySelectorAll('.fc-nav button').forEach(function (b) {
+  document.querySelectorAll('.fc-nav [data-dir]').forEach(function (b) {
     b.addEventListener('click', function () { go(Math.round(target) - +b.getAttribute('data-dir')); });
   });
   stage.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) - 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(target) + 1); }
   });
+
+  // Automatic turn: one photo every 1.8 seconds. It only waits while the photos are being dragged.
+  // The dots between the arrows pause it, and a click anywhere else on the page starts it again.
+  var dots = document.querySelector('.fc-dots'), paused = still;
+  function sync() { if (dots) { dots.setAttribute('aria-pressed', paused ? 'true' : 'false'); dots.classList.toggle('paused', paused); } }
+  setInterval(function () {
+    if (!paused && !down && !document.hidden) go(Math.round(target) + 1, 0.12);
+  }, 1800);
+  if (dots) dots.addEventListener('click', function () { paused = !paused; sync(); });
+  document.addEventListener('click', function (e) { if (paused && !still && dots && !dots.contains(e.target)) { paused = false; sync(); } });
+  sync();
 })();
 
 // Services cards: give the text above "What we do" the same height across each row,
